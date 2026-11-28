@@ -1,5 +1,24 @@
 [
   {
+    "id": "a6062563-b6c1-4778-b721-25d023d9ea8b",
+    "title": "Kubernetes v1.38 Sneak Peek",
+    "content": "🎯 What Changed: 🎯 What Changed: Kubernetes v1.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
+    "tags": [
+      "#Kubernetes",
+      "#CNCF",
+      "#CloudNative"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-11-28T13:58:33.521832+00:00",
+    "link_url": "https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-11-28T16:42:04.202Z"
+  },
+  {
     "id": "73e3a735-c813-4fb1-af87-9a6400694665",
     "title": "How Sinch modernized its enterprise data warehouse from Snowflake to BigQuery to power AI",
     "content": "🎯 What Changed: Global communications platform Sinch migrated its enterprise data warehouse from Snowflake to Google Cloud BigQuery to better.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-14T11:16:24.075+00:00",
     "ageDays": 14.050116689814814
-  },
-  {
-    "id": "d5406a89-159f-4a11-b60c-c0a9147db790",
-    "title": "Kubernetes Elevates AI Conformance to Core Architecture",
-    "content": "🎯 What Changed: Kubernetes AI Conformance has transitioned from a temporary Working Group to a permanent subproject under SIG Architecture, formalizing its role in core platform governance.\n💡 Engineering Impact: This ensures ongoing architectural oversight for AI workloads, preventing ecosystem fragmentation and promoting consistent, vendor-neutral standards for AI infrastructure across Kubernetes platforms.",
-    "tags": [
-      "#Kubernetes",
-      "#CNCF",
-      "#CloudNative"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-14T06:15:41.692801+00:00",
-    "link_url": "https://kubernetes.io/blog/2026/10/29/sig-arch-ai-conformance-2026/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-14T17:47:08.373+00:00",
-    "ageDays": 14.050183263888888
   }
 ]
