@@ -1,5 +1,24 @@
 [
   {
+    "id": "d5bd5497-21f7-4cbc-be17-636ada924cfb",
+    "title": "Debug Kubernetes Kueue Jobs Faster with Headlamp Plugin",
+    "content": "🎯 What Changed: The new 0.1.0-alpha Kueue plugin for Headlamp now offers a visual interface to streamline troubleshooting of Kubernetes Job admission and queueing issues.\n💡 Engineering Impact: This significantly enhances DevOps efficiency by providing a clear, Headlamp-first path to diagnose why Jobs are pending due to Kueue's admission policies. Engineers can now quickly trace Workload status, queue configurations, and resource allocations visually, reducing troubleshooting time.",
+    "tags": [
+      "#Kubernetes",
+      "#CNCF",
+      "#CloudNative"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-11-29T14:04:09.845549+00:00",
+    "link_url": "https://kubernetes.io/blog/2026/10/14/tracing-kueue-admission-with-headlamp/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-11-29T22:33:54.957Z"
+  },
+  {
     "id": "079420b0-29cb-49ea-ac5e-016666c51501",
     "title": "How Sinch modernized its enterprise data warehouse from Snowflake to BigQuery to power AI",
     "content": "🎯 What Changed: format strictly forms two grammatical sentences or follows the template properly.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-15T05:33:56.099+00:00",
     "ageDays": 14.323610844907407
-  },
-  {
-    "id": "7565e9e4-5599-4874-a6cf-b2833157b024",
-    "title": "From OLAP to OLTP: How Copel Simplified Reverse ETL Using BigQuery's Native Export to AlloyDB",
-    "content": "🎯 What Changed: Google Cloud has enabled native export capabilities from BigQuery directly to AlloyDB to streamline Reverse ETL pipelines between analytical.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-15T04:56:43.793754+00:00",
-    "link_url": "https://cloud.google.com/blog/products/data-analytics/reverse-etl-bigquery-exports-to-alloydb/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-15T20:53:54.91+00:00",
-    "ageDays": 14.338130891203704
   }
 ]
