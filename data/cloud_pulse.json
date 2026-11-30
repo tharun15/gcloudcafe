@@ -1,5 +1,24 @@
 [
   {
+    "id": "2297be82-c39b-44eb-8479-f0f8f3593248",
+    "title": "Red Hat OpenShift: Instant AI Readiness on NVIDIA Vera Rubin",
+    "content": "🎯 What Changed: Red Hat now provides Day 0 support across RHEL, OpenShift, and Red Hat AI for NVIDIA Vera and Vera Rubin accelerated computing platforms.\n💡 Engineering Impact: DevOps teams can immediately leverage cutting-edge NVIDIA AI hardware with a fully supported Red Hat stack, accelerating enterprise AI innovation and deployment. This ensures stability and reduces integration complexities from day one.",
+    "tags": [
+      "#OpenShift",
+      "#RedHat",
+      "#DevOps"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-11-30T16:41:23.807222+00:00",
+    "link_url": "https://www.redhat.com/en/blog/red-hat-delivers-day-0-support-nvidia-vera-rubin-platform",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-11-30T20:57:11.917Z"
+  },
+  {
     "id": "f1c7f73d-f73a-44ac-aafa-f0a8da37f77a",
     "title": "Introducing ambient networking for GKE",
     "content": "🎯 What Changed: , italics, etc.). * Plain text only? Yes. * Target audience.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-17T02:49:23.348+00:00",
     "ageDays": 14.106669409722222
-  },
-  {
-    "id": "69f1f471-09d7-4d6b-82b8-e9904f2fd720",
-    "title": "Red Hat Cloud Extensions Enable Sovereign AI on OpenShift",
-    "content": "🎯 What Changed: Red Hat introduced Cloud Extensions, based on the OSAC project, enabling cloud providers to offer sovereign AI clouds with OpenShift on-premises.\n💡 Engineering Impact: This provides a standardized, multi-tenant operational model for AI workloads requiring strict data sovereignty and local control, enhancing isolation and reducing vendor lock-in.",
-    "tags": [
-      "#OpenShift",
-      "#RedHat",
-      "#DevOps"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-15T12:34:12.048108+00:00",
-    "link_url": "https://www.redhat.com/en/blog/introducing-red-hat-cloud-extensions-sovereign-ai-clouds-your-own-infrastructure",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-15T15:28:22.281+00:00",
-    "ageDays": 14.771238912037036
   }
 ]
