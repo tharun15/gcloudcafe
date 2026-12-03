@@ -1,5 +1,24 @@
 [
   {
+    "id": "0f510cf3-1a5e-4a8c-a1c2-bce93408d8a3",
+    "title": "Zero-Trust AI Security: Red Hat & NVIDIA BlueField Integration",
+    "content": "🎯 What Changed: Red Hat and NVIDIA introduced zero-trust security for agentic AI workloads using OpenShift and BlueField DPUs.\n💡 Engineering Impact: This architecture isolates infrastructure control planes from tenant AI workloads. By shifting from host-managed trusted modes to isolated DPU hardware, DevOps teams eliminate shared attack surfaces, securing autonomous AI operations at scale.",
+    "tags": [
+      "#OpenShift",
+      "#RedHat",
+      "#DevOps"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-03T04:43:24.06473+00:00",
+    "link_url": "https://www.redhat.com/en/blog/securing-autonomous-enterprise-zero-trust-agentic-ai-red-hat-ai-red-hat-openshift-and-nvidia-bluefield-part-red-hat-ai-factory-nvidia",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-03T17:56:21.099Z"
+  },
+  {
     "id": "0797585d-3481-43d6-8a8a-aeb625fb6fc1",
     "title": "Tensormesh Certified on OpenShift: Boosts Enterprise AI Inference",
     "content": "🎯 What Changed: Tensormesh platform is now Red Hat OpenShift certified, enabling optimized enterprise AI inference.\n💡 Engineering Impact: This certification allows enterprises to seamlessly deploy Tensormesh on OpenShift, addressing critical data latency and memory bottlenecks for large-scale generative AI and LLM inference. It streamlines AI pipeline management, enhancing operational efficiency and performance for production AI workloads.",
@@ -676,25 +695,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-17T12:53:07.337+00:00",
     "ageDays": 14.365018530092593
-  },
-  {
-    "id": "20728940-4618-473c-8753-8b7b0f00ccc6",
-    "title": "Powering agentic cloud governance: What's new in Organization Policy",
-    "content": "🎯 What Changed: Google Cloud has introduced new agentic governance capabilities to Organization Policy to automate the detection and prevention of critical resource misconfigurations.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-16T04:45:17.595817+00:00",
-    "link_url": "https://cloud.google.com/blog/products/identity-security/ai-powered-cloud-governance-whats-new-in-organization-policy/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-16T05:33:06.28+00:00",
-    "ageDays": 15.428764988425925
   }
 ]
