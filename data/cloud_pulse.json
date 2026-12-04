@@ -1,5 +1,24 @@
 [
   {
+    "id": "f0292b67-c67f-405f-b7e8-51d9d891c498",
+    "title": "Migrating VMs to Red Hat OpenShift Service on AWS",
+    "content": "🎯 What Changed: Red Hat and AWS have introduced targeted resources and strategies for migrating virtual machines to Red Hat OpenShift Service on AWS (ROSA).\n💡 Engineering Impact: Teams can leverage the included OpenShift Virtualization operator on ROSA to eliminate legacy hypervisor costs, accelerate hybrid cloud adoption, and streamline future workload modernization.",
+    "tags": [
+      "#OpenShift",
+      "#RedHat",
+      "#DevOps"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-04T05:48:10.670105+00:00",
+    "link_url": "https://www.redhat.com/en/blog/migrating-virtual-machines-red-hat-openshift-service-aws",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-04T10:09:29.126Z"
+  },
+  {
     "id": "0f510cf3-1a5e-4a8c-a1c2-bce93408d8a3",
     "title": "Zero-Trust AI Security: Red Hat & NVIDIA BlueField Integration",
     "content": "🎯 What Changed: Red Hat and NVIDIA introduced zero-trust security for agentic AI workloads using OpenShift and BlueField DPUs.\n💡 Engineering Impact: This architecture isolates infrastructure control planes from tenant AI workloads. By shifting from host-managed trusted modes to isolated DPU hardware, DevOps teams eliminate shared attack surfaces, securing autonomous AI operations at scale.",
@@ -675,25 +694,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-17T23:24:13.533+00:00",
     "ageDays": 14.0349409375
-  },
-  {
-    "id": "da977c2a-4900-4b3d-bfa1-ed7b0e9d7991",
-    "title": "Amazon Redshift now supports multi-statement transactions, conflict resolution, and time travel for Apache Iceberg",
-    "content": "🎯 What Changed: Amazon Redshift now natively supports multi-statement transactions, automatic write-conflict resolution, and time travel queries for Apache Iceberg tables.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#AWS",
-      "#CloudArchitecture",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-17T06:17:05.289975+00:00",
-    "link_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/redshift-time-travel-multi-statement",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-17T12:53:07.337+00:00",
-    "ageDays": 14.365018530092593
   }
 ]
