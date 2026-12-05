@@ -1,5 +1,24 @@
 [
   {
+    "id": "7a8c99ec-18b0-48aa-a020-26078054a066",
+    "title": "Scaling Sovereign AI on OpenShift Service on AWS",
+    "content": "🎯 What Changed: Codvo successfully validated end-to-end sovereign AI agents running entirely on ROSA and Red Hat OpenShift AI using IBM Granite.\n💡 Engineering Impact: This architecture delivers consistent cloud-to-on-premise deployment patterns, enabling enterprises to execute low-latency, secure AI workloads locally inside customer enclaves.",
+    "tags": [
+      "#OpenShift",
+      "#RedHat",
+      "#DevOps"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-05T14:05:30.425087+00:00",
+    "link_url": "https://www.redhat.com/en/blog/prove-it-region-run-it-enclave-4-questions-sovereign-ai",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-05T16:53:33.507Z"
+  },
+  {
     "id": "a4e728a6-a68a-4fea-ba58-b85a573ecc03",
     "title": "How GKE customers use Managed Lustre to keep accelerators busy during AI training and inference",
     "content": "🎯 What Changed: Google Cloud has integrated Managed Service for Lustre with Google Kubernetes Engine to deliver high-throughput, low-.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-19T01:46:18.617+00:00",
     "ageDays": 16.707190081018517
-  },
-  {
-    "id": "547b643c-4283-4709-8eea-bcc6c815504e",
-    "title": "Azure Red Hat OpenShift Hosted Control Planes GA: Cost Savings & Simpler Ops",
-    "content": "🎯 What Changed: Azure Red Hat OpenShift (ARO) now offers generally available hosted control planes, reducing infrastructure costs and simplifying operations.\n💡 Engineering Impact: Engineers benefit from reduced infrastructure overhead and enhanced flexibility for cluster provisioning, streamlining Day 2 operations and ensuring consistent deployment of diverse workloads across hybrid clouds.",
-    "tags": [
-      "#OpenShift",
-      "#RedHat",
-      "#DevOps"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-18T13:48:30.986617+00:00",
-    "link_url": "https://www.redhat.com/en/blog/azure-red-hat-openshift-hosted-control-planes-now-generally-available",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-18T17:01:57.982+00:00",
-    "ageDays": 16.7073128125
   }
 ]
