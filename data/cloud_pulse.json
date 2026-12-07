@@ -1,5 +1,24 @@
 [
   {
+    "id": "19cfee53-13e1-40f4-94c5-3d2148a07520",
+    "title": "Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention",
+    "content": "🎯 What Changed: I work on latency-sensitive AI inference services, where understanding why requests slow down matters.\n\n💡 Why It Matters: CPU utilization is one of the first things I check when investigating performance issues.",
+    "tags": [
+      "#Kubernetes",
+      "#CNCF",
+      "#CloudNative"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-07T16:45:08.377892+00:00",
+    "link_url": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-07T21:32:09.168Z"
+  },
+  {
     "id": "5ef769b7-3cc9-4e50-936d-86d31d20bbe2",
     "title": "How GKE customers use Managed Lustre to keep accelerators busy during AI training and inference",
     "content": "🎯 What Changed: Google Cloud highlighted how integrating Managed Lustre with Google Kubernetes Engine delivers ultra-high-throughput parallel.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-20T16:48:22.226+00:00",
     "ageDays": 16.714898449074074
-  },
-  {
-    "id": "35d8454b-6e50-42b7-b70e-97c197bff1d2",
-    "title": "Scheduling the removal of the kube-proxy IPVS backend",
-    "content": "🎯 What Changed: Kubernetes is removing the `ipvs` backend for kube-proxy in version 1.40, following its deprecation in 1.35.\n💡 Engineering Impact: This requires `ipvs` users to migrate to the `nftables` (recommended for K8s 1.36+) or the significantly improved `iptables` backend, ensuring continued, more stable service proxy functionality.",
-    "tags": [
-      "#Kubernetes",
-      "#CNCF",
-      "#CloudNative"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-20T13:54:13.716997+00:00",
-    "link_url": "https://kubernetes.io/blog/2026/11/16/ipvs-removal/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-21T01:11:44.704+00:00",
-    "ageDays": 16.714987997685185
   }
 ]
