@@ -1,5 +1,24 @@
 [
   {
+    "id": "2f230efb-d0f5-44e5-b9a4-6cac9c606e50",
+    "title": "Kubernetes Schedules Kube-Proxy IPVS Backend Removal",
+    "content": "🎯 What Changed: Kubernetes SIG Network has officially deprecated the kube-proxy `ipvs` backend in v1.35, targeting complete removal in v1.40.\n💡 Engineering Impact: Administrators should plan migrations to the GA `nftables` backend (recommended for kernel 5.13+) or the heavily optimized `iptables` backend before support ends.",
+    "tags": [
+      "#Kubernetes",
+      "#CNCF",
+      "#CloudNative"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-08T16:23:51.139378+00:00",
+    "link_url": "https://kubernetes.io/blog/2026/11/16/ipvs-removal/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-08T23:17:36.514Z"
+  },
+  {
     "id": "632dee68-2271-4c9b-8b45-4789907dd6fd",
     "title": "How GKE customers use Managed Lustre to keep accelerators busy during AI training and inference",
     "content": "🎯 What Changed: Google Cloud launched Managed Lustre integration for Google Kubernetes Engine to deliver high-performance parallel file storage.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-21T21:29:57.427+00:00",
     "ageDays": 16.87725085648148
-  },
-  {
-    "id": "3ee0f6e5-2268-4ffb-b4ce-1209c7fe2cb2",
-    "title": "DynaPORT modernization on Google Cloud with AlloyDB for PostgreSQL and GKE",
-    "content": "🎯 What Changed: Format instruction: ` Why it matters: ` * Let.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-21T05:34:07.587175+00:00",
-    "link_url": "https://cloud.google.com/blog/products/databases/dynaport-modernizes-with-alloydb/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-21T12:17:32.41+00:00",
-    "ageDays": 17.19892349537037
   }
 ]
