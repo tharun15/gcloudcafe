@@ -1840,6 +1840,83 @@ table {
   }
 }
 
+/* Reimagined Cloud Brew: Explore Grid + Full-Screen Vertical Discovery Mode */
+#cloud-brew-section.pulse-hero-backdrop {
+  background: transparent !important;
+}
+#cloud-brew-section.pulse-hero-backdrop::before,
+#cloud-brew-section.pulse-hero-backdrop::after {
+  display: none !important;
+}
+
+.brew-discovery-dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 100dvw;
+  max-height: 100dvh;
+  width: 100dvw;
+  height: 100dvh;
+  background: #050c1b;
+  color: #f8fafc;
+  overscroll-behavior: contain;
+}
+
+.brew-discovery-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.brew-discovery-dialog::backdrop {
+  background: rgba(3, 8, 20, 0.92);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.brew-vertical-feed {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+
+.brew-vertical-feed::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brew-vertical-feed {
+    scroll-behavior: smooth;
+  }
+}
+
+.brew-vertical-slide {
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .brew-vertical-slide {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.brew-nav-arrow {
+  touch-action: manipulation;
+}
+.brew-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 #pulse-provider-chips,
 #pulse-domain-chips {
   display: flex;

@@ -2,543 +2,947 @@
   {{ $brewPages := .RegularPages.ByDate.Reverse }}
   {{ $totalCount := len $brewPages }}
 
-  <!-- Cloud Brew Section (Espresso-Sized Engineering Perspectives) -->
-  <section id="cloud-brew-section" class="pulse-hero-backdrop pt-4 sm:pt-6 pb-20 min-h-screen">
-    <div class="bytedepth-container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  {{/* Optimize Hero Banner via Hugo Pipes (WebP + JPEG fallback) */}}
+  {{ $brewBanner := resources.Get "images/brew-hero-banner.jpg" }}
+  {{ $brewBannerWebp := false }}
+  {{ $brewBannerJpg := false }}
+  {{ with $brewBanner }}
+    {{ $brewBannerWebp = .Resize "1600x webp q82" }}
+    {{ $brewBannerJpg = .Resize "1600x jpg q82" }}
+  {{ end }}
 
-      <!-- Clean Header -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white m-0">
-          Cloud Brew
+  <!-- ========================================================================= -->
+  <!-- 1. CLOUD BREW MICRO-LEARNING HERO BANNER (Short Bites. Big Ideas.)        -->
+  <!-- ========================================================================= -->
+  <header class="relative overflow-hidden bg-[#06152e] text-white border-b border-slate-800/70">
+    {{ if $brewBanner }}
+      <picture class="pointer-events-none select-none absolute inset-0 w-full h-full">
+        {{ with $brewBannerWebp }}
+          <source type="image/webp" srcset="{{ .RelPermalink }}" />
+        {{ end }}
+        <img
+          src="{{ if $brewBannerJpg }}{{ $brewBannerJpg.RelPermalink }}{{ else }}{{ $brewBanner.RelPermalink }}{{ end }}"
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover object-right sm:object-center opacity-95" />
+      </picture>
+    {{ end }}
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#051024]/95 via-[#071832]/82 to-[#071832]/25" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs font-mono font-semibold text-amber-200 mb-3.5">
+          <i class="fa-solid fa-mug-hot text-amber-400 text-[11px]" aria-hidden="true"></i>
+          <span>Cloud Brew · 60-Second Engineering Micro-Learning</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-white leading-[1.1] mb-3 m-0">
+          Short Bites.<br />
+          <span class="text-sky-400">Big Ideas.</span>
         </h1>
 
-        <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <img
-            src="{{ `/images/authors/profilepic_tharun.png` | relURL }}"
-            alt="Tharun Vempati"
-            width="20"
-            height="20"
-            class="w-5 h-5 rounded-full object-cover"
-            loading="eager"
-          />
-          <span>By <strong class="font-bold text-slate-900 dark:text-white">Tharun Vempati</strong></span>
-          <span class="text-slate-300 dark:text-slate-700">·</span>
-          <a
-            href="https://www.linkedin.com/in/tharunvempati"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 font-bold text-[#0a66c2] dark:text-sky-400 hover:underline no-underline"
-            title="Follow Tharun on LinkedIn">
-            <i class="fa-brands fa-linkedin text-xs"></i>
-            <span>LinkedIn</span>
+        <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-xl mb-6 m-0">
+          One concept. One visual. One takeaway in 30–60 seconds. Swipe through Cloud, Kubernetes, AI Agents, and Security insights during your coffee break.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-launch-discovery="0"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-all shadow-lg shadow-sky-950/40 cursor-pointer border-0">
+            <i class="fa-solid fa-play text-xs" aria-hidden="true"></i>
+            <span>Start Discovery Mode</span>
+          </button>
+
+          <a href="#brew-explore-grid"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold no-underline backdrop-blur-sm transition-all">
+            <span>Browse Explore Grid</span>
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
+    </div>
+  </header>
 
-      <!-- Command & Filter Deck -->
-      <div class="p-3 sm:p-4 rounded-2xl bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 shadow-sm space-y-3 mb-6">
-        <!-- Row 1: Search + Shot Counter -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div class="relative flex-1 max-w-md">
+  <!-- ========================================================================= -->
+  <!-- 2. EXPLORE MODE: MODE SWITCHER, TOPIC FILTERS & VISUAL MICRO-CARD GRID    -->
+  <!-- ========================================================================= -->
+  <section id="cloud-brew-section" class="pulse-hero-backdrop relative pt-7 sm:pt-9 pb-16 min-h-screen">
+    <div class="bytedepth-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Mode Switcher + Search + Topic Filters Bar -->
+      <div class="space-y-3.5 mb-7" id="brew-explore-grid">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <!-- Search Input -->
+          <div class="relative flex-1 lg:max-w-md">
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
-              <i class="fa-solid fa-magnifying-glass text-xs"></i>
+              <i class="fa-solid fa-magnifying-glass text-xs" aria-hidden="true"></i>
             </span>
             <input
               type="text"
               id="brew-search-input"
-              placeholder="Search perspectives..."
+              placeholder="Search Cloud Brew concepts, takeaways..."
               autocomplete="off"
-              class="w-full pl-9 pr-9 py-2 text-xs font-mono rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-hidden focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-all shadow-2xs"
+              class="w-full pl-10 pr-9 py-2.5 text-sm rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 transition-all"
             />
             <button
               id="brew-search-clear"
               type="button"
-              class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer text-xs border-0 bg-transparent"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer text-xs border-0 bg-transparent"
               aria-label="Clear search">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
 
-          <div class="flex items-center justify-between sm:justify-end gap-3 text-xs font-mono">
-            <div class="flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-300 text-xs shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-              <span id="brew-result-count">Showing all {{ $totalCount }} shots</span>
+          <!-- Dual-Experience Mode Switcher + Coffee Break Progress -->
+          <div class="flex items-center justify-between lg:justify-end gap-3 flex-wrap">
+            <span id="brew-learned-counter" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>0/{{ $totalCount }} learned</span>
+            </span>
+
+            <div class="inline-flex items-center p-1 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80" role="group" aria-label="Choose Cloud Brew view mode">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-semibold shadow-sm">
+                <i class="fa-solid fa-grid-2 text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+                <span>Explore Grid</span>
+              </span>
+              <button
+                type="button"
+                data-launch-discovery="0"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 text-xs font-semibold transition-colors cursor-pointer bg-transparent border-0">
+                <i class="fa-solid fa-mobile-screen-button text-[11px]" aria-hidden="true"></i>
+                <span>Discovery Swipe</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="h-px bg-slate-200/70 dark:bg-slate-800/70"></div>
-
-        <!-- Row 2: Topic Filter Chips -->
-        <div class="flex items-center gap-2.5 flex-wrap" id="brew-topic-chips">
-          <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 font-bold shrink-0 px-0.5">
-            <i class="fa-solid fa-mug-saucer text-amber-500 text-[10px]"></i> Topic:
-          </span>
-          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full">
-            <button type="button" data-brew-topic="all" class="pulse-filter-chip is-active">
-              All Shots ({{ $totalCount }})
+        <!-- Topic Filter Pills (#brew-topic-chips preserved for Vitest) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3" id="brew-topic-chips">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter Cloud Brew by topic">
+            <button type="button" data-brew-topic="all" class="series-filter-btn is-active inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0" role="tab" aria-selected="true">
+              <span>All Brews ({{ $totalCount }})</span>
             </button>
-            <button type="button" data-brew-topic="ai" class="pulse-filter-chip">
-              <i class="fa-solid fa-brain text-[10px]"></i> AI &amp; Agents
+            <button type="button" data-brew-topic="ai" class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0" role="tab" aria-selected="false">
+              <i class="fa-solid fa-microchip text-[11px]" aria-hidden="true"></i>
+              <span>AI &amp; Agents</span>
             </button>
-            <button type="button" data-brew-topic="cloud" class="pulse-filter-chip">
-              <i class="fa-solid fa-cloud text-[10px]"></i> Cloud &amp; Data
+            <button type="button" data-brew-topic="cloud" class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0" role="tab" aria-selected="false">
+              <i class="fa-solid fa-cloud text-[11px]" aria-hidden="true"></i>
+              <span>Cloud &amp; Data</span>
             </button>
-            <button type="button" data-brew-topic="kubernetes" class="pulse-filter-chip">
-              <i class="fa-solid fa-cubes text-[10px]"></i> Kubernetes &amp; OpenShift
+            <button type="button" data-brew-topic="kubernetes" class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0" role="tab" aria-selected="false">
+              <i class="fa-solid fa-cubes text-[11px]" aria-hidden="true"></i>
+              <span>Kubernetes &amp; OpenShift</span>
             </button>
-            <button type="button" data-brew-topic="security" class="pulse-filter-chip">
-              <i class="fa-solid fa-shield-halved text-[10px]"></i> Security &amp; TLS
+            <button type="button" data-brew-topic="security" class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0" role="tab" aria-selected="false">
+              <i class="fa-solid fa-shield-halved text-[11px]" aria-hidden="true"></i>
+              <span>Security &amp; TLS</span>
             </button>
           </div>
+
+          <span id="brew-result-count" class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
+            Showing all {{ $totalCount }} brews
+          </span>
         </div>
       </div>
 
       <!-- Empty State -->
-      <div id="brew-empty-state" class="hidden py-16 px-4 text-center flex-col items-center justify-center bg-slate-50/50 dark:bg-slate-900/30 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 mb-8">
-        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-3 mx-auto">
-          <i class="fa-solid fa-mug-hot text-xl"></i>
+      <div id="brew-empty-state" class="hidden py-16 px-4 text-center flex-col items-center justify-center bg-white dark:bg-[#0c1220] rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 mb-8">
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center text-sky-600 dark:text-sky-400 mb-3 mx-auto">
+          <i class="fa-solid fa-mug-hot text-xl" aria-hidden="true"></i>
         </div>
-        <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1">
-          No matching perspectives found
-        </h4>
+        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1">
+          No matching Cloud Brews found
+        </h2>
         <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mb-4 mx-auto leading-relaxed">
-          Try clearing your search query or switching back to "All Shots".
+          Clear your search query or switch back to All Brews.
         </p>
         <button
           type="button"
           id="brew-reset-filters-btn"
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-500 transition-all cursor-pointer shadow-xs mx-auto">
-          <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 transition-all cursor-pointer shadow-sm mx-auto">
+          <i class="fa-solid fa-arrow-rotate-left text-[10px]" aria-hidden="true"></i>
           <span>Reset Filters</span>
         </button>
       </div>
 
-      <!-- Perspectives Feed Grid (2-Column Responsive Editorial Layout) -->
-      <div id="brew-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <!-- EXPLORE MODE: Visual Micro-Learning Card Grid -->
+      <div id="brew-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
         {{ range $index, $page := $brewPages }}
           {{ $topicSlug := $page.Params.topic_slug | default "cloud" }}
           {{ $topicLabel := $page.Params.topic | default "Cloud Architecture" }}
-          {{ $shotTime := $page.Params.shot_time | default "1 min shot" }}
+          {{ $shotTime := $page.Params.shot_time | default "45s" }}
+          {{ $durationShort := "45s" }}
+          {{ if in (lower $shotTime) "2" }}{{ $durationShort = "90s" }}{{ else if in (lower $shotTime) "1" }}{{ $durationShort = "60s" }}{{ end }}
           {{ $takeaway := $page.Params.takeaway | default "" }}
           {{ $hashtags := delimit ($page.Params.hashtags | default (slice "#CloudArchitecture" "#DevOps" "#GCloudCafe")) " " }}
           {{ $permalink := $page.Permalink }}
-          {{ $cardId := printf "brew-card-%d" $index }}
+          {{ $slugId := $page.File.ContentBaseName }}
+          {{ $cardNum := printf "%02d" (add $index 1) }}
+
+          {{/* Pull rich visual cover from Brew frontmatter or linked Deep Dive article */}}
+          {{ $visualImage := $page.Params.image | default "" }}
+          {{ $relatedPage := false }}
+          {{ with $page.Params.related_url }}
+            {{ $relSlug := strings.TrimSuffix "/" (strings.TrimPrefix "/" .) }}
+            {{ with site.GetPage $relSlug }}
+              {{ $relatedPage = . }}
+              {{ if and (not $visualImage) .Params.image }}
+                {{ $visualImage = .Params.image }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+
+          {{/* Color-coded Topic Format Badge */}}
+          {{ $badgeCls := "bg-sky-600 text-white" }}
+          {{ $badgeIcon := "fa-solid fa-cloud" }}
+          {{ if eq $topicSlug "ai" }}
+            {{ $badgeCls = "bg-cyan-600 text-white" }}
+            {{ $badgeIcon = "fa-solid fa-microchip" }}
+          {{ else if eq $topicSlug "security" }}
+            {{ $badgeCls = "bg-emerald-600 text-white" }}
+            {{ $badgeIcon = "fa-solid fa-shield-halved" }}
+          {{ else if eq $topicSlug "kubernetes" }}
+            {{ $badgeCls = "bg-blue-600 text-white" }}
+            {{ $badgeIcon = "fa-solid fa-cubes" }}
+          {{ else }}
+            {{ $badgeCls = "bg-amber-500 text-slate-950" }}
+            {{ $badgeIcon = "fa-solid fa-bolt" }}
+          {{ end }}
 
           <article
-            id="{{ $page.File.ContentBaseName }}"
+            id="{{ $slugId }}"
             data-brew-card
+            data-brew-index="{{ $index }}"
+            data-brew-slug="{{ $slugId }}"
             data-topic="{{ $topicSlug }}"
             data-search="{{ lower (printf "%s %s %s %s %s" $page.Title $topicLabel $takeaway $page.Plain $hashtags) }}"
-            class="brew-perspective-card bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden">
+            class="pub-track-card group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:border-sky-400 dark:hover:border-sky-600">
 
-            <!-- Subtle Top Accent Bar -->
-            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-sky-500 opacity-85"></div>
+            <!-- Visual-First Micro-Learning Cover (Click launches Discovery Mode at this Brew!) -->
+            <div class="pub-card-media relative w-full aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-200/70 dark:border-slate-800">
+              <button
+                type="button"
+                data-launch-discovery="{{ $index }}"
+                class="block w-full h-full p-0 border-0 bg-transparent cursor-pointer text-left"
+                aria-label="Open {{ $page.Title }} in Discovery Mode">
+                {{ if $visualImage }}
+                  {{ partial "image" (dict "Src" $visualImage "Context" ($relatedPage | default $page) "Alt" $page.Title "Class" "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" "Loading" "lazy") }}
+                {{ else }}
+                  <div class="w-full h-full bg-gradient-to-br from-[#07152e] via-[#0d2854] to-[#082f49] flex items-center justify-center text-sky-400">
+                    <i class="{{ $badgeIcon }} text-3xl" aria-hidden="true"></i>
+                  </div>
+                {{ end }}
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+              </button>
 
-            <div>
-              <!-- Card Top Meta Bar -->
-              <div class="flex items-center justify-between gap-2 flex-wrap mb-3.5 pt-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70">
-                    {{ if eq $topicSlug "ai" }}
-                      <i class="fa-solid fa-brain text-purple-500 text-[10px]"></i>
-                    {{ else if eq $topicSlug "security" }}
-                      <i class="fa-solid fa-shield-halved text-emerald-500 text-[10px]"></i>
-                    {{ else if eq $topicSlug "kubernetes" }}
-                      <i class="fa-solid fa-cubes text-sky-500 text-[10px]"></i>
-                    {{ else }}
-                      <i class="fa-solid fa-cloud text-amber-500 text-[10px]"></i>
-                    {{ end }}
-                    <span>{{ $topicLabel }}</span>
-                  </span>
+              <!-- Top Badges: Topic + Duration -->
+              <span class="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10.5px] font-semibold shadow-sm {{ $badgeCls }}">
+                <i class="{{ $badgeIcon }} text-[9px]" aria-hidden="true"></i>
+                <span>{{ $topicLabel }}</span>
+              </span>
+              <span class="pointer-events-none absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-950/80 border border-white/15 backdrop-blur-sm font-mono text-[10.5px] font-bold text-white tabular-nums">
+                <i class="fa-regular fa-clock text-[9px] text-sky-400" aria-hidden="true"></i>
+                <span>{{ $durationShort }}</span>
+              </span>
 
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
-                    <i class="fa-solid fa-mug-hot text-[10px]"></i>
-                    <span>{{ $shotTime }}</span>
-                  </span>
-                </div>
+              <!-- Bottom Overlay: Discovery Trigger + Bookmark -->
+              <div class="absolute bottom-2.5 inset-x-2.5 z-10 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  data-launch-discovery="{{ $index }}"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 hover:bg-sky-600 border border-white/25 text-white text-[11px] font-semibold backdrop-blur-sm transition-colors cursor-pointer">
+                  <i class="fa-solid fa-play text-[9px]" aria-hidden="true"></i>
+                  <span>Swipe card</span>
+                </button>
 
-                <div class="flex items-center gap-2 text-xs font-mono text-slate-400 dark:text-slate-500">
-                  <time datetime="{{ $page.Date.Format "2006-01-02" }}">
-                    {{ $page.Date.Format "Jan 2, 2006" }}
-                  </time>
-                  <span>·</span>
-                  <a
-                    href="{{ $page.RelPermalink }}"
-                    class="text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors no-underline"
-                    title="Open standalone permalink page">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-                  </a>
-                </div>
+                <button
+                  type="button"
+                  data-bookmark-btn
+                  data-article-url="{{ $page.RelPermalink }}"
+                  data-article-title="{{ $page.Title }}"
+                  data-article-category="{{ $topicLabel }}"
+                  data-article-readtime="{{ $durationShort }} brew"
+                  class="w-7 h-7 rounded-full bg-slate-950/70 hover:bg-sky-600 border border-white/20 text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Save {{ $page.Title }} for later"
+                  title="Save Brew">
+                  <i class="fa-regular fa-bookmark text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Body: Headline + One Memorable Takeaway + Actions -->
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 mb-1.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                <span>BREW {{ $cardNum }}</span>
+                <span data-brew-learned-pill="{{ $slugId }}" class="hidden inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <i class="fa-solid fa-circle-check text-[10px]" aria-hidden="true"></i> Learned
+                </span>
               </div>
 
-              <!-- Title -->
-              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3 leading-snug">
-                <a href="{{ $page.RelPermalink }}" class="no-underline text-inherit hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              <h2 class="text-[15.5px] font-extrabold text-slate-950 dark:text-white leading-snug tracking-tight line-clamp-2 mb-2.5 m-0">
+                <a href="{{ $page.RelPermalink }}" class="no-underline text-current hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
                   {{ $page.Title }}
                 </a>
               </h2>
 
-              <!-- Full Short-Form Perspective Body -->
-              <div class="brew-card-prose prose prose-sm dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-relaxed space-y-2.5 mb-4 text-[14px] sm:text-[14.5px]">
-                {{ $page.Content }}
-              </div>
-
-              <!-- Key Takeaway Callout Box -->
+              <!-- Concise Takeaway Highlight -->
               {{ if $takeaway }}
-                <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-500/30 mb-4">
-                  <div class="flex items-center gap-1.5 text-[11px] font-mono font-black uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
-                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
-                    <span>The Takeaway</span>
-                  </div>
-                  <p class="text-xs sm:text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-relaxed mb-0">
+                <div class="rounded-xl bg-sky-50/75 dark:bg-sky-950/35 border border-sky-200/70 dark:border-sky-800/60 p-3 mb-3.5">
+                  <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-1 m-0">
+                    The Takeaway
+                  </p>
+                  <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-3 m-0">
                     {{ $takeaway }}
                   </p>
                 </div>
               {{ end }}
 
-              <!-- Optional Related Deep-Dive Link -->
-              {{ if $page.Params.related_url }}
-                <div class="mb-4">
-                  <a
-                    href="{{ $page.Params.related_url | relLangURL }}"
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-sky-50/80 dark:bg-slate-900/70 dark:hover:bg-sky-950/30 border border-slate-200/70 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-500/40 text-xs text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 transition-all no-underline w-full justify-between group">
-                    <span class="truncate">
-                      <strong class="font-mono text-[10px] uppercase tracking-wider text-sky-600 dark:text-sky-400 mr-1.5">Deep Dive:</strong>
-                      {{ $page.Params.related_title | default "Read the full technical guide" }}
-                    </span>
-                    <i class="fa-solid fa-arrow-right text-[10px] shrink-0 transition-transform group-hover:translate-x-0.5"></i>
-                  </a>
+              <!-- Action Footer: Deep Dive + LinkedIn Share / Copy -->
+              <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  {{ with $page.Params.related_url }}
+                    <a href="{{ . | relLangURL }}"
+                       class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline truncate">
+                      <span>Deep dive</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  {{ else }}
+                    <a href="{{ $page.RelPermalink }}"
+                       class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
+                      <span>Read full</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  {{ end }}
+
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      data-brew-copy-linkedin
+                      data-brew-title="{{ $page.Title }}"
+                      data-brew-takeaway="{{ $takeaway }}"
+                      data-brew-body="{{ $page.Plain }}"
+                      data-brew-hashtags="{{ $hashtags }}"
+                      data-brew-url="{{ $permalink }}"
+                      title="Copy formatted LinkedIn post"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-sky-600 dark:bg-slate-800 dark:hover:bg-sky-500 text-slate-600 hover:text-white dark:text-slate-300 dark:hover:text-slate-950 inline-flex items-center justify-center transition-colors cursor-pointer border-0">
+                      <i class="fa-regular fa-copy text-[11px]" aria-hidden="true"></i>
+                    </button>
+                    <a
+                      href="https://www.linkedin.com/sharing/share-offsite/?url={{ $permalink | urlquery }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Share on LinkedIn"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#0a66c2] dark:bg-slate-800 text-[#0a66c2] hover:text-white inline-flex items-center justify-center transition-colors no-underline">
+                      <i class="fa-brands fa-linkedin-in text-[11px]" aria-hidden="true"></i>
+                    </a>
+                    <button
+                      type="button"
+                      data-brew-toggle-preview
+                      aria-expanded="false"
+                      title="Preview LinkedIn post"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 inline-flex items-center justify-center transition-colors cursor-pointer border-0">
+                      <i class="fa-solid fa-sliders text-[10px]" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
-              {{ end }}
 
-              <!-- Hashtags Row -->
-              <div class="flex flex-wrap gap-1.5 mb-4">
-                {{ range ($page.Params.hashtags | default (slice "#CloudArchitecture" "#DevOps")) }}
-                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-800/60 px-2 py-0.5 rounded-md">
-                    {{ . }}
-                  </span>
-                {{ end }}
-              </div>
-            </div>
-
-            <!-- LinkedIn Share & Copy Bar -->
-            <div class="pt-3.5 mt-1 border-t border-slate-200/80 dark:border-slate-800/80">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <!-- Left: Primary LinkedIn Actions -->
-                <div class="flex items-center gap-2 flex-wrap">
+                <!-- Collapsible LinkedIn Preview Drawer (Preserves 1-click Copy & Open workflow) -->
+                <div data-brew-preview-box class="hidden rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 space-y-2">
+                  <pre data-brew-preview-text class="text-[11px] font-sans whitespace-pre-wrap text-slate-700 dark:text-slate-300 max-h-36 overflow-y-auto m-0 leading-relaxed"></pre>
                   <button
                     type="button"
-                    data-brew-copy-linkedin
-                    data-card-id="{{ $cardId }}"
-                    data-title="{{ $page.Title }}"
-                    data-takeaway="{{ $takeaway }}"
-                    data-hashtags="{{ $hashtags }}"
-                    data-url="{{ $permalink }}"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0a66c2] hover:bg-[#084e96] text-white transition-all cursor-pointer border-0 shadow-xs active:scale-95">
-                    <i class="fa-brands fa-linkedin text-sm"></i>
-                    <span>Copy for LinkedIn</span>
-                  </button>
-
-                  <a
-                    href="https://www.linkedin.com/sharing/share-offsite/?url={{ $permalink | urlquery }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-all no-underline border border-slate-200/80 dark:border-slate-700/80"
-                    title="Share link card directly on LinkedIn">
-                    <i class="fa-solid fa-share-nodes text-xs text-[#0a66c2] dark:text-sky-400"></i>
-                    <span>Share Link</span>
-                  </a>
-                </div>
-
-                <!-- Right: Preview LinkedIn Post & Copy Permalink -->
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    data-brew-toggle-preview
-                    data-card-id="{{ $cardId }}"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
-                    title="Preview & customize formatted LinkedIn post">
-                    <i class="fa-regular fa-eye text-[11px]"></i>
-                    <span>Preview Post</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    data-brew-copy-url="{{ $permalink }}"
-                    class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100/70 hover:bg-slate-200/70 dark:bg-slate-800/60 dark:hover:bg-slate-700 transition-colors cursor-pointer border-0"
-                    title="Copy direct permalink">
-                    <i class="fa-solid fa-link text-[11px]"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Collapsible LinkedIn Composer Preview Drawer -->
-              <div
-                id="{{ $cardId }}-preview"
-                class="hidden mt-3 pt-3 border-t border-dashed border-slate-200 dark:border-slate-800">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-                    <i class="fa-brands fa-linkedin text-[#0a66c2]"></i>
-                    <span>LinkedIn Ready-to-Paste Format</span>
-                  </span>
-                  <span data-brew-char-count class="text-[10px] font-mono text-slate-400 dark:text-slate-500">
-                    0 / 3,000 chars
-                  </span>
-                </div>
-                <textarea
-                  id="{{ $cardId }}-textarea"
-                  rows="8"
-                  readonly
-                  class="w-full p-3 rounded-xl text-xs font-mono leading-relaxed bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:ring-1 focus:ring-[#0a66c2] resize-y"
-                ></textarea>
-                <div class="flex items-center justify-between gap-2 mt-2">
-                  <span class="text-[11px] text-slate-500 dark:text-slate-400">
-                    Tip: Click <strong>Copy &amp; Open LinkedIn</strong>, then press <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-slate-200/70 dark:bg-slate-800 rounded">Ctrl+V</kbd> in LinkedIn's post box.
-                  </span>
-                  <a
-                    href="https://www.linkedin.com/feed/?shareActive=true"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     data-brew-copy-and-open
-                    data-card-id="{{ $cardId }}"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0a66c2] hover:bg-[#084e96] text-white no-underline shrink-0 shadow-2xs">
-                    <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
-                    <span>Copy &amp; Open LinkedIn</span>
-                  </a>
+                    data-brew-title="{{ $page.Title }}"
+                    data-brew-takeaway="{{ $takeaway }}"
+                    data-brew-body="{{ $page.Plain }}"
+                    data-brew-hashtags="{{ $hashtags }}"
+                    data-brew-url="{{ $permalink }}"
+                    class="w-full py-1.5 px-3 rounded-lg bg-[#0a66c2] hover:bg-[#004182] text-white text-[11px] font-semibold cursor-pointer border-0 transition-colors">
+                    Copy &amp; Open LinkedIn →
+                  </button>
                 </div>
               </div>
             </div>
-
           </article>
         {{ end }}
       </div>
 
+      <!-- Bottom Coffee-Break Digest Strip -->
+      <section aria-labelledby="brew-digest-heading" class="mt-12 rounded-2xl border border-sky-200/80 dark:border-slate-800 bg-gradient-to-r from-sky-50 via-white to-sky-50/70 dark:from-[#0b162a] dark:via-[#0c1220] dark:to-[#0f223d] p-6 sm:p-7 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="max-w-lg">
+            <h2 id="brew-digest-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1 m-0">
+              Get More Cloud Brews
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 m-0">
+              Subscribe to receive 60-second engineering concepts, cloud architecture diagrams, and deep-dive guides.
+            </p>
+          </div>
+          <form action="{{ `newsletter/` | relLangURL }}" method="get" data-supabase-subscribe class="flex flex-col sm:flex-row gap-2 w-full md:w-auto md:min-w-[360px]">
+            <input type="email" name="email" required placeholder="Enter your email address" aria-label="Email address for Cloud Brew newsletter" class="flex-1 px-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-0 shrink-0">
+              Subscribe →
+            </button>
+          </form>
+        </div>
+      </section>
+
     </div>
   </section>
 
-  <!-- Inline Script for Search, Filtering, and 1-Click LinkedIn Post Formatting -->
+  <!-- ========================================================================= -->
+  <!-- 3. DISCOVERY MODE: FULL-SCREEN VERTICAL SWIPEABLE MICRO-LEARNING DIALOG   -->
+  <!-- ========================================================================= -->
+  <dialog id="brew-discovery-dialog"
+          closedby="any"
+          aria-labelledby="brew-discovery-title"
+          class="brew-discovery-dialog">
+
+    <!-- Top Discovery Chrome: Progress Bars + Topic Pills + Close -->
+    <div class="shrink-0 px-4 sm:px-6 pt-3 pb-2.5 bg-[#071329]/95 border-b border-slate-800/90 backdrop-blur-md z-20">
+      <div class="max-w-3xl mx-auto space-y-2.5">
+        <!-- Segmented Story Progress Bars -->
+        <div id="brew-story-bars" class="flex items-center gap-1.5" aria-hidden="true">
+          {{ range $index, $page := $brewPages }}
+            <div data-story-bar="{{ $index }}" class="h-1 flex-1 rounded-full bg-slate-700/80 overflow-hidden">
+              <div class="h-full w-0 bg-sky-400 transition-all duration-300"></div>
+            </div>
+          {{ end }}
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
+              <i class="fa-solid fa-mug-hot text-xs" aria-hidden="true"></i>
+            </span>
+            <div class="min-w-0">
+              <h2 id="brew-discovery-title" class="text-xs sm:text-sm font-bold text-white m-0 truncate">
+                Cloud Brew · Discovery Mode
+              </h2>
+              <p id="brew-discovery-counter" class="font-mono text-[11px] text-sky-300 m-0 tabular-nums">
+                01 / {{ printf "%02d" $totalCount }} · {{ sub $totalCount 1 }} remaining
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="brew-discovery-close"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0">
+            <i class="fa-solid fa-grid-2 text-[11px]" aria-hidden="true"></i>
+            <span>Exit to Explore</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Status Region for Vertical Carousel -->
+    <p id="brew-discovery-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <!-- Vertical Swipeable Full-Viewport Feed (TikTok / Reels Micro-Learning UX) -->
+    <div id="brew-vertical-feed"
+         class="brew-vertical-feed"
+         role="region"
+         aria-roledescription="carousel"
+         aria-label="Cloud Brew vertical micro-learning feed"
+         tabindex="0">
+      {{ range $index, $page := $brewPages }}
+        {{ $topicSlug := $page.Params.topic_slug | default "cloud" }}
+        {{ $topicLabel := $page.Params.topic | default "Cloud Architecture" }}
+        {{ $shotTime := $page.Params.shot_time | default "45 seconds" }}
+        {{ $durationLabel := "45 seconds" }}
+        {{ if in (lower $shotTime) "1" }}{{ $durationLabel = "60 seconds" }}{{ end }}
+        {{ $takeaway := $page.Params.takeaway | default "" }}
+        {{ $hashtags := delimit ($page.Params.hashtags | default (slice "#CloudArchitecture" "#DevOps" "#GCloudCafe")) " " }}
+        {{ $permalink := $page.Permalink }}
+        {{ $slugId := $page.File.ContentBaseName }}
+        {{ $slideNum := add $index 1 }}
+        {{ $isLast := eq $slideNum $totalCount }}
+
+        {{ $visualImage := $page.Params.image | default "" }}
+        {{ $relatedPage := false }}
+        {{ with $page.Params.related_url }}
+          {{ $relSlug := strings.TrimSuffix "/" (strings.TrimPrefix "/" .) }}
+          {{ with site.GetPage $relSlug }}
+            {{ $relatedPage = . }}
+            {{ if and (not $visualImage) .Params.image }}
+              {{ $visualImage = .Params.image }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+
+        <div class="brew-vertical-slide"
+             role="group"
+             aria-roledescription="slide"
+             aria-label="Brew {{ $slideNum }} of {{ $totalCount }}: {{ $page.Title }}"
+             data-discovery-slide="{{ $index }}"
+             data-discovery-slug="{{ $slugId }}">
+          <article class="w-full max-w-2xl rounded-3xl bg-[#0b1933] border border-sky-500/25 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-6.25rem)]">
+            <!-- Card Top Meta Strip -->
+            <div class="px-5 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-2 shrink-0">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-sky-400 tabular-nums">
+                {{ $topicLabel }} · {{ printf "%02d" $slideNum }}/{{ printf "%02d" $totalCount }}
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 font-mono text-[11px] font-semibold text-sky-200 tabular-nums">
+                <i class="fa-regular fa-clock text-[10px]" aria-hidden="true"></i>
+                <span>{{ $durationLabel }}</span>
+              </span>
+            </div>
+
+            <!-- Scrollable Inner Learning Body (Never clips on smaller laptop viewports) -->
+            <div class="px-5 sm:px-6 pb-4 overflow-y-auto space-y-4 flex-1">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-snug tracking-tight m-0" style="text-wrap: balance;">
+                {{ $page.Title }}
+              </h3>
+
+              <!-- Visual-First Explanation Artwork -->
+              {{ if $visualImage }}
+                <div class="pub-card-media w-full aspect-[16/9] max-h-[30dvh] rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-950">
+                  {{ partial "image" (dict "Src" $visualImage "Context" ($relatedPage | default $page) "Alt" $page.Title "Class" "w-full h-full object-cover" "Loading" "lazy") }}
+                </div>
+              {{ end }}
+
+              <!-- Concise Concept Explanation -->
+              <p class="text-sm sm:text-[15px] text-slate-200 leading-relaxed m-0">
+                {{ $page.Params.description | default ($page.Summary | plainify | truncate 240) }}
+              </p>
+
+              <!-- The Takeaway Punchline Box -->
+              {{ if $takeaway }}
+                <div class="rounded-2xl bg-sky-500/15 border border-sky-400/30 p-4">
+                  <div class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1.5">
+                    <i class="fa-solid fa-lightbulb text-amber-400 text-xs" aria-hidden="true"></i>
+                    <span>The Takeaway</span>
+                  </div>
+                  <p class="text-sm sm:text-[15px] font-semibold text-white leading-relaxed m-0">
+                    {{ $takeaway }}
+                  </p>
+                </div>
+              {{ end }}
+            </div>
+
+            <!-- Action & Swipe Footer -->
+            <div class="px-5 sm:px-6 py-3.5 bg-[#081226] border-t border-slate-800/90 flex items-center justify-between gap-3 flex-wrap shrink-0">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-bookmark-btn
+                  data-article-url="{{ $page.RelPermalink }}"
+                  data-article-title="{{ $page.Title }}"
+                  data-article-category="{{ $topicLabel }}"
+                  data-article-readtime="{{ $durationLabel }}"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition-colors cursor-pointer border-0">
+                  <i class="fa-regular fa-bookmark text-[11px]" aria-hidden="true"></i>
+                  <span>Save</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-brew-copy-linkedin
+                  data-brew-title="{{ $page.Title }}"
+                  data-brew-takeaway="{{ $takeaway }}"
+                  data-brew-body="{{ $page.Plain }}"
+                  data-brew-hashtags="{{ $hashtags }}"
+                  data-brew-url="{{ $permalink }}"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition-colors cursor-pointer border-0">
+                  <i class="fa-solid fa-share-nodes text-[11px]" aria-hidden="true"></i>
+                  <span>Share</span>
+                </button>
+
+                {{ with $page.Params.related_url }}
+                  <a href="{{ . | relLangURL }}"
+                     class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-600 border border-sky-400/35 text-sky-200 hover:text-white text-xs font-semibold no-underline transition-colors">
+                    <span>Deep dive</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                {{ end }}
+              </div>
+
+              {{ if not $isLast }}
+                <button
+                  type="button"
+                  data-discovery-next
+                  class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors cursor-pointer border-0">
+                  <span>Next insight</span>
+                  <i class="fa-solid fa-arrow-down text-[10px]" aria-hidden="true"></i>
+                </button>
+              {{ else }}
+                <button
+                  type="button"
+                  data-discovery-finish
+                  class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors cursor-pointer border-0">
+                  <i class="fa-solid fa-circle-check text-[11px]" aria-hidden="true"></i>
+                  <span>Done · Back to Explore</span>
+                </button>
+              {{ end }}
+            </div>
+          </article>
+        </div>
+      {{ end }}
+    </div>
+
+    <!-- Desktop Right-Side Floating Vertical Up/Down Controls -->
+    <div class="hidden md:flex flex-col gap-2 fixed right-6 top-1/2 -translate-y-1/2 z-30">
+      <button type="button" id="brew-discovery-prev" aria-label="Previous insight" class="brew-nav-arrow w-11 h-11 rounded-full bg-white/10 hover:bg-sky-600 border border-white/20 text-white inline-flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer">
+        <i class="fa-solid fa-chevron-up text-sm" aria-hidden="true"></i>
+      </button>
+      <button type="button" id="brew-discovery-next-float" aria-label="Next insight" class="brew-nav-arrow w-11 h-11 rounded-full bg-white/10 hover:bg-sky-600 border border-white/20 text-white inline-flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer">
+        <i class="fa-solid fa-chevron-down text-sm" aria-hidden="true"></i>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="brew-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold shadow-xl"></div>
+
+  {{/* Vanilla JS: Explore Search/Topic Filters + LinkedIn Copy/Preview + Vertical Discovery Mode + Learned Tracker */}}
   <script>
     (function () {
-      const searchInput = document.getElementById('brew-search-input');
-      const searchClear = document.getElementById('brew-search-clear');
-      const resultCount = document.getElementById('brew-result-count');
-      const emptyState = document.getElementById('brew-empty-state');
-      const resetBtn = document.getElementById('brew-reset-filters-btn');
-      const topicChips = document.querySelectorAll('[data-brew-topic]');
-      const cards = Array.from(document.querySelectorAll('[data-brew-card]'));
+      function initCloudBrew() {
+        var root = document.getElementById('cloud-brew-section');
+        if (!root || root.dataset.brewBound === '1') return;
+        root.dataset.brewBound = '1';
 
-      let activeTopic = 'all';
-      let searchQuery = '';
+        var LEARNED_KEY = 'gcloudcafe_learned_brews_v1';
+        var searchInput = document.getElementById('brew-search-input');
+        var searchClear = document.getElementById('brew-search-clear');
+        var resultCount = document.getElementById('brew-result-count');
+        var emptyState = document.getElementById('brew-empty-state');
+        var resetBtn = document.getElementById('brew-reset-filters-btn');
+        var topicBtns = Array.prototype.slice.call(document.querySelectorAll('#brew-topic-chips [data-brew-topic]'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('[data-brew-card]'));
+        var learnedCounter = document.getElementById('brew-learned-counter');
+        var toastEl = document.getElementById('brew-toast');
 
-      function buildLinkedInText(cardEl, title, takeaway, hashtags, url) {
-        const proseEl = cardEl.querySelector('.brew-card-prose');
-        const blocks = [];
+        var dialog = document.getElementById('brew-discovery-dialog');
+        var feed = document.getElementById('brew-vertical-feed');
+        var slides = feed ? Array.prototype.slice.call(feed.querySelectorAll('[data-discovery-slide]')) : [];
+        var storyBars = Array.prototype.slice.call(document.querySelectorAll('#brew-story-bars [data-story-bar]'));
+        var counterEl = document.getElementById('brew-discovery-counter');
+        var statusEl = document.getElementById('brew-discovery-status');
+        var closeBtn = document.getElementById('brew-discovery-close');
+        var prevBtn = document.getElementById('brew-discovery-prev');
+        var nextFloatBtn = document.getElementById('brew-discovery-next-float');
 
-        if (proseEl) {
-          Array.from(proseEl.children).forEach(function (node) {
-            const tag = node.tagName.toLowerCase();
-            if (tag === 'p') {
-              const txt = node.innerText.trim();
-              if (txt) blocks.push(txt);
-            } else if (tag === 'ul' || tag === 'ol') {
-              const items = Array.from(node.querySelectorAll('li')).map(function (li, idx) {
-                const prefix = tag === 'ol' ? (idx + 1) + '. ' : '• ';
-                return prefix + li.innerText.trim();
-              });
-              if (items.length) blocks.push(items.join('\n'));
+        var activeTopic = 'all';
+        var query = '';
+        var currentSlide = 0;
+        var settledSlide = -1;
+        var scrollTimer = null;
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function showToast(msg) {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.remove('hidden');
+          clearTimeout(toastEl._t);
+          toastEl._t = setTimeout(function () {
+            toastEl.classList.add('hidden');
+          }, 2400);
+        }
+
+        function loadLearned() {
+          try {
+            return JSON.parse(localStorage.getItem(LEARNED_KEY) || '{}') || {};
+          } catch (e) {
+            return {};
+          }
+        }
+
+        function markLearned(slug) {
+          if (!slug) return;
+          var map = loadLearned();
+          if (!map[slug]) {
+            map[slug] = Date.now();
+            try { localStorage.setItem(LEARNED_KEY, JSON.stringify(map)); } catch (e) {}
+          }
+          renderLearnedUI(map);
+        }
+
+        function renderLearnedUI(map) {
+          var count = 0;
+          cards.forEach(function (card) {
+            var slug = card.getAttribute('data-brew-slug');
+            var pill = card.querySelector('[data-brew-learned-pill="' + slug + '"]');
+            if (map[slug]) {
+              count++;
+              if (pill) pill.classList.remove('hidden');
             }
           });
-        }
-
-        const parts = ['☕ ' + title, ''];
-        if (blocks.length) {
-          parts.push(blocks.join('\n\n'));
-          parts.push('');
-        }
-        if (takeaway) {
-          parts.push('💡 Key Takeaway:\n' + takeaway);
-          parts.push('');
-        }
-        parts.push('🔗 Full perspective on GCloudCafe: ' + url);
-        if (hashtags) {
-          parts.push('');
-          parts.push(hashtags);
-        }
-        return parts.join('\n');
-      }
-
-      // Pre-populate preview textareas
-      document.querySelectorAll('[data-brew-copy-linkedin]').forEach(function (btn) {
-        const cardId = btn.getAttribute('data-card-id');
-        const cardEl = btn.closest('[data-brew-card]');
-        const textarea = document.getElementById(cardId + '-textarea');
-        const previewWrap = document.getElementById(cardId + '-preview');
-        if (!cardEl || !textarea) return;
-
-        const formatted = buildLinkedInText(
-          cardEl,
-          btn.getAttribute('data-title') || '',
-          btn.getAttribute('data-takeaway') || '',
-          btn.getAttribute('data-hashtags') || '',
-          btn.getAttribute('data-url') || window.location.href
-        );
-        textarea.value = formatted;
-        textarea.removeAttribute('readonly');
-
-        const countEl = previewWrap ? previewWrap.querySelector('[data-brew-char-count]') : null;
-        if (countEl) {
-          countEl.textContent = formatted.length + ' / 3,000 chars';
-          textarea.addEventListener('input', function () {
-            countEl.textContent = textarea.value.length + ' / 3,000 chars';
-          });
-        }
-      });
-
-      // Copy for LinkedIn button handler
-      document.querySelectorAll('[data-brew-copy-linkedin]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const cardId = btn.getAttribute('data-card-id');
-          const textarea = document.getElementById(cardId + '-textarea');
-          const textToCopy = textarea ? textarea.value : '';
-
-          navigator.clipboard.writeText(textToCopy).then(function () {
-            const labelSpan = btn.querySelector('span');
-            const originalText = labelSpan ? labelSpan.textContent : 'Copy for LinkedIn';
-            if (labelSpan) labelSpan.textContent = 'Copied for LinkedIn!';
-            btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-            btn.classList.remove('bg-[#0a66c2]', 'hover:bg-[#084e96]');
-
-            setTimeout(function () {
-              if (labelSpan) labelSpan.textContent = originalText;
-              btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-              btn.classList.add('bg-[#0a66c2]', 'hover:bg-[#084e96]');
-            }, 2200);
-          });
-        });
-      });
-
-      // Copy & Open LinkedIn handler
-      document.querySelectorAll('[data-brew-copy-and-open]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          const cardId = link.getAttribute('data-card-id');
-          const textarea = document.getElementById(cardId + '-textarea');
-          if (textarea && navigator.clipboard) {
-            navigator.clipboard.writeText(textarea.value);
+          if (learnedCounter) {
+            var span = learnedCounter.querySelector('span:last-child');
+            if (span) span.textContent = count + '/' + cards.length + ' learned';
           }
-        });
-      });
+        }
+        renderLearnedUI(loadLearned());
 
-      // Preview drawer toggle
-      document.querySelectorAll('[data-brew-toggle-preview]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const cardId = btn.getAttribute('data-card-id');
-          const previewEl = document.getElementById(cardId + '-preview');
-          if (!previewEl) return;
-          const isHidden = previewEl.classList.contains('hidden');
-          previewEl.classList.toggle('hidden');
-          const span = btn.querySelector('span');
-          if (span) span.textContent = isHidden ? 'Hide Preview' : 'Preview Post';
-        });
-      });
+        function formatLinkedInPost(el) {
+          var title = el.getAttribute('data-brew-title') || '';
+          var takeaway = el.getAttribute('data-brew-takeaway') || '';
+          var body = (el.getAttribute('data-brew-body') || '').trim().slice(0, 520);
+          var tags = el.getAttribute('data-brew-hashtags') || '';
+          var url = el.getAttribute('data-brew-url') || '';
+          return title + '\n\n' + body + (body.length >= 520 ? '...' : '') + '\n\nThe Takeaway:\n' + takeaway + '\n\nRead more: ' + url + '\n\n' + tags;
+        }
 
-      // Copy permalink handler
-      document.querySelectorAll('[data-brew-copy-url]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const url = btn.getAttribute('data-brew-copy-url');
-          if (!url || !navigator.clipboard) return;
-          navigator.clipboard.writeText(url).then(function () {
-            const icon = btn.querySelector('i');
-            if (icon) {
-              icon.className = 'fa-solid fa-check text-[11px] text-emerald-500';
-              setTimeout(function () {
-                icon.className = 'fa-solid fa-link text-[11px]';
-              }, 1800);
+        function copyText(text, msg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { showToast(msg); }).catch(function () { showToast(msg); });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showToast(msg);
+          }
+        }
+
+        function applyFilters() {
+          var visible = 0;
+          var q = query.trim().toLowerCase();
+          cards.forEach(function (card) {
+            var topic = card.getAttribute('data-topic') || '';
+            var haystack = card.getAttribute('data-search') || '';
+            var ok = (activeTopic === 'all' || topic === activeTopic) && (!q || haystack.indexOf(q) !== -1);
+            card.style.display = ok ? '' : 'none';
+            if (ok) visible++;
+          });
+          if (resultCount) {
+            resultCount.textContent = visible === cards.length
+              ? 'Showing all ' + cards.length + ' brews'
+              : 'Showing ' + visible + ' of ' + cards.length + ' brews';
+          }
+          if (emptyState) emptyState.classList.toggle('hidden', visible > 0);
+        }
+
+        topicBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeTopic = this.getAttribute('data-brew-topic') || 'all';
+            topicBtns.forEach(function (b) {
+              b.classList.remove('is-active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            this.classList.add('is-active');
+            this.setAttribute('aria-selected', 'true');
+            applyFilters();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            query = searchInput.value || '';
+            if (searchClear) searchClear.classList.toggle('hidden', !query.length);
+            applyFilters();
+          });
+        }
+        if (searchClear && searchInput) {
+          searchClear.addEventListener('click', function () {
+            searchInput.value = '';
+            query = '';
+            searchClear.classList.add('hidden');
+            applyFilters();
+            searchInput.focus();
+          });
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            activeTopic = 'all';
+            query = '';
+            if (searchInput) searchInput.value = '';
+            if (searchClear) searchClear.classList.add('hidden');
+            topicBtns.forEach(function (b) {
+              var isAll = b.getAttribute('data-brew-topic') === 'all';
+              b.classList.toggle('is-active', isAll);
+              b.setAttribute('aria-selected', isAll ? 'true' : 'false');
+            });
+            applyFilters();
+          });
+        }
+
+        // Discovery Mode Vertical Carousel Helpers
+        function getNearestVerticalSlide() {
+          if (!feed || !slides.length) return 0;
+          var top = feed.scrollTop;
+          var best = 0;
+          var bestDist = Infinity;
+          for (var i = 0; i < slides.length; i++) {
+            var d = Math.abs(slides[i].offsetTop - top);
+            if (d < bestDist) {
+              bestDist = d;
+              best = i;
             }
-          });
-        });
-      });
-
-      // Filtering & Search logic
-      function applyFilters() {
-        let visible = 0;
-        const q = searchQuery.trim().toLowerCase();
-
-        cards.forEach(function (card) {
-          const topic = card.getAttribute('data-topic') || '';
-          const haystack = card.getAttribute('data-search') || '';
-          const matchesTopic = activeTopic === 'all' || topic === activeTopic;
-          const matchesSearch = !q || haystack.indexOf(q) !== -1;
-
-          if (matchesTopic && matchesSearch) {
-            card.classList.remove('hidden');
-            visible++;
-          } else {
-            card.classList.add('hidden');
           }
-        });
-
-        if (resultCount) {
-          resultCount.textContent =
-            visible === cards.length
-              ? 'Showing all ' + cards.length + ' shots'
-              : 'Showing ' + visible + ' of ' + cards.length + ' shots';
+          return best;
         }
 
-        if (emptyState) {
-          if (visible === 0) {
-            emptyState.classList.remove('hidden');
-            emptyState.classList.add('flex');
-          } else {
-            emptyState.classList.add('hidden');
-            emptyState.classList.remove('flex');
+        function syncDiscoveryUI(idx, announce) {
+          currentSlide = idx;
+          var total = slides.length;
+          var rem = Math.max(0, total - idx - 1);
+          if (counterEl) {
+            var numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+            var totStr = (total < 10 ? '0' : '') + total;
+            counterEl.textContent = numStr + ' / ' + totStr + ' · ' + (rem === 0 ? 'Final insight' : rem + ' remaining');
+          }
+          storyBars.forEach(function (bar, i) {
+            var fill = bar.firstElementChild;
+            if (fill) fill.style.width = i <= idx ? '100%' : '0%';
+          });
+          if (prevBtn) {
+            var wasFocusedPrev = document.activeElement === prevBtn;
+            prevBtn.disabled = idx <= 0;
+            if (prevBtn.disabled && wasFocusedPrev && nextFloatBtn) nextFloatBtn.focus();
+          }
+          if (nextFloatBtn) {
+            var wasFocusedNext = document.activeElement === nextFloatBtn;
+            nextFloatBtn.disabled = idx >= total - 1;
+            if (nextFloatBtn.disabled && wasFocusedNext && prevBtn) prevBtn.focus();
+          }
+          if (slides[idx]) {
+            markLearned(slides[idx].getAttribute('data-discovery-slug'));
+          }
+          if (announce && idx !== settledSlide) {
+            settledSlide = idx;
+            if (statusEl) statusEl.textContent = 'Brew ' + (idx + 1) + ' of ' + total;
           }
         }
-      }
 
-      topicChips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          activeTopic = chip.getAttribute('data-brew-topic') || 'all';
-          topicChips.forEach(function (c) {
-            c.classList.toggle('is-active', c === chip);
+        function scrollToVerticalSlide(idx, instant) {
+          if (!feed || !slides.length) return;
+          var clamped = Math.max(0, Math.min(slides.length - 1, idx));
+          feed.scrollTo({
+            top: slides[clamped].offsetTop,
+            behavior: instant || prefersReduced ? 'auto' : 'smooth'
           });
-          applyFilters();
-        });
-      });
+          syncDiscoveryUI(clamped, false);
+        }
 
-      if (searchInput) {
-        searchInput.addEventListener('input', function () {
-          searchQuery = searchInput.value || '';
-          if (searchClear) {
-            searchClear.classList.toggle('hidden', !searchQuery.length);
+        function openDiscovery(startIdx) {
+          if (!dialog) return;
+          if (!dialog.open && typeof dialog.showModal === 'function') {
+            dialog.showModal();
           }
-          applyFilters();
-        });
-      }
-
-      if (searchClear && searchInput) {
-        searchClear.addEventListener('click', function () {
-          searchInput.value = '';
-          searchQuery = '';
-          searchClear.classList.add('hidden');
-          applyFilters();
-          searchInput.focus();
-        });
-      }
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          activeTopic = 'all';
-          searchQuery = '';
-          if (searchInput) searchInput.value = '';
-          if (searchClear) searchClear.classList.add('hidden');
-          topicChips.forEach(function (c) {
-            c.classList.toggle('is-active', c.getAttribute('data-brew-topic') === 'all');
+          settledSlide = -1;
+          requestAnimationFrame(function () {
+            scrollToVerticalSlide(startIdx || 0, true);
+            if (feed) feed.focus({ preventScroll: true });
           });
-          applyFilters();
+        }
+
+        function closeDiscovery() {
+          if (dialog && dialog.open && typeof dialog.close === 'function') {
+            dialog.close();
+          }
+        }
+
+        if (feed) {
+          feed.addEventListener('scroll', function () {
+            if (!('onscrollend' in window)) {
+              clearTimeout(scrollTimer);
+              scrollTimer = setTimeout(function () {
+                syncDiscoveryUI(getNearestVerticalSlide(), true);
+              }, 120);
+            }
+          }, { passive: true });
+
+          if ('onscrollend' in window) {
+            feed.addEventListener('scrollend', function () {
+              syncDiscoveryUI(getNearestVerticalSlide(), true);
+            });
+          }
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeDiscovery);
+        if (prevBtn) prevBtn.addEventListener('click', function () { scrollToVerticalSlide(currentSlide - 1, false); });
+        if (nextFloatBtn) nextFloatBtn.addEventListener('click', function () { scrollToVerticalSlide(currentSlide + 1, false); });
+
+        // Safari closedby="any" fallback
+        if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+          var downOutside = false;
+          dialog.addEventListener('pointerdown', function (e) { downOutside = e.target === dialog; });
+          dialog.addEventListener('pointerup', function (e) { if (downOutside && e.target === dialog) closeDiscovery(); });
+        }
+
+        // Keyboard vertical swipe navigation inside Discovery Mode
+        document.addEventListener('keydown', function (e) {
+          if (!dialog || !dialog.open) return;
+          var tag = document.activeElement ? document.activeElement.tagName : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+          if (e.key === 'ArrowDown' || e.key === 'j') {
+            e.preventDefault();
+            scrollToVerticalSlide(currentSlide + 1, false);
+          } else if (e.key === 'ArrowUp' || e.key === 'k') {
+            e.preventDefault();
+            scrollToVerticalSlide(currentSlide - 1, false);
+          }
         });
+
+        // Delegated click listeners (Launch Discovery, LinkedIn Copy/Preview, Next Insight)
+        document.addEventListener('click', function (e) {
+          var launchBtn = e.target.closest('[data-launch-discovery]');
+          if (launchBtn) {
+            e.preventDefault();
+            var idx = parseInt(launchBtn.getAttribute('data-launch-discovery'), 10);
+            openDiscovery(isNaN(idx) ? 0 : idx);
+            return;
+          }
+          var nextBtn = e.target.closest('[data-discovery-next]');
+          if (nextBtn) {
+            e.preventDefault();
+            scrollToVerticalSlide(currentSlide + 1, false);
+            return;
+          }
+          var finishBtn = e.target.closest('[data-discovery-finish]');
+          if (finishBtn) {
+            e.preventDefault();
+            closeDiscovery();
+            return;
+          }
+          var copyBtn = e.target.closest('[data-brew-copy-linkedin]');
+          if (copyBtn) {
+            e.preventDefault();
+            copyText(formatLinkedInPost(copyBtn), 'Formatted LinkedIn post copied');
+            return;
+          }
+          var copyOpenBtn = e.target.closest('[data-brew-copy-and-open]');
+          if (copyOpenBtn) {
+            e.preventDefault();
+            copyText(formatLinkedInPost(copyOpenBtn), 'Copied! Opening LinkedIn...');
+            var u = copyOpenBtn.getAttribute('data-brew-url') || window.location.href;
+            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u), '_blank', 'noopener,noreferrer');
+            return;
+          }
+          var previewBtn = e.target.closest('[data-brew-toggle-preview]');
+          if (previewBtn) {
+            e.preventDefault();
+            var card = previewBtn.closest('[data-brew-card]');
+            var box = card ? card.querySelector('[data-brew-preview-box]') : null;
+            var pre = card ? card.querySelector('[data-brew-preview-text]') : null;
+            var srcBtn = card ? card.querySelector('[data-brew-copy-linkedin]') : null;
+            if (box) {
+              var opening = box.classList.contains('hidden');
+              if (opening && pre && srcBtn) pre.textContent = formatLinkedInPost(srcBtn);
+              box.classList.toggle('hidden', !opening);
+              previewBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+            }
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCloudBrew);
+      } else {
+        initCloudBrew();
       }
     })();
   </script>
 {{ end }}
-
