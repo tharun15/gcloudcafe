@@ -1680,6 +1680,17 @@ table {
   box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
 }
 
+/* Embedded Series Organization Roadmap (<details>) inside Homepage Article Cards */
+.pub-series-roadmap > summary {
+  list-style: none;
+}
+.pub-series-roadmap > summary::-webkit-details-marker {
+  display: none;
+}
+.pub-series-roadmap[open] .pub-series-chevron {
+  transform: rotate(180deg);
+}
+
 #pulse-provider-chips,
 #pulse-domain-chips {
   display: flex;
