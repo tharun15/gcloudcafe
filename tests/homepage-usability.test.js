@@ -165,9 +165,9 @@ describe('Homepage & Site-Wide Usability Heuristics & Accessibility Suite', () =
     const cardHtml = fs.readFileSync(path.join(rootDir, 'layouts/partials/components/blog-card.html'), 'utf8');
     const indexHtml = fs.readFileSync(path.join(rootDir, 'layouts/index.html'), 'utf8');
 
-    // Keep feed section heading screen-reader only so filter bar stays uncluttered
-    expect(indexHtml).toContain('id="articles-heading" class="sr-only"');
-    expect(indexHtml).toContain('id="articles-feed-count" class="sr-only"');
+    // Visible Latest Articles heading and live count above the topic filter bar
+    expect(indexHtml).toContain('id="articles-heading"');
+    expect(indexHtml).toContain('id="articles-feed-count"');
 
     // Compact flex-wrap series stepper strip that fits all parts (including 7-part tracks) without overflow
     expect(heroHtml).toContain('editorial-series-kicker');

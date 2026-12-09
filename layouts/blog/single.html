@@ -492,4 +492,17 @@
     });
   </script>
   {{ end }}
+
+  {{ if .Params.series }}
+  <script>
+    (function () {
+      try {
+        var key = 'gcloudcafe_series_progress_v1';
+        var map = JSON.parse(localStorage.getItem(key) || '{}') || {};
+        map['{{ .RelPermalink }}'] = Date.now();
+        localStorage.setItem(key, JSON.stringify(map));
+      } catch (e) {}
+    })();
+  </script>
+  {{ end }}
 {{ end }}

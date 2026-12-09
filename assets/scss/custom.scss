@@ -1619,13 +1619,13 @@ table {
 
   &.is-active {
     background-color: #ffffff !important;
-    color: #0284c7 !important;
-    border-bottom: 2px solid #0284c7 !important;
-    font-weight: 700 !important;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    color: #0f172a !important;
+    border-bottom: none !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.06) !important;
 
     * {
-      color: #0284c7 !important;
+      color: #0f172a !important;
     }
   }
 }
@@ -1644,14 +1644,458 @@ table {
 :root.dark .pulse-filter-chip.is-active,
 .dark .pulse-filter-chip.is-active {
   background-color: #0f172a !important;
-  color: #38bdf8 !important;
-  border-bottom: 2px solid #38bdf8 !important;
-  font-weight: 700 !important;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+  border-bottom: none !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 
   * {
-    color: #38bdf8 !important;
+    color: #f8fafc !important;
   }
+}
+
+/* Publication Homepage: guarantee crisp full-bleed <picture> & .img thumbnail fills */
+.pub-card-media picture,
+.pub-card-media img,
+.pub-card-media img.img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.pub-track-card,
+.pub-article-card {
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pub-track-card:hover,
+.pub-article-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -12px rgba(2, 132, 199, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.dark .pub-track-card:hover,
+.dark .pub-article-card:hover {
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Embedded Series Organization Roadmap (<details>) inside Homepage Article Cards */
+.pub-series-roadmap > summary {
+  list-style: none;
+}
+.pub-series-roadmap > summary::-webkit-details-marker {
+  display: none;
+}
+.pub-series-roadmap[open] .pub-series-chevron {
+  transform: rotate(180deg);
+}
+
+/* Reimagined Engineering Series Page Styles */
+#series-explorer-section.pulse-hero-backdrop {
+  background: transparent !important;
+}
+#series-explorer-section.pulse-hero-backdrop::before,
+#series-explorer-section.pulse-hero-backdrop::after {
+  display: none !important;
+}
+
+.series-card-drawer > summary {
+  list-style: none;
+}
+.series-card-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+.series-card-drawer[open] .series-drawer-chevron {
+  transform: rotate(180deg);
+}
+
+.series-filter-btn.is-active,
+:root.dark .series-filter-btn.is-active,
+.dark .series-filter-btn.is-active {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35) !important;
+}
+.series-filter-btn.is-active *,
+:root.dark .series-filter-btn.is-active *,
+.dark .series-filter-btn.is-active * {
+  color: #ffffff !important;
+}
+
+/* Homepage Learning Tracks Interactive Carousel (MWG carousel compliant) */
+.tracks-carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  padding-bottom: 0.375rem;
+}
+.tracks-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tracks-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.tracks-carousel-slide {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .tracks-carousel-slide {
+    flex: 0 0 calc(50% - 0.625rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tracks-carousel-slide {
+    flex: 0 0 calc(28% - 0.85rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .tracks-carousel-slide {
+    flex: 0 0 calc(27.5% - 0.85rem);
+  }
+}
+
+.tracks-carousel-btn {
+  touch-action: manipulation;
+}
+.tracks-carousel-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Accessible >= 24x24px marker touch targets with visible pill/dot shape (WCAG 2.5.8 + 1.4.1) */
+.tracks-marker-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tracks-marker-dot {
+  display: block;
+  height: 7px;
+  width: 7px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.dark .tracks-marker-dot {
+  background-color: #334155;
+}
+
+.tracks-marker-btn[aria-current="true"] .tracks-marker-dot {
+  width: 22px;
+  background-color: #0284c7;
+}
+
+.dark .tracks-marker-btn[aria-current="true"] .tracks-marker-dot {
+  background-color: #38bdf8;
+}
+
+/* Active selected track card ring */
+.pub-track-card.is-toc-open {
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2), 0 14px 32px -12px rgba(2, 132, 199, 0.22) !important;
+}
+.dark .pub-track-card.is-toc-open {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 16px 36px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+@keyframes tocPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tracks-toc-panel-animate {
+    animation: tocPanelReveal 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+/* Reimagined Cloud Brew: Explore Grid + Full-Screen Vertical Discovery Mode */
+#cloud-brew-section.pulse-hero-backdrop {
+  background: transparent !important;
+}
+#cloud-brew-section.pulse-hero-backdrop::before,
+#cloud-brew-section.pulse-hero-backdrop::after {
+  display: none !important;
+}
+
+.brew-discovery-dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 100dvw;
+  max-height: 100dvh;
+  width: 100dvw;
+  height: 100dvh;
+  background: #050c1b;
+  color: #f8fafc;
+  overscroll-behavior: contain;
+}
+
+.brew-discovery-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.brew-discovery-dialog::backdrop {
+  background: rgba(3, 8, 20, 0.92);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.brew-vertical-feed {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+
+.brew-vertical-feed::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brew-vertical-feed {
+    scroll-behavior: smooth;
+  }
+}
+
+.brew-vertical-slide {
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .brew-vertical-slide {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.brew-nav-arrow {
+  touch-action: manipulation;
+}
+.brew-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Cloud Brew Vertical TikTok-Style Snap Feed (Desktop) & Clean Touch-Swipe Deck (Mobile) */
+.brew-tiktok-stage {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  height: auto;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+.brew-tiktok-stage::-webkit-scrollbar {
+  display: none;
+}
+.brew-tiktok-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: stretch;
+  padding: 0.15rem 0 0.5rem 0;
+}
+.brew-tiktok-card-scroll {
+  overflow-y: visible;
+}
+
+@media (min-width: 768px) {
+  .brew-tiktok-stage {
+    display: block;
+    height: calc(100dvh - 13.5rem);
+    min-height: 560px;
+    max-height: 765px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+  }
+  .brew-tiktok-slide {
+    flex: none;
+    height: 100%;
+    min-height: 100%;
+    scroll-snap-align: start;
+  }
+  .brew-tiktok-card-scroll {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  }
+  .brew-tiktok-card-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .brew-tiktok-card-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.28);
+    border-radius: 9999px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brew-tiktok-stage {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Vertical TikTok rail pagination dots (>=24x24px accessible hit targets) */
+.brew-rail-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.brew-rail-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  transition: height 0.22s ease, background-color 0.22s ease;
+}
+.dark .brew-rail-dot {
+  background-color: #334155;
+}
+.brew-rail-dot-btn[aria-current="true"] .brew-rail-dot {
+  height: 22px;
+  background-color: #0284c7;
+}
+.dark .brew-rail-dot-btn[aria-current="true"] .brew-rail-dot {
+  background-color: #38bdf8;
+}
+
+@keyframes brewSwipeCueBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brew-swipe-cue-icon {
+    animation: brewSwipeCueBounce 1.7s ease-in-out infinite;
+  }
+}
+
+/* Crisp readable editorial prose inside text-first Brew slides */
+.brew-slide-prose p {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+}
+.brew-slide-prose p:last-child {
+  margin-bottom: 0;
+}
+.brew-slide-prose ul,
+.brew-slide-prose ol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.65rem 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .brew-slide-prose ul,
+  .brew-slide-prose ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+}
+.brew-slide-prose ul li,
+.brew-slide-prose ol li {
+  position: relative;
+  padding: 0.4rem 0.65rem 0.4rem 1.55rem;
+  margin: 0;
+  border-radius: 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  background: rgba(241, 245, 249, 0.72);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+.dark .brew-slide-prose ul li,
+.dark .brew-slide-prose ol li {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(30, 41, 59, 0.9);
+}
+.brew-slide-prose ul li::before,
+.brew-slide-prose ol li::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: 0.78rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #0284c7;
+}
+.dark .brew-slide-prose ul li::before,
+.dark .brew-slide-prose ol li::before,
+.brew-discovery-dialog .brew-slide-prose ul li::before,
+.brew-discovery-dialog .brew-slide-prose ol li::before {
+  background: #38bdf8;
+}
+.brew-discovery-dialog .brew-slide-prose ul li,
+.brew-discovery-dialog .brew-slide-prose ol li {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(56, 189, 248, 0.2);
+}
+.brew-slide-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.35rem;
+  background: rgba(148, 163, 184, 0.16);
 }
 
 #pulse-provider-chips,
