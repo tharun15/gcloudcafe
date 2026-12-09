@@ -1917,6 +1917,60 @@ table {
   cursor: not-allowed;
 }
 
+/* Cloud Brew Single-Post Horizontal Carousel (MWG carousel compliant) */
+.brew-single-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  scrollbar-width: none;
+}
+.brew-single-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brew-single-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+.brew-single-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* Crisp readable prose inside single-post Brew slides */
+.brew-slide-prose p {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+}
+.brew-slide-prose p:last-child {
+  margin-bottom: 0;
+}
+.brew-slide-prose ul,
+.brew-slide-prose ol {
+  margin: 0.65rem 0 0.9rem 1.25rem;
+  padding: 0;
+}
+.brew-slide-prose ul {
+  list-style-type: disc;
+}
+.brew-slide-prose ol {
+  list-style-type: decimal;
+}
+.brew-slide-prose li {
+  margin-bottom: 0.4rem;
+}
+.brew-slide-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.35rem;
+  background: rgba(148, 163, 184, 0.16);
+}
+
 #pulse-provider-chips,
 #pulse-domain-chips {
   display: flex;
