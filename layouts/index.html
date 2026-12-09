@@ -341,9 +341,9 @@
                 <div class="flex items-center flex-wrap gap-2 mb-1.5">
                   <button type="button"
                           data-close-toc-panel
-                          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 text-[11px] font-semibold transition-colors cursor-pointer">
-                    <i class="fa-solid fa-arrow-left text-[9px]" aria-hidden="true"></i>
-                    <span>All {{ $totalTracks }} tracks</span>
+                          class="group/back inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-sky-600 dark:bg-sky-500/20 dark:hover:bg-sky-500 text-white dark:text-sky-200 dark:hover:text-slate-950 border border-slate-900 dark:border-sky-400/50 text-xs font-bold shadow-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-[10px] transition-transform duration-200 group-hover/back:-translate-x-0.5" aria-hidden="true"></i>
+                    <span>Back to all {{ $totalTracks }} tracks</span>
                   </button>
                   <span class="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                     {{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }} · ~{{ $track.Minutes }} min{{ if gt $labCount 0 }} · {{ $labCount }} Lab{{ if gt $labCount 1 }}s{{ end }}{{ end }}
