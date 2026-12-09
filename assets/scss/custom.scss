@@ -1082,19 +1082,95 @@ kbd {
 
 /* ── 1. Native Cross-Document View Transitions (Disabled MPA Freeze/Flicker) ── */
 @media (prefers-reduced-motion: no-preference) {
+  /* Short cross-fade between pages. The header and ticker are pinned in their own
+     transition groups so only the content area fades, which avoids the old flicker. */
   @view-transition {
-    navigation: none;
+    navigation: auto;
   }
 
-  ::view-transition-old(root),
+  ::view-transition-group(root) {
+    animation-duration: 160ms;
+  }
+
+  ::view-transition-old(root) {
+    animation: 120ms ease-out both vt-fade-out;
+  }
+
   ::view-transition-new(root) {
-    animation: none !important;
+    animation: 180ms ease-in both vt-fade-in;
+  }
+
+  .bytedepth-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(site-header),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  @keyframes vt-fade-out {
+    to { opacity: 0; }
+  }
+
+  @keyframes vt-fade-in {
+    from { opacity: 0; }
   }
 }
 
-/* Persistent site header remains stationary during page transitions */
-.header {
-  /* view-transition-name: none; */
+/* ── Progressive loading: lightest first, heavier media gradually ── */
+
+/* Lazy images fade in once decoded; the box keeps its size so nothing jumps. */
+html.js img.img[loading="lazy"]:not(.is-loaded) {
+  opacity: 0;
+}
+
+html.js img.img[loading="lazy"] {
+  transition: opacity 0.35s ease-out;
+}
+
+/* Calm skeleton behind images that are still on their way */
+html.js picture:has(> img.img[loading="lazy"]:not(.is-loaded)),
+html.js .blog-card-media:has(img.img[loading="lazy"]:not(.is-loaded)) {
+  background: linear-gradient(100deg, #e2e8f0 30%, #f1f5f9 50%, #e2e8f0 70%) 0 0 / 200% 100%;
+  animation: img-skeleton 1.4s linear infinite;
+}
+
+html.dark.js picture:has(> img.img[loading="lazy"]:not(.is-loaded)),
+html.js.dark picture:has(> img.img[loading="lazy"]:not(.is-loaded)),
+html.js.dark .blog-card-media:has(img.img[loading="lazy"]:not(.is-loaded)) {
+  background: linear-gradient(100deg, #172033 30%, #1e293b 50%, #172033 70%) 0 0 / 200% 100%;
+  animation: img-skeleton 1.4s linear infinite;
+}
+
+@keyframes img-skeleton {
+  to { background-position: -200% 0; }
+}
+
+/* Skip rendering work for content below the fold until it is near the viewport. */
+#homepage-articles-feed > [data-article-card="true"]:nth-child(n + 5),
+.comments-section,
+[data-post-feedback],
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+footer {
+  contain-intrinsic-size: auto 480px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js img.img[loading="lazy"] {
+    transition: none;
+  }
+
+  html.js picture:has(> img.img[loading="lazy"]:not(.is-loaded)),
+  html.js .blog-card-media:has(img.img[loading="lazy"]:not(.is-loaded)) {
+    animation: none;
+  }
 }
 
 /* TOC rail smoothness */
