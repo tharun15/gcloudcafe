@@ -281,9 +281,9 @@
             <!-- 1. SERIES OVERVIEW FIRST (Larger Thumbnail Left + Hierarchy & Progress Right) -->
             <div class="p-4 sm:p-5">
               <div class="flex flex-col sm:flex-row items-stretch gap-4 sm:gap-5">
-                <!-- Larger Visual Thumbnail with Floating Status Pill -->
+                <!-- Larger Visual 16:10 Thumbnail with Floating Status Pill -->
                 <a href="{{ $part1.RelPermalink }}"
-                   class="pub-card-media relative block w-full sm:w-48 md:w-52 aspect-[16/10] sm:aspect-auto sm:min-h-[148px] rounded-xl overflow-hidden bg-slate-950 shrink-0 border border-slate-200/80 dark:border-slate-800 no-underline group/cover">
+                   class="pub-card-media relative block w-full sm:w-52 md:w-56 aspect-[16/10] sm:self-center rounded-xl overflow-hidden bg-slate-950 shrink-0 border border-slate-200/80 dark:border-slate-800 no-underline group/cover">
                   <!-- Dynamic Learning Status Pill (Updates via localStorage progress) -->
                   <span data-series-status-pill
                         class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm {{ if $isTrackComplete }}bg-emerald-600 text-white{{ else }}bg-amber-500 text-slate-950{{ end }}">
@@ -469,7 +469,8 @@
                aria-hidden="true"
                loading="lazy"
                decoding="async"
-               class="pointer-events-none select-none absolute inset-y-0 right-0 w-2/3 sm:w-1/2 h-full object-cover object-right opacity-15 dark:opacity-25" />
+               style="-webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to left, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 100%);"
+               class="pointer-events-none select-none absolute inset-y-0 right-0 w-3/4 sm:w-3/5 h-full object-cover object-right opacity-25 dark:opacity-35" />
         {{ end }}
         <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div class="max-w-xl">
