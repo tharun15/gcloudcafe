@@ -161,6 +161,26 @@
           "https://www.linkedin.com/company/gcloudcafe"
         ]
       }
+      {{ if .IsHome }}
+      {{ $homePosts := first 10 (sort (where (where site.RegularPages "Section" "blog") "Draft" false) "Date" "desc") }}
+      ,
+      {
+        "@type": "ItemList",
+        "@id": "{{ site.BaseURL }}#featured-guides",
+        "name": "GCloud Cafe Engineering Guides",
+        "itemListElement": [
+          {{ range $i, $p := $homePosts }}
+            {{ if $i }},{{ end }}
+            {
+              "@type": "ListItem",
+              "position": {{ add $i 1 }},
+              "url": "{{ $p.Permalink }}",
+              "name": {{ $p.Title | jsonify }}
+            }
+          {{ end }}
+        ]
+      }
+      {{ end }}
     ]
   }
   </script>
