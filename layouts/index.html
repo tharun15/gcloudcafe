@@ -565,27 +565,51 @@
 
           <div class="divide-y divide-slate-100 dark:divide-slate-800/80">
             {{ range $pulseItems }}
-              {{ $tagsStr := lower (delimit (.tags | default (slice)) " ") }}
-              {{ $iconCls := "fa-solid fa-cloud" }}
-              {{ $badgeCls := "bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border-sky-200/70 dark:border-sky-800/70" }}
-              {{ if or (in $tagsStr "kubernetes") (in $tagsStr "k8s") (in $tagsStr "cncf") }}
-                {{ $iconCls = "fa-solid fa-dharmachakra" }}
-                {{ $badgeCls = "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border-blue-200/70 dark:border-blue-800/70" }}
-              {{ else if or (in $tagsStr "aws") (in $tagsStr "amazon") }}
-                {{ $iconCls = "fa-brands fa-aws" }}
-                {{ $badgeCls = "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border-amber-200/70 dark:border-amber-800/70" }}
-              {{ else if or (in $tagsStr "ai") (in $tagsStr "llm") (in $tagsStr "agent") (in $tagsStr "vertex") }}
-                {{ $iconCls = "fa-solid fa-microchip" }}
-                {{ $badgeCls = "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-400 border-cyan-200/70 dark:border-cyan-800/70" }}
+              {{ $tagsStr := lower (printf "%s %s" (delimit (.tags | default (slice)) " ") (.title | default "")) }}
+              {{ $provider := "cloud" }}
+              {{ if or (in $tagsStr "gcp") (in $tagsStr "google cloud") (in $tagsStr "googlecloud") (in $tagsStr "gke") (in $tagsStr "bigquery") (in $tagsStr "vertex") }}
+                {{ $provider = "gcp" }}
+              {{ else if or (in $tagsStr "kubernetes") (in $tagsStr "k8s") (in $tagsStr "cncf") (in $tagsStr "kube-proxy") }}
+                {{ $provider = "k8s" }}
+              {{ else if or (in $tagsStr "aws") (in $tagsStr "amazon") (in $tagsStr "aurora") (in $tagsStr "eks") }}
+                {{ $provider = "aws" }}
+              {{ else if or (in $tagsStr "ai ") (in $tagsStr "#ai") (in $tagsStr "llm") (in $tagsStr "agent") }}
+                {{ $provider = "ai" }}
               {{ else if or (in $tagsStr "security") (in $tagsStr "tls") }}
-                {{ $iconCls = "fa-solid fa-shield-halved" }}
-                {{ $badgeCls = "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-800/70" }}
+                {{ $provider = "security" }}
               {{ end }}
               <a href="{{ `pulse/` | relLangURL }}#pulse-{{ .id }}"
                  class="group flex items-start gap-3.5 px-5 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-900/60 transition-colors no-underline">
-                <span class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 {{ $badgeCls }}">
-                  <i class="{{ $iconCls }} text-sm" aria-hidden="true"></i>
-                </span>
+                {{ if eq $provider "gcp" }}
+                  <span class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15.65 8.85L17.9 6.6L18.1 5.65C16.55 4.25 14.5 3.4 12.25 3.4C8.4 3.4 5.15 5.95 4.1 9.45C4.35 9.3 4.9 9.45 4.9 9.45L9.4 8.7C9.4 8.7 9.65 8.3 9.75 8.35C10.4 7.65 11.25 7.2 12.25 7.2C13.6 7.2 14.8 7.85 15.65 8.85Z" fill="#EA4335"/>
+                      <path d="M20.3 9.45C19.85 7.9 19.05 6.6 18.1 5.65L15.4 8.35C16.25 9.05 16.8 10.1 16.8 11.3V11.75C17.85 11.75 18.7 12.6 18.7 13.65C18.7 14.7 17.85 15.55 16.8 15.55H12.95L12.55 15.95V18.25L12.95 18.65H16.8C19.55 18.65 21.8 16.4 21.8 13.65C21.8 11.95 21.2 10.45 20.3 9.45Z" fill="#4285F4"/>
+                      <path d="M7.75 18.65H12.95V15.55H7.75C7.35 15.55 7.0 15.45 6.7 15.3L5.95 15.55L4.4 17.1L4.2 17.8C5.2 18.35 6.4 18.65 7.75 18.65Z" fill="#34A853"/>
+                      <path d="M7.75 8.65C4.95 8.65 2.7 10.9 2.7 13.65C2.7 15.3 3.5 16.75 4.7 17.65L7.0 15.35C6.35 15.05 5.9 14.4 5.9 13.65C5.9 12.6 6.75 11.75 7.75 11.75C8.5 11.75 9.15 12.2 9.45 12.85L11.75 10.55C10.85 9.4 9.4 8.65 7.75 8.65Z" fill="#FBBC05"/>
+                    </svg>
+                  </span>
+                {{ else if eq $provider "k8s" }}
+                  <span class="w-10 h-10 rounded-xl bg-[#326CE5]/10 dark:bg-[#326CE5]/20 border border-[#326CE5]/25 dark:border-[#326CE5]/40 flex items-center justify-center text-[#326CE5] dark:text-[#60a5fa] shrink-0 mt-0.5" aria-hidden="true">
+                    <i class="fa-solid fa-dharmachakra text-lg"></i>
+                  </span>
+                {{ else if eq $provider "aws" }}
+                  <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/70 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true">
+                    <i class="fa-brands fa-aws text-base"></i>
+                  </span>
+                {{ else if eq $provider "ai" }}
+                  <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200/80 dark:border-cyan-800/70 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" aria-hidden="true">
+                    <i class="fa-solid fa-microchip text-sm"></i>
+                  </span>
+                {{ else if eq $provider "security" }}
+                  <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                  </span>
+                {{ else }}
+                  <span class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true">
+                    <i class="fa-solid fa-cloud text-sm"></i>
+                  </span>
+                {{ end }}
                 <div class="min-w-0 flex-1">
                   {{ with .created_at }}
                     <span class="block font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mb-0.5">
