@@ -1917,51 +1917,178 @@ table {
   cursor: not-allowed;
 }
 
-/* Cloud Brew Single-Post Horizontal Carousel (MWG carousel compliant) */
-.brew-single-carousel-track {
+/* Cloud Brew Vertical TikTok-Style Snap Feed (Desktop) & Clean Touch-Swipe Deck (Mobile) */
+.brew-tiktok-stage {
   display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  height: auto;
   overflow-x: auto;
+  overflow-y: visible;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
-  touch-action: pan-x;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
 }
-.brew-single-carousel-track::-webkit-scrollbar {
+.brew-tiktok-stage::-webkit-scrollbar {
   display: none;
 }
+.brew-tiktok-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: stretch;
+  padding: 0.15rem 0 0.5rem 0;
+}
+.brew-tiktok-card-scroll {
+  overflow-y: visible;
+}
+
+@media (min-width: 768px) {
+  .brew-tiktok-stage {
+    display: block;
+    height: calc(100dvh - 13.5rem);
+    min-height: 560px;
+    max-height: 765px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+  }
+  .brew-tiktok-slide {
+    flex: none;
+    height: 100%;
+    min-height: 100%;
+    scroll-snap-align: start;
+  }
+  .brew-tiktok-card-scroll {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  }
+  .brew-tiktok-card-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .brew-tiktok-card-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.28);
+    border-radius: 9999px;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .brew-single-carousel-track {
+  .brew-tiktok-stage {
     scroll-behavior: smooth;
   }
 }
-.brew-single-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
+
+/* Vertical TikTok rail pagination dots (>=24x24px accessible hit targets) */
+.brew-rail-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.brew-rail-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  transition: height 0.22s ease, background-color 0.22s ease;
+}
+.dark .brew-rail-dot {
+  background-color: #334155;
+}
+.brew-rail-dot-btn[aria-current="true"] .brew-rail-dot {
+  height: 22px;
+  background-color: #0284c7;
+}
+.dark .brew-rail-dot-btn[aria-current="true"] .brew-rail-dot {
+  background-color: #38bdf8;
 }
 
-/* Crisp readable prose inside single-post Brew slides */
+@keyframes brewSwipeCueBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brew-swipe-cue-icon {
+    animation: brewSwipeCueBounce 1.7s ease-in-out infinite;
+  }
+}
+
+/* Crisp readable editorial prose inside text-first Brew slides */
 .brew-slide-prose p {
   margin-top: 0;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.6rem;
 }
 .brew-slide-prose p:last-child {
   margin-bottom: 0;
 }
 .brew-slide-prose ul,
 .brew-slide-prose ol {
-  margin: 0.65rem 0 0.9rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.65rem 0;
   padding: 0;
+  list-style: none;
 }
-.brew-slide-prose ul {
-  list-style-type: disc;
+@media (min-width: 640px) {
+  .brew-slide-prose ul,
+  .brew-slide-prose ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
 }
-.brew-slide-prose ol {
-  list-style-type: decimal;
+.brew-slide-prose ul li,
+.brew-slide-prose ol li {
+  position: relative;
+  padding: 0.4rem 0.65rem 0.4rem 1.55rem;
+  margin: 0;
+  border-radius: 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  background: rgba(241, 245, 249, 0.72);
+  border: 1px solid rgba(226, 232, 240, 0.85);
 }
-.brew-slide-prose li {
-  margin-bottom: 0.4rem;
+.dark .brew-slide-prose ul li,
+.dark .brew-slide-prose ol li {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(30, 41, 59, 0.9);
+}
+.brew-slide-prose ul li::before,
+.brew-slide-prose ol li::before {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  top: 0.78rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #0284c7;
+}
+.dark .brew-slide-prose ul li::before,
+.dark .brew-slide-prose ol li::before,
+.brew-discovery-dialog .brew-slide-prose ul li::before,
+.brew-discovery-dialog .brew-slide-prose ol li::before {
+  background: #38bdf8;
+}
+.brew-discovery-dialog .brew-slide-prose ul li,
+.brew-discovery-dialog .brew-slide-prose ol li {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(56, 189, 248, 0.2);
 }
 .brew-slide-prose code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
