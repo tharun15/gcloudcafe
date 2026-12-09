@@ -46,115 +46,164 @@
     {{ if $isDev }}{{ $devopsCount = add $devopsCount 1 }}{{ end }}
   {{ end }}
 
-  <!-- Engineering Series Curriculum Explorer (Compact, High-Clarity Grid) -->
-  <section id="series-explorer-section" class="pulse-hero-backdrop relative pt-3 sm:pt-4 pb-14 sm:pb-20 overflow-hidden min-h-screen" aria-labelledby="series-tracks-heading">
+  {{/* 3. Prepare Optimized Series Hero & Closing Banner Assets via Hugo Pipes */}}
+  {{ $seriesBanner := resources.Get "images/series-hero-banner.jpg" }}
+  {{ $seriesBannerWebp := false }}
+  {{ $seriesBannerJpg := false }}
+  {{ with $seriesBanner }}
+    {{ $seriesBannerWebp = .Resize "1600x webp q82" }}
+    {{ $seriesBannerJpg = .Resize "1600x jpg q82" }}
+  {{ end }}
+
+  {{ $ctaBanner := resources.Get "images/hero-publication-banner.jpg" }}
+  {{ $ctaBannerWebp := false }}
+  {{ with $ctaBanner }}
+    {{ $ctaBannerWebp = .Resize "1400x webp q78" }}
+  {{ end }}
+
+  <!-- ========================================================================= -->
+  <!-- 1. ENGINEERING SERIES ARCHITECTURAL HERO BANNER                           -->
+  <!-- ========================================================================= -->
+  <header class="relative overflow-hidden bg-[#06152e] text-white border-b border-slate-800/70">
+    {{ if $seriesBanner }}
+      <picture class="pointer-events-none select-none absolute inset-0 w-full h-full">
+        {{ with $seriesBannerWebp }}
+          <source type="image/webp" srcset="{{ .RelPermalink }}" />
+        {{ end }}
+        <img
+          src="{{ if $seriesBannerJpg }}{{ $seriesBannerJpg.RelPermalink }}{{ else }}{{ $seriesBanner.RelPermalink }}{{ end }}"
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+          class="w-full h-full object-cover object-right sm:object-center opacity-95" />
+      </picture>
+    {{ end }}
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#051228]/95 via-[#071a38]/80 to-[#071a38]/20" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs font-mono font-semibold text-sky-200 mb-3.5 tabular-nums">
+          <i class="fa-solid fa-graduation-cap text-[11px] text-sky-400" aria-hidden="true"></i>
+          <span>{{ $allCount }} Learning Tracks · {{ $totalPartsAcrossSite }} Parts · ~{{ $totalMinutesAcrossSite }} min</span>
+        </div>
+
+        <h1 id="series-tracks-heading" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.025em] text-white leading-[1.12] mb-3 m-0">
+          Engineering <span class="text-sky-400">Series</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-xl m-0">
+          Go beyond individual articles. Follow structured learning journeys to master key cloud technologies and build real-world production skills.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 2. PROMINENT SEARCH, CATEGORY FILTERS & VISUAL 2-COLUMN TRACK GRID        -->
+  <!-- ========================================================================= -->
+  <section id="series-explorer-section" class="pulse-hero-backdrop relative pt-7 sm:pt-9 pb-14 sm:pb-20 min-h-screen" aria-labelledby="series-tracks-heading">
     <div class="bytedepth-container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Compact Header -->
-      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h1 id="series-tracks-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white m-0">
-          Engineering Series
-        </h1>
-        <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-          {{ $allCount }} series · {{ $totalPartsAcrossSite }} parts · ~{{ $totalMinutesAcrossSite }}m
-        </span>
-      </div>
-
-      <!-- Compact Command & Filter Deck -->
-      <div class="p-2.5 sm:p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 shadow-2xs space-y-2 mb-5">
-        <!-- Row 1: Search + Result Count + Expand All -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-          <div class="relative flex-1 max-w-sm">
-            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
-              <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+      <!-- Prominent Unified Search & Domain Filter Bar -->
+      <div class="space-y-3 mb-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <!-- Prominent Search Input -->
+          <div class="relative flex-1 lg:max-w-md">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+              <i class="fa-solid fa-magnifying-glass text-xs" aria-hidden="true"></i>
             </span>
             <input
               type="text"
               id="series-search-input"
-              placeholder="Search series or parts..."
+              placeholder="Search series, topics, or parts..."
               autocomplete="off"
-              class="w-full pl-8 pr-8 py-1.5 text-xs font-mono rounded-lg bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-hidden focus:ring-1 focus:ring-sky-500 focus:border-sky-500 transition-all"
+              class="w-full pl-10 pr-9 py-2.5 text-sm rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 transition-all"
             />
             <button
               id="series-search-clear"
               type="button"
-              class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer text-xs border-0 bg-transparent"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer text-xs border-0 bg-transparent"
               aria-label="Clear search">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
 
-          <div class="flex items-center justify-between sm:justify-end gap-2.5 text-[11px] font-mono">
-            <div class="flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300 shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-              <span id="series-result-count">Showing all {{ $allCount }} series</span>
-            </div>
-
-            <button
-              type="button"
-              id="series-expand-all-btn"
-              data-expanded="false"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-100/90 hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 hover:text-sky-700 dark:text-slate-200 dark:hover:text-sky-300 border border-slate-200/80 dark:border-slate-700/80 transition-all cursor-pointer shrink-0">
-              <i class="fa-solid fa-angles-down text-[9px]"></i>
-              <span>Expand All Parts</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="h-px bg-slate-200/60 dark:bg-slate-800/70"></div>
-
-        <!-- Row 2: Domain Filter Segmented Control -->
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 font-bold shrink-0 px-0.5">
-            <i class="fa-solid fa-compass text-sky-500 text-[9px]"></i> Domain:
-          </span>
-          <div class="inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full"
+          <!-- Prominent Category Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
                role="tablist"
                aria-label="Filter series by technical domain">
             <button type="button"
                     data-series-filter="all"
-                    class="series-filter-btn pulse-filter-chip is-active category-tab-active text-[11px]! py-1! px-2.5!"
+                    class="series-filter-btn is-active category-tab-active inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="true"
                     role="tab">
-              All Series ({{ $allCount }})
+              <span>All Series ({{ $allCount }})</span>
             </button>
             <button type="button"
                     data-series-filter="google-cloud"
-                    class="series-filter-btn pulse-filter-chip text-[11px]! py-1! px-2.5!"
+                    class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="false"
                     role="tab">
-              <i class="fa-brands fa-google text-[9px]"></i> Google Cloud ({{ $gcpCount }})
+              <i class="fa-brands fa-google text-[11px]" aria-hidden="true"></i>
+              <span>Google Cloud ({{ $gcpCount }})</span>
             </button>
             <button type="button"
                     data-series-filter="security"
-                    class="series-filter-btn pulse-filter-chip text-[11px]! py-1! px-2.5!"
+                    class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="false"
                     role="tab">
-              <i class="fa-solid fa-shield-halved text-[9px]"></i> Security &amp; PKI ({{ $secCount }})
+              <i class="fa-solid fa-shield-halved text-[11px]" aria-hidden="true"></i>
+              <span>Security &amp; PKI ({{ $secCount }})</span>
             </button>
             <button type="button"
                     data-series-filter="devops"
-                    class="series-filter-btn pulse-filter-chip text-[11px]! py-1! px-2.5!"
+                    class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="false"
                     role="tab">
-              <i class="fa-solid fa-cubes text-[9px]"></i> Containers &amp; DevOps ({{ $devopsCount }})
+              <i class="fa-solid fa-cubes text-[11px]" aria-hidden="true"></i>
+              <span>Containers &amp; DevOps ({{ $devopsCount }})</span>
             </button>
           </div>
         </div>
+
+        <!-- Secondary Status & Expand All Strip -->
+        <div class="flex items-center justify-between gap-3 pt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+            <span id="series-result-count">Showing all {{ $allCount }} series</span>
+          </div>
+
+          <button
+            type="button"
+            id="series-expand-all-btn"
+            data-expanded="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-[#0c1220] hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-700 hover:text-sky-700 dark:text-slate-300 dark:hover:text-sky-300 border border-slate-200/90 dark:border-slate-800 transition-all cursor-pointer shrink-0">
+            <i class="fa-solid fa-angles-down text-[10px]" aria-hidden="true"></i>
+            <span>Expand All Parts</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Compact 2-Column Interactive Series Grid -->
-      <div id="series-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
+      <!-- Spacious 2-Column Visual Series Cards Grid (Overview First + Expandable Syllabus) -->
+      <div id="series-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {{ range $groupedSeries }}
+          {{ $seriesKey := .Key }}
+          {{ $seriesSlug := .Key | urlize }}
           {{ $sorted := sort .Pages ".Params.series_order" "asc" }}
           {{ $part1 := index $sorted 0 }}
           {{ $totalParts := len $sorted }}
           {{ $totalMin := 0 }}
           {{ $labCount := 0 }}
-          {{ $searchHaystack := lower .Key }}
+          {{ $searchHaystack := lower $seriesKey }}
+          {{ $partUrls := slice }}
 
           {{ range $sorted }}
             {{ $totalMin = add $totalMin .ReadingTime }}
+            {{ $partUrls = $partUrls | append .RelPermalink }}
             {{ $searchHaystack = printf "%s %s %s" $searchHaystack (lower .Title) (lower (.Params.description | default "")) }}
             {{ if or (in (lower .Title) "lab") (in (lower .Title) "hands-on") }}
               {{ $labCount = add $labCount 1 }}
@@ -174,19 +223,12 @@
           {{ $cardIsGcp := false }}
           {{ $cardIsSec := false }}
           {{ $cardIsDev := false }}
-
           {{ range .Pages }}
             {{ range .Params.categories }}
               {{ $c := lower . }}
-              {{ if or (in $c "google") (in $c "cloud") (in $c "ai") }}
-                {{ $cardIsGcp = true }}
-              {{ end }}
-              {{ if or (in $c "security") (in $c "tls") }}
-                {{ $cardIsSec = true }}
-              {{ end }}
-              {{ if or (in $c "devops") (in $c "openshift") (in $c "certifications") }}
-                {{ $cardIsDev = true }}
-              {{ end }}
+              {{ if or (in $c "google") (in $c "cloud") (in $c "ai") }}{{ $cardIsGcp = true }}{{ end }}
+              {{ if or (in $c "security") (in $c "tls") }}{{ $cardIsSec = true }}{{ end }}
+              {{ if or (in $c "devops") (in $c "openshift") (in $c "certifications") }}{{ $cardIsDev = true }}{{ end }}
             {{ end }}
           {{ end }}
 
@@ -195,302 +237,266 @@
           {{ if $cardIsSec }}{{ $cardDomains = $cardDomains | append "security" }}{{ end }}
           {{ if $cardIsDev }}{{ $cardDomains = $cardDomains | append "devops" }}{{ end }}
 
-          {{ $primaryCardCat := "Engineering Track" }}
-          {{ range $part1.Params.categories }}
-            {{ if ne . "Certifications" }}
-              {{ $primaryCardCat = . }}
-            {{ end }}
+          {{/* Topic Visual Identity (Clear Topic Label + Accent Color) */}}
+          {{ $topicLabel := "ENGINEERING TRACK" }}
+          {{ $topicTextCls := "text-sky-700 dark:text-sky-400" }}
+          {{ $seriesLower := lower $seriesKey }}
+          {{ if or (in $seriesLower "tls") (in $seriesLower "security") }}
+            {{ $topicLabel = "SECURITY & PKI" }}
+            {{ $topicTextCls = "text-sky-700 dark:text-sky-400" }}
+          {{ else if in $seriesLower "data" }}
+            {{ $topicLabel = "DATA ENGINEERING" }}
+            {{ $topicTextCls = "text-blue-700 dark:text-blue-400" }}
+          {{ else if or (in $seriesLower "ai") (in $seriesLower "harness") }}
+            {{ $topicLabel = "AI & CLOUD" }}
+            {{ $topicTextCls = "text-cyan-700 dark:text-cyan-400" }}
+          {{ else if or (in $seriesLower "openshift") (in $seriesLower "ex280") }}
+            {{ $topicLabel = "DEVOPS & OPENSHIFT" }}
+            {{ $topicTextCls = "text-sky-700 dark:text-sky-400" }}
           {{ end }}
 
           {{ $seriesDesc := "" }}
           {{ with $part1.Params.series_description }}
             {{ $seriesDesc = . }}
           {{ else }}
-            {{ $seriesDesc = $part1.Params.description | default $part1.Summary | plainify | truncate 180 }}
+            {{ $seriesDesc = $part1.Params.description | default $part1.Summary | plainify | truncate 140 }}
           {{ end }}
-          {{ $searchHaystack = printf "%s %s %s" $searchHaystack (lower $seriesDesc) (lower $primaryCardCat) }}
+          {{ $searchHaystack = printf "%s %s %s" $searchHaystack (lower $seriesDesc) (lower $topicLabel) }}
 
-          {{ $inlineLimit := 3 }}
-          {{ $hasOverflow := gt $totalParts $inlineLimit }}
-          {{ $overflowCount := sub $totalParts $inlineLimit }}
+          {{ $isTrackComplete := ge $totalParts 2 }}
+          {{ $levelLabel := "Intermediate" }}
+          {{ if ge $totalParts 5 }}{{ $levelLabel = "Comprehensive" }}{{ end }}
 
           <article
             data-series-card
-            id="{{ .Key | urlize }}"
+            id="{{ $seriesSlug }}"
+            data-series-slug="{{ $seriesSlug }}"
+            data-total-parts="{{ $totalParts }}"
+            data-part-urls="{{ delimit $partUrls "|" }}"
+            data-track-published-complete="{{ if $isTrackComplete }}true{{ else }}false{{ end }}"
             data-domains="{{ delimit $cardDomains " " }}"
             data-search="{{ $searchHaystack }}"
-            class="scroll-mt-24 series-card flex flex-col self-start w-full rounded-xl bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800/85 overflow-hidden shadow-2xs hover:border-sky-400/60 dark:hover:border-sky-500/50 hover:shadow-md dark:hover:shadow-[0_10px_28px_rgba(2,132,199,0.12)] transition-all duration-200 group relative">
+            class="pub-track-card scroll-mt-24 series-card flex flex-col self-start w-full rounded-2xl bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 overflow-hidden shadow-sm hover:border-sky-300 dark:hover:border-sky-700 group">
 
-            <!-- Subtle Hairline Gradient Strip -->
-            <div class="h-0.5 w-full bg-gradient-to-r from-sky-500/80 via-blue-500/70 to-indigo-500/80"></div>
+            <!-- 1. SERIES OVERVIEW FIRST (Larger Thumbnail Left + Hierarchy & Progress Right) -->
+            <div class="p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row items-stretch gap-4 sm:gap-5">
+                <!-- Larger Visual Thumbnail with Floating Status Pill -->
+                <a href="{{ $part1.RelPermalink }}"
+                   class="pub-card-media relative block w-full sm:w-48 md:w-52 aspect-[16/10] sm:aspect-auto sm:min-h-[148px] rounded-xl overflow-hidden bg-slate-950 shrink-0 border border-slate-200/80 dark:border-slate-800 no-underline group/cover">
+                  <!-- Dynamic Learning Status Pill (Updates via localStorage progress) -->
+                  <span data-series-status-pill
+                        class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm {{ if $isTrackComplete }}bg-emerald-600 text-white{{ else }}bg-amber-500 text-slate-950{{ end }}">
+                    {{ if $isTrackComplete }}
+                      <i class="fa-solid fa-circle-check text-[10px]" aria-hidden="true"></i>
+                      <span>Full Track</span>
+                    {{ else }}
+                      <i class="fa-solid fa-sparkles text-[10px]" aria-hidden="true"></i>
+                      <span>In Progress</span>
+                    {{ end }}
+                  </span>
 
-            <!-- 1. Compact Series Identity Header -->
-            <div class="p-3.5 sm:p-4 pb-3 border-b border-slate-100 dark:border-slate-800/80">
-              <div class="flex flex-col sm:flex-row sm:items-start gap-3">
-                {{ if $coverImage }}
-                  <a href="{{ $part1.RelPermalink }}" class="relative block w-full sm:w-32 md:w-36 aspect-[16/10] rounded-lg overflow-hidden bg-slate-950 shrink-0 border border-slate-200/60 dark:border-slate-800 no-underline group/cover">
-                    <img
-                      src="{{ $coverImage | relURL }}"
-                      alt="{{ .Key }}"
-                      class="w-full h-full object-cover group-hover/cover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/10 to-transparent pointer-events-none"></div>
-                    <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between z-10 pointer-events-none">
-                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[9.5px] font-bold bg-slate-900/85 text-sky-400 border border-white/10">
-                        <i class="fa-solid fa-layer-group text-[8px]"></i>
-                        {{ $totalParts }} Part{{ if gt $totalParts 1 }}s{{ end }}
-                      </span>
-                      <span class="font-mono text-[9.5px] font-semibold text-slate-200 bg-slate-900/85 px-1.5 py-0.5 rounded border border-white/10">
-                        ~{{ $totalMin }}m
-                      </span>
+                  {{ if $coverImage }}
+                    {{ partial "image" (dict "Src" $coverImage "Context" $part1 "Alt" $seriesKey "Class" "w-full h-full object-cover group-hover/cover:scale-105 transition-transform duration-500" "Loading" "lazy") }}
+                  {{ else }}
+                    <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center text-sky-400">
+                      <i class="fa-solid fa-layer-group text-2xl" aria-hidden="true"></i>
                     </div>
-                  </a>
-                {{ end }}
+                  {{ end }}
+                </a>
 
-                <div class="flex-1 min-w-0">
-                  <!-- Subtle Domain & Telemetry Row -->
-                  <div class="flex items-center flex-wrap gap-1.5 mb-1.5">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[9.5px] font-bold uppercase tracking-wider bg-sky-500/8 dark:bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/15">
-                      {{ $primaryCardCat }}
-                    </span>
-
-                    {{ if gt $labCount 0 }}
-                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[9.5px] font-semibold bg-emerald-500/8 text-emerald-700 dark:text-emerald-300 border border-emerald-500/15">
-                        <i class="fa-solid fa-terminal text-[8px]"></i>
-                        {{ $labCount }} Lab{{ if gt $labCount 1 }}s{{ end }}
+                <!-- Series Overview Content -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                  <div>
+                    <!-- Topic Eyebrow + Optional Badges -->
+                    <div class="flex items-center flex-wrap gap-2 mb-1.5">
+                      <span class="font-mono text-[11px] font-bold uppercase tracking-wider {{ $topicTextCls }}">
+                        {{ $topicLabel }}
                       </span>
-                    {{ end }}
+                      {{ if gt $labCount 0 }}
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10.5px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70">
+                          <i class="fa-solid fa-terminal text-[9px]" aria-hidden="true"></i>
+                          {{ $labCount }} Lab{{ if gt $labCount 1 }}s{{ end }}
+                        </span>
+                      {{ end }}
+                      {{ if eq $seriesKey $featuredSeriesKey }}
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10.5px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70">
+                          <i class="fa-solid fa-star text-[9px]" aria-hidden="true"></i>
+                          Featured
+                        </span>
+                      {{ end }}
+                    </div>
 
-                    {{ if eq .Key $featuredSeriesKey }}
-                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[9.5px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
-                        <i class="fa-solid fa-star text-[8px]"></i>
-                        Featured
-                      </span>
-                    {{ end }}
+                    <!-- Series Headline -->
+                    <h2 class="text-lg sm:text-[19px] font-extrabold tracking-tight text-slate-950 dark:text-white leading-snug mb-1.5 m-0">
+                      <a href="{{ $part1.RelPermalink }}" class="no-underline text-current hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+                        {{ $seriesKey }}
+                      </a>
+                    </h2>
+
+                    <!-- Concise Overview Description -->
+                    <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-3 m-0">
+                      {{ $seriesDesc }}
+                    </p>
                   </div>
 
-                  <!-- Crisp Series Title -->
-                  <h2 class="text-[15px] sm:text-base font-bold tracking-tight text-slate-900 dark:text-white mb-1 leading-snug">
-                    <a href="{{ $part1.RelPermalink }}" class="no-underline text-inherit hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
-                      {{ .Key }}
-                    </a>
-                  </h2>
+                  <!-- Telemetry Row (Parts · Reading Time · Level) -->
+                  <div class="space-y-2.5">
+                    <div class="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-slate-600 dark:text-slate-400 tabular-nums">
+                      <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-file-lines text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+                        <span>{{ $totalParts }} Part{{ if gt $totalParts 1 }}s{{ end }}</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-clock text-[11px] text-slate-400" aria-hidden="true"></i>
+                        <span>~{{ $totalMin }} min</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-signal text-[10px] text-amber-500" aria-hidden="true"></i>
+                        <span>{{ $levelLabel }}</span>
+                      </span>
+                    </div>
 
-                  <!-- Concise 2-Line Description -->
-                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 mb-0">
-                    {{ $seriesDesc }}
-                  </p>
+                    <!-- Learning Progress Bar + Action Button -->
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between text-[11px] font-mono mb-1 tabular-nums">
+                          <span data-series-progress-label class="text-slate-500 dark:text-slate-400 font-medium">Not started</span>
+                          <span data-series-progress-pct class="font-bold text-slate-700 dark:text-slate-300">0%</span>
+                        </div>
+                        <div class="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                          <div data-series-progress-bar
+                               class="h-full rounded-full bg-sky-600 dark:bg-sky-400 transition-all duration-300"
+                               style="width: 0%;"></div>
+                        </div>
+                      </div>
+
+                      <a href="{{ $part1.RelPermalink }}"
+                         data-series-cta
+                         class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-sky-600 dark:hover:bg-sky-500 text-sky-700 hover:text-white dark:text-sky-300 dark:hover:text-slate-950 border border-sky-300 dark:border-sky-700 hover:border-sky-600 text-xs font-semibold transition-all duration-200 no-underline">
+                        <span data-series-cta-label>Start Track</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <!-- Subtle Hairline Segmented Progress Visual -->
-              <div class="mt-2.5 flex items-center gap-1" aria-hidden="true">
+            <!-- 2. EXPANDABLE PART-BY-PART SYLLABUS DRAWER (Preserves Full Curriculum Detail) -->
+            <details class="series-card-drawer border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/75 dark:bg-[#090e17]/70">
+              <summary class="flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 cursor-pointer select-none hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-colors">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <i class="fa-solid fa-list-ol text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+                  <span>Syllabus &amp; Lessons</span>
+                  <span class="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">({{ $totalParts }} {{ if eq $totalParts 1 }}part{{ else }}parts{{ end }})</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400">
+                  <span>Inspect parts</span>
+                  <i class="fa-solid fa-chevron-down text-[10px] series-drawer-chevron transition-transform duration-200" aria-hidden="true"></i>
+                </span>
+              </summary>
+
+              <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 space-y-1.5" data-series-inline-list>
                 {{ range $idx, $p := $sorted }}
-                  <span class="h-[3px] flex-1 rounded-full {{ if eq $idx 0 }}bg-sky-500/90{{ else }}bg-slate-200/90 dark:bg-slate-800 group-hover:bg-sky-500/35{{ end }} transition-colors"></span>
-                {{ end }}
-              </div>
-            </div>
-
-            <!-- 2. Compact Connected Curriculum List -->
-            <div class="p-3.5 sm:p-4 pt-2.5 pb-3 bg-slate-50/40 dark:bg-[#090e17]/50 flex-1 flex flex-col justify-between">
-              <div>
-                <!-- Compact Parts Header -->
-                <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-500 dark:text-slate-400 mb-2">
-                  <span class="font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-                    <i class="fa-solid fa-route text-sky-500/80 text-[10px]"></i>
-                    <span>Parts</span>
-                  </span>
-                  <span class="font-medium text-slate-400 dark:text-slate-500 shrink-0 tabular-nums">
-                    {{ $totalParts }} Part{{ if gt $totalParts 1 }}s{{ end }} · ~{{ $totalMin }}m
-                  </span>
-                </div>
-
-                <!-- Primary Inline Parts (Compact Single-Line Scan Rows) -->
-                <div class="space-y-1 relative" data-series-inline-list>
-                  {{ range $idx, $p := first $inlineLimit $sorted }}
-                    {{ $partNum := add $idx 1 }}
-                    {{ $lessonTitle := $p.Title }}
-                    {{ $lessonTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $lessonTitle }}
-                    {{ $lessonTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $lessonTitle }}
-                    {{ $lessonTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|Passing the Red Hat OpenShift Administrator|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $lessonTitle }}
-                    {{ if eq (trim $lessonTitle " ") "" }}
-                      {{ $lessonTitle = $p.Title }}
-                    {{ end }}
-                    {{ $isLab := or (in (lower $p.Title) "lab") (in (lower $p.Title) "hands-on") }}
-                    {{ $partDesc := $p.Params.description | default $p.Summary | plainify | truncate 115 }}
-
-                    <a
-                      href="{{ $p.RelPermalink }}"
-                      data-series-lesson-item
-                      data-lesson-search="{{ lower (printf "%s %s" $p.Title $partDesc) }}"
-                      class="flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg bg-white/90 dark:bg-[#0c1220]/90 hover:bg-sky-50/70 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800/80 hover:border-sky-400/60 dark:hover:border-sky-500/50 text-slate-800 dark:text-slate-200 no-underline transition-all group/item">
-                      <div class="flex items-center gap-2 min-w-0 flex-1">
-                        <span class="w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 bg-sky-500/8 dark:bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/20 group-hover/item:bg-sky-600 group-hover/item:text-white transition-colors">
-                          {{ printf "%02d" $partNum }}
+                  {{ $partNum := add $idx 1 }}
+                  {{ $lessonTitle := $p.Title }}
+                  {{ $lessonTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $lessonTitle }}
+                  {{ $lessonTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $lessonTitle }}
+                  {{ $lessonTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|Passing the Red Hat OpenShift Administrator|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $lessonTitle }}
+                  {{ if eq (trim $lessonTitle " ") "" }}{{ $lessonTitle = $p.Title }}{{ end }}
+                  {{ $isLab := or (in (lower $p.Title) "lab") (in (lower $p.Title) "hands-on") }}
+                  <div class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl bg-white dark:bg-[#0c1220] border border-slate-200/70 dark:border-slate-800/80 hover:border-sky-300 dark:hover:border-sky-700 transition-colors">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                      <button type="button"
+                              data-part-toggle
+                              data-part-url="{{ $p.RelPermalink }}"
+                              aria-pressed="false"
+                              title="Mark part {{ printf `%02d` $partNum }} as completed"
+                              class="w-6 h-6 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center font-mono text-[10.5px] font-bold text-slate-600 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 transition-colors shrink-0 cursor-pointer tabular-nums">
+                        <span data-part-num>{{ printf "%02d" $partNum }}</span>
+                      </button>
+                      <a href="{{ $p.RelPermalink }}"
+                         class="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 truncate no-underline transition-colors">
+                        {{ $lessonTitle }}
+                      </a>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      {{ if $isLab }}
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-mono text-[10.5px] font-semibold">
+                          Production Lab
                         </span>
-                        <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover/item:text-sky-600 dark:group-hover/item:text-sky-400 transition-colors leading-snug truncate">
-                          {{ $lessonTitle }}
-                        </span>
-                      </div>
-
-                      <div class="flex items-center gap-1.5 shrink-0">
-                        {{ if $isLab }}
-                          <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-emerald-500/8 text-emerald-700 dark:text-emerald-300 border border-emerald-500/15">
-                            Production Lab
-                          </span>
-                        {{ else }}
-                          <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70">
-                            Core Architecture
-                          </span>
-                        {{ end }}
-                        <span class="font-mono text-[10.5px] text-slate-400 dark:text-slate-500 tabular-nums w-6 text-right">
-                          {{ $p.ReadingTime }}m
-                        </span>
-                        <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-600 group-hover/item:text-sky-500 group-hover/item:translate-x-0.5 transition-all"></i>
-                      </div>
-                    </a>
-                  {{ end }}
-                </div>
-
-                <!-- Compact Expandable Syllabus Drawer -->
-                <details class="series-card-drawer group/drawer mt-1.5 transition-all duration-200" {{ if not $hasOverflow }}open{{ end }}>
-                  <summary
-                    class="{{ if not $hasOverflow }}sr-only{{ else }}list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-sky-400/70 dark:hover:border-sky-500/60 cursor-pointer select-none transition-all duration-200{{ end }}"
-                    title="Expand all curriculum lessons in this series"
-                    aria-label="Toggle curriculum syllabus and lessons">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="w-4 h-4 rounded bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-list-check text-[9px]"></i>
-                      </span>
-                      <span class="font-semibold text-[11.5px] text-slate-700 dark:text-slate-200">
-                        Syllabus &amp; Lessons
-                      </span>
-                      {{ if $hasOverflow }}
-                        <span class="font-mono text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/70">
-                          +{{ $overflowCount }} more (Parts {{ printf "%02d" (add $inlineLimit 1) }}–{{ printf "%02d" $totalParts }})
+                      {{ else }}
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 font-mono text-[10.5px] font-medium">
+                          Core Architecture
                         </span>
                       {{ end }}
-                    </div>
-
-                    <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 text-[10.5px] font-mono font-semibold shrink-0">
-                      <span class="group-open/drawer:hidden flex items-center gap-1">
-                        <span>Explore All {{ $totalParts }}</span>
-                        <i class="fa-solid fa-chevron-down text-[9px]"></i>
-                      </span>
-                      <span class="hidden group-open/drawer:flex items-center gap-1">
-                        <span>Collapse</span>
-                        <i class="fa-solid fa-chevron-up text-[9px]"></i>
+                      <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums w-8 text-right">
+                        {{ $p.ReadingTime }}m
                       </span>
                     </div>
-                  </summary>
-
-                  {{ if $hasOverflow }}
-                    <div class="space-y-1 mt-1.5 pt-1.5 border-t border-dashed border-slate-200/80 dark:border-slate-800">
-                      {{ range $idx, $p := after $inlineLimit $sorted }}
-                        {{ $partNum := add (add $idx $inlineLimit) 1 }}
-                        {{ $lessonTitle := $p.Title }}
-                        {{ $lessonTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $lessonTitle }}
-                        {{ $lessonTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $lessonTitle }}
-                        {{ $lessonTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|Passing the Red Hat OpenShift Administrator|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $lessonTitle }}
-                        {{ if eq (trim $lessonTitle " ") "" }}
-                          {{ $lessonTitle = $p.Title }}
-                        {{ end }}
-                        {{ $isLab := or (in (lower $p.Title) "lab") (in (lower $p.Title) "hands-on") }}
-                        {{ $partDesc := $p.Params.description | default $p.Summary | plainify | truncate 115 }}
-
-                        <a
-                          href="{{ $p.RelPermalink }}"
-                          data-series-lesson-item
-                          data-lesson-search="{{ lower (printf "%s %s" $p.Title $partDesc) }}"
-                          class="flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg bg-white/90 dark:bg-[#0c1220]/90 hover:bg-sky-50/70 dark:hover:bg-slate-800/80 border border-slate-200/70 dark:border-slate-800/80 hover:border-sky-400/60 dark:hover:border-sky-500/50 text-slate-800 dark:text-slate-200 no-underline transition-all group/item">
-                          <div class="flex items-center gap-2 min-w-0 flex-1">
-                            <span class="w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 bg-sky-500/8 dark:bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/20 group-hover/item:bg-sky-600 group-hover/item:text-white transition-colors">
-                              {{ printf "%02d" $partNum }}
-                            </span>
-                            <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover/item:text-sky-600 dark:group-hover/item:text-sky-400 transition-colors leading-snug truncate">
-                              {{ $lessonTitle }}
-                            </span>
-                          </div>
-
-                          <div class="flex items-center gap-1.5 shrink-0">
-                            {{ if $isLab }}
-                              <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-emerald-500/8 text-emerald-700 dark:text-emerald-300 border border-emerald-500/15">
-                                Production Lab
-                              </span>
-                            {{ else }}
-                              <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70">
-                                Core Architecture
-                              </span>
-                            {{ end }}
-                            <span class="font-mono text-[10.5px] text-slate-400 dark:text-slate-500 tabular-nums w-6 text-right">
-                              {{ $p.ReadingTime }}m
-                            </span>
-                            <i class="fa-solid fa-chevron-right text-[8px] text-slate-300 dark:text-slate-600 group-hover/item:text-sky-500 group-hover/item:translate-x-0.5 transition-all"></i>
-                          </div>
-                        </a>
-                      {{ end }}
-                    </div>
-                  {{ end }}
-                </details>
-              </div>
-
-              <!-- 3. Compact Card Footer -->
-              <div class="flex items-center justify-between gap-2 pt-2.5 mt-2.5 border-t border-slate-200/70 dark:border-slate-800/70">
-                {{ $sAuthorSlug := $part1.Params.author | default "tharun-vempati" }}
-                {{ $sAuthorName := $sAuthorSlug | humanize | title }}
-                {{ $sAuthorImg := "" }}
-                {{ with site.GetPage (printf "authors/%s" $sAuthorSlug) }}
-                  {{ $sAuthorName = .Title }}
-                  {{ with .Params.image }}{{ $sAuthorImg = . }}{{ end }}
+                  </div>
                 {{ end }}
-                <div class="flex items-center gap-2 min-w-0">
-                  {{ if $sAuthorImg }}
-                    <img src="{{ $sAuthorImg | relURL }}" alt="{{ $sAuthorName }}" class="w-5 h-5 rounded-full object-cover shrink-0 ring-1 ring-slate-200 dark:ring-slate-700" width="20" height="20" decoding="async" loading="lazy">
-                  {{ else }}
-                    <div class="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white font-bold text-[10px] flex items-center justify-center shrink-0">
-                      {{ substr $sAuthorName 0 1 }}
-                    </div>
-                  {{ end }}
-                  <span class="font-medium text-[11.5px] text-slate-600 dark:text-slate-300 truncate">
-                    {{ $sAuthorName }}
-                  </span>
-                </div>
-
-                <a
-                  href="{{ $part1.RelPermalink }}"
-                  class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-200 no-underline">
-                  <span>Start Track</span>
-                  <i class="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition-transform"></i>
-                </a>
               </div>
-            </div>
+            </details>
 
           </article>
         {{ end }}
       </div>
 
       <!-- Empty State -->
-      <div id="series-empty-state" class="hidden text-center py-16 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 mt-6 max-w-4xl mx-auto bg-slate-50/50 dark:bg-slate-900/30">
-        <div class="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center text-sky-600 dark:text-sky-400 mb-3 mx-auto">
-          <i class="fa-solid fa-filter-circle-xmark text-xl"></i>
+      <div id="series-empty-state" class="hidden text-center py-16 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 mt-6 max-w-4xl mx-auto bg-white dark:bg-[#0c1220]">
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center text-sky-600 dark:text-sky-400 mb-3 mx-auto">
+          <i class="fa-solid fa-filter-circle-xmark text-xl" aria-hidden="true"></i>
         </div>
         <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 mb-3">No matching series found</h3>
         <button
           type="button"
           id="series-reset-filters-btn"
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-all cursor-pointer shadow-xs mx-auto">
-          <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 transition-all cursor-pointer shadow-sm mx-auto">
+          <i class="fa-solid fa-arrow-rotate-left text-[10px]" aria-hidden="true"></i>
           <span>Reset All Filters</span>
         </button>
       </div>
 
+      <!-- ========================================================================= -->
+      <!-- 3. DEDICATED CLOSING LEARNING JOURNEY CTA                                 -->
+      <!-- ========================================================================= -->
+      <section aria-labelledby="series-closing-cta-heading" class="relative overflow-hidden mt-12 rounded-2xl border border-sky-200/80 dark:border-slate-800 bg-gradient-to-r from-sky-50 via-white to-sky-100/70 dark:from-[#0b162a] dark:via-[#0c1220] dark:to-[#0f223d] p-6 sm:p-8 shadow-sm">
+        {{ with $ctaBannerWebp }}
+          <img src="{{ .RelPermalink }}"
+               alt=""
+               aria-hidden="true"
+               loading="lazy"
+               decoding="async"
+               class="pointer-events-none select-none absolute inset-y-0 right-0 w-2/3 sm:w-1/2 h-full object-cover object-right opacity-15 dark:opacity-25" />
+        {{ end }}
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="max-w-xl">
+            <h2 id="series-closing-cta-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1.5 m-0">
+              Start Your Learning Journey
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed m-0">
+              Looking for a specific topic outside a track? Browse all individual deep dives, quick guides, and production runbooks across GCloudCafe.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="{{ `blog/` | relLangURL }}"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold no-underline transition-colors shadow-sm">
+              <span>Browse All Articles</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
     </div>
   </section>
 
-  {{/* Interactive Vanilla JS for Domain Filter Chips, Live Part Search, Expand All & Deep Linking */}}
+  {{/* Interactive Vanilla JS: Domain Filter Chips, Live Search, Expand All, Deep Linking & Live Learning Progress */}}
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      var PROGRESS_KEY = 'gcloudcafe_series_progress_v1';
       var filterButtons = document.querySelectorAll('.series-filter-btn');
       var seriesCards = document.querySelectorAll('[data-series-card]');
       var emptyState = document.getElementById('series-empty-state');
@@ -502,6 +508,119 @@
 
       var activeDomain = 'all';
       var searchQuery = '';
+
+      function loadCompletedUrls() {
+        try {
+          var raw = localStorage.getItem(PROGRESS_KEY);
+          var parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveCompletedUrls(map) {
+        try {
+          localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function renderCardProgress(card, completedMap) {
+        var urlsAttr = card.getAttribute('data-part-urls') || '';
+        var urls = urlsAttr ? urlsAttr.split('|').filter(Boolean) : [];
+        var total = urls.length || 1;
+        var doneCount = 0;
+        var nextUnreadUrl = urls[0] || '';
+
+        urls.forEach(function (u) {
+          if (completedMap[u]) {
+            doneCount++;
+          } else if (nextUnreadUrl === urls[0] && doneCount > 0) {
+            nextUnreadUrl = u;
+          }
+        });
+        for (var i = 0; i < urls.length; i++) {
+          if (!completedMap[urls[i]]) {
+            nextUnreadUrl = urls[i];
+            break;
+          }
+        }
+
+        var pct = Math.round((doneCount / total) * 100);
+        var bar = card.querySelector('[data-series-progress-bar]');
+        var pctEl = card.querySelector('[data-series-progress-pct]');
+        var labelEl = card.querySelector('[data-series-progress-label]');
+        var pillEl = card.querySelector('[data-series-status-pill]');
+        var ctaLink = card.querySelector('[data-series-cta]');
+        var ctaLabel = card.querySelector('[data-series-cta-label]');
+
+        if (bar) {
+          bar.style.width = pct + '%';
+          bar.classList.toggle('bg-emerald-500', pct === 100);
+          bar.classList.toggle('dark:bg-emerald-400', pct === 100);
+          bar.classList.toggle('bg-sky-600', pct < 100);
+          bar.classList.toggle('dark:bg-sky-400', pct < 100);
+        }
+        if (pctEl) pctEl.textContent = pct + '%';
+
+        if (doneCount === total && total > 0) {
+          if (labelEl) labelEl.textContent = 'Completed (' + doneCount + '/' + total + ')';
+          if (ctaLabel) ctaLabel.textContent = 'Review Track';
+          if (pillEl) {
+            pillEl.className = 'absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm bg-emerald-600 text-white';
+            pillEl.innerHTML = '<i class="fa-solid fa-circle-check text-[10px]" aria-hidden="true"></i><span>Completed</span>';
+          }
+        } else if (doneCount > 0) {
+          if (labelEl) labelEl.textContent = 'In progress (' + doneCount + '/' + total + ')';
+          if (ctaLabel) ctaLabel.textContent = 'Continue';
+          if (ctaLink && nextUnreadUrl) ctaLink.setAttribute('href', nextUnreadUrl);
+          if (pillEl) {
+            pillEl.className = 'absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm bg-amber-500 text-slate-950';
+            pillEl.innerHTML = '<i class="fa-solid fa-bolt text-[10px]" aria-hidden="true"></i><span>In Progress</span>';
+          }
+        } else {
+          if (labelEl) labelEl.textContent = 'Not started';
+          if (ctaLabel) ctaLabel.textContent = 'Start Track';
+          if (ctaLink && urls[0]) ctaLink.setAttribute('href', urls[0]);
+        }
+
+        // Sync part checkmarks inside syllabus drawer
+        card.querySelectorAll('[data-part-toggle]').forEach(function (btn) {
+          var u = btn.getAttribute('data-part-url');
+          var isDone = !!completedMap[u];
+          btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+          var numEl = btn.querySelector('[data-part-num]');
+          if (isDone) {
+            btn.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
+            btn.classList.remove('bg-slate-50', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+            if (numEl) numEl.innerHTML = '<i class="fa-solid fa-check text-[10px]" aria-hidden="true"></i>';
+          } else {
+            btn.classList.remove('bg-emerald-600', 'border-emerald-600', 'text-white');
+            btn.classList.add('bg-slate-50', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+            var orig = btn.getAttribute('title') || '';
+            var m = orig.match(/part\s+(\d+)/i);
+            if (numEl && m) numEl.textContent = m[1];
+          }
+        });
+      }
+
+      var completedMap = loadCompletedUrls();
+      seriesCards.forEach(function (card) {
+        renderCardProgress(card, completedMap);
+        card.querySelectorAll('[data-part-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var u = this.getAttribute('data-part-url');
+            if (!u) return;
+            if (completedMap[u]) {
+              delete completedMap[u];
+            } else {
+              completedMap[u] = Date.now();
+            }
+            saveCompletedUrls(completedMap);
+            renderCardProgress(card, completedMap);
+          });
+        });
+      });
 
       function applySeriesFilters() {
         var visibleCount = 0;
@@ -518,12 +637,8 @@
           if (matchesDomain && matchesSearch) {
             card.style.display = '';
             visibleCount++;
-
-            // When searching, auto-open overflow drawer if a lesson matches
             var drawer = card.querySelector('.series-card-drawer');
-            if (q && drawer) {
-              drawer.open = true;
-            }
+            if (q && drawer) drawer.open = true;
           } else {
             card.style.display = 'none';
           }
@@ -537,26 +652,19 @@
         }
 
         if (emptyState) {
-          if (visibleCount === 0) {
-            emptyState.classList.remove('hidden');
-          } else {
-            emptyState.classList.add('hidden');
-          }
+          emptyState.classList.toggle('hidden', visibleCount > 0);
         }
       }
 
       filterButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           activeDomain = this.getAttribute('data-series-filter') || 'all';
-
           filterButtons.forEach(function (b) {
             b.classList.remove('is-active', 'category-tab-active');
             b.setAttribute('aria-selected', 'false');
           });
-
           this.classList.add('is-active', 'category-tab-active');
           this.setAttribute('aria-selected', 'true');
-
           applySeriesFilters();
         });
       });
@@ -564,9 +672,7 @@
       if (searchInput) {
         searchInput.addEventListener('input', function () {
           searchQuery = searchInput.value || '';
-          if (searchClear) {
-            searchClear.classList.toggle('hidden', !searchQuery.length);
-          }
+          if (searchClear) searchClear.classList.toggle('hidden', !searchQuery.length);
           applySeriesFilters();
         });
       }
@@ -609,7 +715,7 @@
 
           var span = expandAllBtn.querySelector('span');
           var icon = expandAllBtn.querySelector('i');
-          if (span) span.textContent = nextState ? 'Collapse Extra Parts' : 'Expand All Parts';
+          if (span) span.textContent = nextState ? 'Collapse All Parts' : 'Expand All Parts';
           if (icon) {
             icon.className = nextState
               ? 'fa-solid fa-angles-up text-[10px]'
@@ -618,7 +724,6 @@
         });
       }
 
-      // Handle Direct Hash / Deep Linking to Specific Series (e.g. #tls-mtls-architecture-for-devops-engineers)
       function handleDeepLink() {
         var hash = window.location.hash;
         if (!hash) return;
@@ -629,11 +734,8 @@
             var allBtn = document.querySelector('[data-series-filter="all"]');
             if (allBtn) allBtn.click();
           }
-
           var drawer = targetCard.querySelector('.series-card-drawer');
-          if (drawer) {
-            drawer.open = true;
-          }
+          if (drawer) drawer.open = true;
 
           setTimeout(function () {
             targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });

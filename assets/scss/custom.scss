@@ -1691,6 +1691,39 @@ table {
   transform: rotate(180deg);
 }
 
+/* Reimagined Engineering Series Page Styles */
+#series-explorer-section.pulse-hero-backdrop {
+  background: transparent !important;
+}
+#series-explorer-section.pulse-hero-backdrop::before,
+#series-explorer-section.pulse-hero-backdrop::after {
+  display: none !important;
+}
+
+.series-card-drawer > summary {
+  list-style: none;
+}
+.series-card-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+.series-card-drawer[open] .series-drawer-chevron {
+  transform: rotate(180deg);
+}
+
+.series-filter-btn.is-active,
+:root.dark .series-filter-btn.is-active,
+.dark .series-filter-btn.is-active {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35) !important;
+}
+.series-filter-btn.is-active *,
+:root.dark .series-filter-btn.is-active *,
+.dark .series-filter-btn.is-active * {
+  color: #ffffff !important;
+}
+
 #pulse-provider-chips,
 #pulse-domain-chips {
   display: flex;
