@@ -212,7 +212,8 @@
         </div>
       </div>
 
-      <!-- Native Horizontal Scroll-Snap Carousel Track (All 6 Learning Tracks) -->
+      <!-- Native Horizontal Scroll-Snap Carousel View (Swaps in-place with Series TOC View on click) -->
+      <div id="tracks-carousel-view">
       <div id="tracks-carousel-track"
            class="tracks-carousel-track"
            tabindex="0"
@@ -313,12 +314,13 @@
           </button>
         {{ end }}
       </nav>
+      </div>
 
       <!-- ========================================================================= -->
-      <!-- IN-CONTAINER SERIES TABLE OF CONTENTS EXPLORER (Opens on button click)    -->
+      <!-- IN-CONTAINER SERIES TABLE OF CONTENTS VIEW (Replaces Carousel in-place!)  -->
       <!-- ========================================================================= -->
       <div id="tracks-inline-toc-panel"
-           class="hidden mt-5 rounded-2xl bg-white dark:bg-[#0c1220] border border-sky-200/90 dark:border-sky-800/70 shadow-lg overflow-hidden"
+           class="hidden rounded-2xl bg-white dark:bg-[#0c1220] border border-sky-200/90 dark:border-sky-800/70 shadow-lg overflow-hidden"
            role="region"
            aria-label="Selected series table of contents">
         {{ range $tIdx, $track := $trackCards }}
@@ -333,16 +335,17 @@
             {{ end }}
           {{ end }}
           <div data-toc-content="{{ $trackSlug }}" class="hidden">
-            <!-- Panel Top Bar -->
+            <!-- Panel Top Bar with Back-to-Tracks + Actions -->
             <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-sky-50/90 via-white to-white dark:from-[#0f1c33] dark:via-[#0c1220] dark:to-[#0c1220] border-b border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="min-w-0">
-                <div class="flex items-center flex-wrap gap-2 mb-1">
-                  <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
-                    <i class="fa-solid fa-layer-group text-[10px]" aria-hidden="true"></i>
-                    <span>Series Table of Contents</span>
-                  </span>
-                  <span class="text-slate-300 dark:text-slate-700">·</span>
-                  <span class="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums">
+                <div class="flex items-center flex-wrap gap-2 mb-1.5">
+                  <button type="button"
+                          data-close-toc-panel
+                          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 text-[11px] font-semibold transition-colors cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-[9px]" aria-hidden="true"></i>
+                    <span>All {{ $totalTracks }} tracks</span>
+                  </button>
+                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                     {{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }} · ~{{ $track.Minutes }} min{{ if gt $labCount 0 }} · {{ $labCount }} Lab{{ if gt $labCount 1 }}s{{ end }}{{ end }}
                   </span>
                   <span data-toc-progress-badge="{{ $trackSlug }}" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70 font-mono text-[10.5px] font-semibold"></span>
@@ -362,12 +365,6 @@
                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200 text-xs font-semibold no-underline transition-colors">
                   <span>Full track page</span>
                 </a>
-                <button type="button"
-                        data-close-toc-panel
-                        aria-label="Close series table of contents"
-                        class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 inline-flex items-center justify-center transition-colors cursor-pointer border-0">
-                  <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
-                </button>
               </div>
             </div>
 
@@ -446,7 +443,9 @@
 
     <script>
       (function () {
-        document.addEventListener('DOMContentLoaded', function () {
+        function initTracksCarousel() {
+          var section = document.getElementById('learning-tracks');
+          var carouselView = document.getElementById('tracks-carousel-view');
           var track = document.getElementById('tracks-carousel-track');
           var prevBtn = document.getElementById('tracks-carousel-prev');
           var nextBtn = document.getElementById('tracks-carousel-next');
@@ -454,11 +453,9 @@
           var markerBtns = Array.prototype.slice.call(document.querySelectorAll('#tracks-carousel-markers [data-marker-index]'));
           var slides = track ? Array.prototype.slice.call(track.querySelectorAll('[data-track-slide]')) : [];
           var tocPanel = document.getElementById('tracks-inline-toc-panel');
-          var exploreBtns = Array.prototype.slice.call(document.querySelectorAll('[data-explore-track]'));
-          var switchBtns = Array.prototype.slice.call(document.querySelectorAll('[data-switch-track]'));
-          var closeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-close-toc-panel]'));
           var tocContents = tocPanel ? Array.prototype.slice.call(tocPanel.querySelectorAll('[data-toc-content]')) : [];
-          if (!track || !slides.length) return;
+          if (!section || !track || !slides.length || section.dataset.carouselBound === '1') return;
+          section.dataset.carouselBound = '1';
 
           var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           var currentIdx = 0;
@@ -533,12 +530,14 @@
 
           if (prevBtn) {
             prevBtn.addEventListener('click', function () {
+              if (activeTocSlug) closeTrackToc();
               var base = pendingIdx !== null ? pendingIdx : getNearestSlideIndex();
               scrollToSlide(base - 1);
             });
           }
           if (nextBtn) {
             nextBtn.addEventListener('click', function () {
+              if (activeTocSlug) closeTrackToc();
               var base = pendingIdx !== null ? pendingIdx : getNearestSlideIndex();
               scrollToSlide(base + 1);
             });
@@ -574,7 +573,6 @@
           window.addEventListener('resize', syncNavButtons, { passive: true });
           syncNavButtons();
 
-          // Sync completed series progress from localStorage into TOC items
           function hydrateTocProgress() {
             var completed = {};
             try {
@@ -606,33 +604,13 @@
           hydrateTocProgress();
 
           function openTrackToc(slug) {
-            if (!tocPanel) return;
-            if (activeTocSlug === slug) {
-              closeTrackToc();
-              return;
-            }
+            if (!tocPanel || !slug) return;
             activeTocSlug = slug;
             tocContents.forEach(function (pane) {
               pane.classList.toggle('hidden', pane.getAttribute('data-toc-content') !== slug);
             });
-            slides.forEach(function (s, idx) {
-              var isMatch = s.getAttribute('data-track-slug') === slug;
-              s.classList.toggle('is-toc-open', isMatch);
-              if (isMatch) {
-                // Ensure clicked slide is scrolled cleanly into view inside the carousel
-                var slideLeft = s.offsetLeft;
-                var slideRight = slideLeft + s.offsetWidth;
-                if (slideLeft < track.scrollLeft || slideRight > track.scrollLeft + track.clientWidth) {
-                  scrollToSlide(idx);
-                }
-              }
-            });
-            exploreBtns.forEach(function (b) {
-              var isMatch = b.getAttribute('data-explore-track') === slug;
-              b.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
-              var lbl = b.querySelector('[data-explore-label]');
-              if (lbl) lbl.textContent = isMatch ? 'Viewing syllabus' : 'Explore syllabus';
-            });
+            if (carouselView) carouselView.classList.add('hidden');
+            if (prevBtn && prevBtn.parentElement) prevBtn.parentElement.classList.add('hidden');
             tocPanel.classList.remove('hidden');
             tocPanel.classList.remove('tracks-toc-panel-animate');
             void tocPanel.offsetWidth;
@@ -643,32 +621,44 @@
             if (!tocPanel) return;
             activeTocSlug = null;
             tocPanel.classList.add('hidden');
-            slides.forEach(function (s) { s.classList.remove('is-toc-open'); });
-            exploreBtns.forEach(function (b) {
-              b.setAttribute('aria-expanded', 'false');
-              var lbl = b.querySelector('[data-explore-label]');
-              if (lbl) lbl.textContent = 'Explore syllabus';
-            });
+            if (carouselView) carouselView.classList.remove('hidden');
+            if (prevBtn && prevBtn.parentElement) prevBtn.parentElement.classList.remove('hidden');
+            syncNavButtons();
           }
 
-          exploreBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              openTrackToc(this.getAttribute('data-explore-track'));
-            });
+          // Delegated click handler inside #learning-tracks (bulletproof across nested spans/icons & live reload)
+          section.addEventListener('click', function (e) {
+            var exploreBtn = e.target.closest('[data-explore-track]');
+            if (exploreBtn) {
+              e.preventDefault();
+              openTrackToc(exploreBtn.getAttribute('data-explore-track'));
+              return;
+            }
+            var switchBtn = e.target.closest('[data-switch-track]');
+            if (switchBtn) {
+              e.preventDefault();
+              openTrackToc(switchBtn.getAttribute('data-switch-track'));
+              return;
+            }
+            var closeBtn = e.target.closest('[data-close-toc-panel]');
+            if (closeBtn) {
+              e.preventDefault();
+              closeTrackToc();
+            }
           });
-          switchBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              var target = this.getAttribute('data-switch-track');
-              if (target && target !== activeTocSlug) {
-                activeTocSlug = null;
-                openTrackToc(target);
-              }
-            });
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && activeTocSlug) {
+              closeTrackToc();
+            }
           });
-          closeBtns.forEach(function (btn) {
-            btn.addEventListener('click', closeTrackToc);
-          });
-        });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initTracksCarousel);
+        } else {
+          initTracksCarousel();
+        }
       })();
     </script>
     {{ end }}
