@@ -237,11 +237,25 @@
 
         <div class="flex items-center gap-2.5 shrink-0">
           {{ if and $seriesName (gt $totalSeriesParts 1) }}
+            {{ $nextPart := false }}
+            {{ range $sortedSeriesPages }}
+              {{ if and (not $nextPart) (eq (.Params.series_order | default 0) (add $seriesOrder 1)) }}
+                {{ $nextPart = . }}
+              {{ end }}
+            {{ end }}
             <div class="editorial-series-strip hidden sm:flex items-center gap-2">
-              <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}"
-                 class="editorial-series-step text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors whitespace-nowrap">
-                {{ if $isItalian }}Vedi tutte le {{ $totalSeriesParts }} parti →{{ else }}All {{ $totalSeriesParts }} parts →{{ end }}
-              </a>
+              {{ with $nextPart }}
+                <a href="{{ .RelPermalink }}"
+                   class="editorial-series-step text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline transition-colors whitespace-nowrap"
+                   title="Up next: {{ .Title }}">
+                  {{ if $isItalian }}Avanti: Parte {{ add $seriesOrder 1 }} →{{ else }}Up next: Part {{ add $seriesOrder 1 }} →{{ end }}
+                </a>
+              {{ else }}
+                <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}"
+                   class="editorial-series-step text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors whitespace-nowrap">
+                  {{ if $isItalian }}Vedi tutte le {{ $totalSeriesParts }} parti →{{ else }}All {{ $totalSeriesParts }} parts →{{ end }}
+                </a>
+              {{ end }}
             </div>
           {{ end }}
 
