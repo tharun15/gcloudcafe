@@ -43,48 +43,14 @@
   {{ end }}
   {{ $seriesList = sort $seriesList "Count" "desc" }}
 
-  <!-- Modern Ambient Editorial Canvas with Live Series-Tracking Sidebar -->
+  <!-- Modern Editorial Canvas with Live Series-Tracking Sidebar -->
   <div class="relative overflow-x-clip">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-sky-50/75 via-white/30 to-transparent dark:from-sky-950/20 dark:via-slate-950/10 dark:to-transparent" aria-hidden="true"></div>
-
-    <div class="relative w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 sm:pt-7 pb-12">
-
-      <!-- Compact Modern Editorial Orientation Header -->
-      <section aria-label="Platform Overview" class="mb-6 sm:mb-7 pb-5 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="max-w-2xl space-y-1.5">
-            <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 m-0">
-              Cloud · Kubernetes · AI Engineering
-            </p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight m-0" style="text-wrap: balance;">
-              Production cloud architecture, explained from first principles.
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed m-0">
-              Hands-on blueprints, multi-part labs, and exam strategies for
-              <a href="{{ `categories/kubernetes/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-2 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Kubernetes</a>,
-              <a href="{{ `categories/google-cloud/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-2 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Google Cloud</a>,
-              <a href="{{ `categories/openshift/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-2 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">OpenShift</a>, and AI agents.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a href="#articles-heading"
-               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-sky-600 dark:bg-white dark:hover:bg-sky-400 text-white dark:text-slate-950 text-xs font-semibold no-underline transition-colors shadow-sm">
-              <span>Browse {{ len $posts }} guides</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a href="{{ `series/` | relLangURL }}"
-               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 text-slate-800 dark:text-slate-200 text-xs font-semibold no-underline transition-colors">
-              <span>{{ len $seriesList }} learning series</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
+    <div class="relative w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7">
 
       <!-- 2-Column Editorial Layout: Left Content Stream + Right Sticky Live Series Tracker -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 xl:gap-10 items-start">
 
-        <!-- Main Content Stream (Hero Guide, Guided Tracks, Compact Horizontal Feed, Author) -->
+        <!-- Main Content Stream (Hero Guide, Anchored Topic Feed, Author) -->
         <div class="w-full min-w-0 lg:col-span-8 space-y-8 sm:space-y-9" id="primary-content-column">
 
           <!-- 1. Flagship Hero Guide Card (Parallel to Right Live Series Tracker) -->
@@ -109,46 +75,7 @@
             {{ partial "components/blog-hero" (dict "Featured" $featured "Posts" $posts) }}
           </section>
 
-          <!-- 2. Compact Guided Learning Tracks Strip (3 Quick Entry Cards) -->
-          {{ if gt (len $seriesList) 0 }}
-          <section aria-labelledby="learning-tracks-heading" class="w-full">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <h2 id="learning-tracks-heading" class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 m-0">
-                Start a guided series
-              </h2>
-              <a href="{{ `series/` | relLangURL }}" class="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
-                All {{ len $seriesList }} tracks →
-              </a>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              {{ range $sIdx, $track := first 3 $seriesList }}
-                {{ $firstPost := $track.First }}
-                <a href="{{ $firstPost.RelPermalink }}"
-                   class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800/85 hover:border-sky-400/80 dark:hover:border-sky-600 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 no-underline">
-                  <div>
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <span class="font-mono text-[11px] font-bold text-sky-600 dark:text-sky-400 tabular-nums">
-                        {{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }}
-                      </span>
-                      <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
-                        ~{{ $track.Minutes }}m
-                      </span>
-                    </div>
-                    <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-snug line-clamp-2 m-0 transition-colors">
-                      {{ $track.Name }}
-                    </h3>
-                  </div>
-                  <span class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 inline-flex items-center justify-between transition-colors">
-                    <span>Start Part 1</span>
-                    <span class="group-hover:translate-x-0.5 transition-transform">→</span>
-                  </span>
-                </a>
-              {{ end }}
-            </div>
-          </section>
-          {{ end }}
-
-          <!-- 3. Anchored Topic Filter + Compact Horizontal Article Feed -->
+          <!-- 2. Anchored Topic Filter + Compact Horizontal Article Feed -->
           <section aria-labelledby="articles-heading" class="w-full scroll-mt-24">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-6 border-b border-slate-200 dark:border-slate-800">
               <div>
