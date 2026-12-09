@@ -50,6 +50,7 @@
       "Count" $partCount
       "Minutes" $trackMinutes
       "First" $firstPart
+      "Parts" $sortedParts
       "Image" $coverImage
       "Slug" (.Key | urlize)
     ) }}
@@ -160,11 +161,16 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-12 sm:space-y-14" id="primary-content-column">
 
     <!-- ========================================================================= -->
-    <!-- 2. EXPLORE ENGINEERING LEARNING TRACKS (4-Column Series Showcase)         -->
+    <!-- 2. EXPLORE ENGINEERING LEARNING TRACKS (Interactive Carousel + Inline TOC)-->
     <!-- ========================================================================= -->
     {{ if gt (len $trackCards) 0 }}
-    <section id="learning-tracks" aria-labelledby="learning-tracks-heading" class="scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+    {{ $totalTracks := len $trackCards }}
+    <section id="learning-tracks"
+             aria-roledescription="carousel"
+             aria-labelledby="learning-tracks-heading"
+             class="scroll-mt-24">
+      <!-- Header Row with Native Carousel Controls & View All Link -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div class="flex items-start gap-3">
           <span class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
             <i class="fa-solid fa-graduation-cap text-sm" aria-hidden="true"></i>
@@ -174,29 +180,71 @@
               Explore Engineering Learning Tracks
             </h2>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5 mb-0">
-              Go beyond individual articles. Follow structured multi-part engineering journeys.
+              Swipe through all {{ $totalTracks }} tracks or click <strong>Explore syllabus</strong> to inspect a series table of contents right here.
             </p>
           </div>
         </div>
-        <a href="{{ `series/` | relLangURL }}"
-           class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline shrink-0">
-          <span>View all {{ len $trackCards }} tracks</span>
-          <span aria-hidden="true">→</span>
-        </a>
+
+        <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+          <!-- Previous / Next Carousel Controls (Before track in DOM order per MWG) -->
+          <div class="inline-flex items-center gap-1.5" role="group" aria-label="Learning tracks carousel controls">
+            <button type="button"
+                    id="tracks-carousel-prev"
+                    data-direction="previous"
+                    aria-label="Previous learning track"
+                    class="tracks-carousel-btn w-9 h-9 rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer">
+              <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+            </button>
+            <button type="button"
+                    id="tracks-carousel-next"
+                    data-direction="next"
+                    aria-label="Next learning track"
+                    class="tracks-carousel-btn w-9 h-9 rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer">
+              <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <a href="{{ `series/` | relLangURL }}"
+             class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline shrink-0">
+            <span>View all {{ $totalTracks }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {{ range first 4 $trackCards }}
-          {{ $trackName := .Name }}
-          {{ $firstPost := .First }}
-          {{ $isComplete := ge .Count 2 }}
-          {{ $trackDesc := $firstPost.Params.description | default $firstPost.Summary | plainify | truncate 115 }}
-          <article class="pub-track-card group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:border-sky-300 dark:hover:border-sky-700">
+      <!-- Native Horizontal Scroll-Snap Carousel Track (All 6 Learning Tracks) -->
+      <div id="tracks-carousel-track"
+           class="tracks-carousel-track"
+           tabindex="0"
+           role="group"
+           aria-label="Engineering learning tracks">
+        {{ range $tIdx, $track := $trackCards }}
+          {{ $trackName := $track.Name }}
+          {{ $trackSlug := $track.Slug }}
+          {{ $firstPost := $track.First }}
+          {{ $isComplete := ge $track.Count 2 }}
+          {{ $trackDesc := $firstPost.Params.description | default $firstPost.Summary | plainify | truncate 110 }}
+          {{ $slideNum := add $tIdx 1 }}
+          <article role="group"
+                   aria-roledescription="slide"
+                   aria-label="{{ $slideNum }} of {{ $totalTracks }}: {{ $trackName }}"
+                   data-track-slide="{{ $tIdx }}"
+                   data-track-slug="{{ $trackSlug }}"
+                   data-marker-name="Show {{ $trackName }}"
+                   class="tracks-carousel-slide pub-track-card group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:border-sky-300 dark:hover:border-sky-700">
             <!-- Compact 16:9 Series Cover -->
             <a href="{{ $firstPost.RelPermalink }}"
                class="pub-card-media relative block w-full aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 no-underline"
-               aria-label="Start {{ .Name }}">
-              {{ with .Image }}
+               aria-label="Start {{ $trackName }}">
+              <span class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold shadow-sm {{ if $isComplete }}bg-emerald-600/95 text-white{{ else }}bg-sky-600/95 text-white{{ end }}">
+                {{ if $isComplete }}
+                  <i class="fa-solid fa-circle-check text-[9px]" aria-hidden="true"></i>
+                  <span>Completed</span>
+                {{ else }}
+                  <span>Ongoing</span>
+                {{ end }}
+              </span>
+              {{ with $track.Image }}
                 {{ partial "image" (dict "Src" . "Context" $firstPost "Alt" $trackName "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
               {{ else }}
                 <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center text-sky-400">
@@ -207,51 +255,422 @@
 
             <!-- Series Card Body -->
             <div class="p-4 sm:p-5 flex flex-col flex-1">
-              <h3 class="text-[15.5px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2.5 m-0">
+              <h3 class="text-[15.5px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2 m-0">
                 <a href="{{ $firstPost.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                  {{ .Name }}
+                  {{ $trackName }}
                 </a>
               </h3>
 
-              <!-- Telemetry Row: Parts · Reading Time · Status -->
-              <div class="flex items-center flex-wrap gap-x-2 gap-y-1.5 text-[11.5px] font-mono text-slate-600 dark:text-slate-400 mb-3 tabular-nums">
+              <!-- Telemetry Row -->
+              <div class="flex items-center flex-wrap gap-x-2 gap-y-1 text-[11.5px] font-mono text-slate-600 dark:text-slate-400 mb-2.5 tabular-nums">
                 <span class="inline-flex items-center gap-1">
                   <i class="fa-regular fa-file-lines text-[10px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
-                  <span>{{ .Count }} {{ if eq .Count 1 }}part{{ else }}parts{{ end }}</span>
+                  <span>{{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }}</span>
                 </span>
                 <span class="text-slate-300 dark:text-slate-700">·</span>
                 <span class="inline-flex items-center gap-1">
                   <i class="fa-regular fa-clock text-[10px] text-slate-400" aria-hidden="true"></i>
-                  <span>~{{ .Minutes }} min</span>
+                  <span>~{{ $track.Minutes }} min</span>
                 </span>
-                {{ if $isComplete }}
-                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70 text-[10.5px] font-semibold">
-                    <i class="fa-solid fa-circle-check text-[9px]" aria-hidden="true"></i>
-                    <span>Completed</span>
-                  </span>
-                {{ else }}
-                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70 text-[10.5px] font-semibold">
-                    <span>Ongoing</span>
-                  </span>
-                {{ end }}
               </div>
 
               <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-4 m-0">
                 {{ $trackDesc }}
               </p>
 
-              <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-                <a href="{{ `series/` | relLangURL }}#{{ .Slug }}"
-                   class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 no-underline transition-colors">
-                  <span>Explore series</span>
-                  <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              <!-- Interactive Footer: Explore Syllabus In-Place + Direct Start -->
+              <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                <button type="button"
+                        data-explore-track="{{ $trackSlug }}"
+                        aria-expanded="false"
+                        aria-controls="tracks-inline-toc-panel"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-600 dark:bg-sky-950/60 dark:hover:bg-sky-500 text-sky-700 hover:text-white dark:text-sky-300 dark:hover:text-slate-950 border border-sky-200/80 dark:border-sky-800/70 text-xs font-semibold transition-colors cursor-pointer">
+                  <i class="fa-solid fa-list-ul text-[10px]" aria-hidden="true"></i>
+                  <span data-explore-label>Explore syllabus</span>
+                </button>
+
+                <a href="{{ $firstPost.RelPermalink }}"
+                   class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
+                  <span>Start</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
           </article>
         {{ end }}
       </div>
+
+      <!-- Accessible Carousel Status & Pill Markers -->
+      <p id="tracks-carousel-status" class="sr-only" role="status" aria-live="polite"></p>
+      <nav id="tracks-carousel-markers" class="flex items-center justify-center gap-1 mt-3" aria-label="Choose a learning track">
+        {{ range $tIdx, $track := $trackCards }}
+          <button type="button"
+                  class="tracks-marker-btn"
+                  data-marker-index="{{ $tIdx }}"
+                  aria-label="Go to {{ $track.Name }}"
+                  {{ if eq $tIdx 0 }}aria-current="true"{{ end }}>
+            <span class="tracks-marker-dot" aria-hidden="true"></span>
+          </button>
+        {{ end }}
+      </nav>
+
+      <!-- ========================================================================= -->
+      <!-- IN-CONTAINER SERIES TABLE OF CONTENTS EXPLORER (Opens on button click)    -->
+      <!-- ========================================================================= -->
+      <div id="tracks-inline-toc-panel"
+           class="hidden mt-5 rounded-2xl bg-white dark:bg-[#0c1220] border border-sky-200/90 dark:border-sky-800/70 shadow-lg overflow-hidden"
+           role="region"
+           aria-label="Selected series table of contents">
+        {{ range $tIdx, $track := $trackCards }}
+          {{ $trackName := $track.Name }}
+          {{ $trackSlug := $track.Slug }}
+          {{ $firstPost := $track.First }}
+          {{ $parts := $track.Parts }}
+          {{ $labCount := 0 }}
+          {{ range $parts }}
+            {{ if or (in (lower .Title) "lab") (in (lower .Title) "hands-on") }}
+              {{ $labCount = add $labCount 1 }}
+            {{ end }}
+          {{ end }}
+          <div data-toc-content="{{ $trackSlug }}" class="hidden">
+            <!-- Panel Top Bar -->
+            <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-sky-50/90 via-white to-white dark:from-[#0f1c33] dark:via-[#0c1220] dark:to-[#0c1220] border-b border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="min-w-0">
+                <div class="flex items-center flex-wrap gap-2 mb-1">
+                  <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+                    <i class="fa-solid fa-layer-group text-[10px]" aria-hidden="true"></i>
+                    <span>Series Table of Contents</span>
+                  </span>
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  <span class="font-mono text-xs text-slate-600 dark:text-slate-400 tabular-nums">
+                    {{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }} · ~{{ $track.Minutes }} min{{ if gt $labCount 0 }} · {{ $labCount }} Lab{{ if gt $labCount 1 }}s{{ end }}{{ end }}
+                  </span>
+                  <span data-toc-progress-badge="{{ $trackSlug }}" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70 font-mono text-[10.5px] font-semibold"></span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white tracking-tight m-0">
+                  {{ $trackName }}
+                </h3>
+              </div>
+
+              <div class="flex items-center flex-wrap gap-2 shrink-0">
+                <a href="{{ $firstPost.RelPermalink }}"
+                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold no-underline transition-colors shadow-sm">
+                  <span>Start Part 1</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="{{ `series/` | relLangURL }}#{{ $trackSlug }}"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-slate-700 dark:text-slate-200 text-xs font-semibold no-underline transition-colors">
+                  <span>Full track page</span>
+                </a>
+                <button type="button"
+                        data-close-toc-panel
+                        aria-label="Close series table of contents"
+                        class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 inline-flex items-center justify-center transition-colors cursor-pointer border-0">
+                  <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel Body: Ordered 2-Column Interactive Syllabus Grid -->
+            <div class="p-5 sm:p-6">
+              <ol class="grid grid-cols-1 md:grid-cols-2 gap-3 list-none p-0 m-0">
+                {{ range $pIdx, $part := $parts }}
+                  {{ $partNum := $part.Params.series_order | default (add $pIdx 1) }}
+                  {{ $partTitle := $part.Title }}
+                  {{ $partTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $partTitle }}
+                  {{ $partTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $partTitle }}
+                  {{ $partTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|Passing the Red Hat OpenShift Administrator|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $partTitle }}
+                  {{ if eq (trim $partTitle " ") "" }}{{ $partTitle = $part.Title }}{{ end }}
+                  {{ $partDesc := $part.Params.description | default $part.Summary | plainify | truncate 95 }}
+                  {{ $isLab := or (in (lower $part.Title) "lab") (in (lower $part.Title) "hands-on") }}
+                  <li class="m-0">
+                    <a href="{{ $part.RelPermalink }}"
+                       data-toc-part-url="{{ $part.RelPermalink }}"
+                       class="group/part flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 hover:bg-white dark:hover:bg-slate-900 transition-all no-underline h-full">
+                      <span data-toc-step-badge class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 group-hover/part:border-sky-400 group-hover/part:text-sky-600 dark:group-hover/part:text-sky-400 font-mono text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 tabular-nums transition-colors">
+                        {{ printf "%02d" $partNum }}
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                          <h4 class="text-xs sm:text-[13.5px] font-bold text-slate-900 dark:text-white group-hover/part:text-sky-600 dark:group-hover/part:text-sky-400 leading-snug m-0 transition-colors">
+                            {{ $partTitle }}
+                          </h4>
+                          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
+                            {{ $part.ReadingTime }}m
+                          </span>
+                        </div>
+                        <p class="text-[11.5px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-1 mb-1.5 m-0">
+                          {{ $partDesc }}
+                        </p>
+                        <div class="flex items-center gap-2">
+                          {{ if $isLab }}
+                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-semibold">
+                              <i class="fa-solid fa-terminal text-[8px]" aria-hidden="true"></i> Production Lab
+                            </span>
+                          {{ else }}
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono text-[10px] font-medium">
+                              Core Architecture
+                            </span>
+                          {{ end }}
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                {{ end }}
+                {{ if eq (len $parts) 1 }}
+                  <li class="m-0">
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/30 h-full text-slate-500 dark:text-slate-400">
+                      <span class="w-8 h-8 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 font-mono text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                      <div class="text-xs italic">Next part in this series — coming soon</div>
+                    </div>
+                  </li>
+                {{ end }}
+              </ol>
+
+              <!-- Quick Track Switcher Bar at Bottom of Panel -->
+              <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center flex-wrap gap-2">
+                <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">Switch track:</span>
+                {{ range $swTrack := $trackCards }}
+                  <button type="button"
+                          data-switch-track="{{ $swTrack.Slug }}"
+                          class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer border {{ if eq $swTrack.Slug $trackSlug }}bg-sky-600 text-white border-sky-600{{ else }}bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400 hover:text-sky-600{{ end }}">
+                    {{ $swTrack.Name | truncate 30 }}
+                  </button>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+        {{ end }}
+      </div>
     </section>
+
+    <script>
+      (function () {
+        document.addEventListener('DOMContentLoaded', function () {
+          var track = document.getElementById('tracks-carousel-track');
+          var prevBtn = document.getElementById('tracks-carousel-prev');
+          var nextBtn = document.getElementById('tracks-carousel-next');
+          var statusEl = document.getElementById('tracks-carousel-status');
+          var markerBtns = Array.prototype.slice.call(document.querySelectorAll('#tracks-carousel-markers [data-marker-index]'));
+          var slides = track ? Array.prototype.slice.call(track.querySelectorAll('[data-track-slide]')) : [];
+          var tocPanel = document.getElementById('tracks-inline-toc-panel');
+          var exploreBtns = Array.prototype.slice.call(document.querySelectorAll('[data-explore-track]'));
+          var switchBtns = Array.prototype.slice.call(document.querySelectorAll('[data-switch-track]'));
+          var closeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-close-toc-panel]'));
+          var tocContents = tocPanel ? Array.prototype.slice.call(tocPanel.querySelectorAll('[data-toc-content]')) : [];
+          if (!track || !slides.length) return;
+
+          var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var currentIdx = 0;
+          var settledIdx = 0;
+          var pendingIdx = null;
+          var rafId = null;
+          var scrollTimer = null;
+          var activeTocSlug = null;
+
+          function getNearestSlideIndex() {
+            var scrollLeft = track.scrollLeft;
+            var bestIdx = 0;
+            var bestDist = Infinity;
+            for (var i = 0; i < slides.length; i++) {
+              var dist = Math.abs(slides[i].offsetLeft - scrollLeft);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestIdx = i;
+              }
+            }
+            return bestIdx;
+          }
+
+          function syncMarkers(idx) {
+            markerBtns.forEach(function (btn, i) {
+              if (i === idx) {
+                btn.setAttribute('aria-current', 'true');
+              } else {
+                btn.removeAttribute('aria-current');
+              }
+            });
+          }
+
+          function syncNavButtons() {
+            var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 4);
+            var atStart = track.scrollLeft <= 4;
+            var atEnd = track.scrollLeft >= maxScroll;
+            if (prevBtn) {
+              var wasFocusedPrev = document.activeElement === prevBtn;
+              prevBtn.disabled = atStart;
+              if (atStart && wasFocusedPrev && nextBtn && !nextBtn.disabled) nextBtn.focus();
+            }
+            if (nextBtn) {
+              var wasFocusedNext = document.activeElement === nextBtn;
+              nextBtn.disabled = atEnd;
+              if (atEnd && wasFocusedNext && prevBtn && !prevBtn.disabled) prevBtn.focus();
+            }
+          }
+
+          function scrollToSlide(idx) {
+            var clamped = Math.max(0, Math.min(slides.length - 1, idx));
+            pendingIdx = clamped;
+            currentIdx = clamped;
+            syncMarkers(clamped);
+            var targetLeft = slides[clamped].offsetLeft;
+            track.scrollTo({ left: targetLeft, behavior: prefersReduced ? 'auto' : 'smooth' });
+          }
+
+          function onScrollSettled() {
+            var nearest = getNearestSlideIndex();
+            pendingIdx = null;
+            currentIdx = nearest;
+            syncMarkers(nearest);
+            syncNavButtons();
+            if (nearest !== settledIdx) {
+              settledIdx = nearest;
+              if (statusEl) {
+                statusEl.textContent = 'Showing track ' + (nearest + 1) + ' of ' + slides.length;
+              }
+            }
+          }
+
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+              var base = pendingIdx !== null ? pendingIdx : getNearestSlideIndex();
+              scrollToSlide(base - 1);
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+              var base = pendingIdx !== null ? pendingIdx : getNearestSlideIndex();
+              scrollToSlide(base + 1);
+            });
+          }
+          markerBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var idx = parseInt(this.getAttribute('data-marker-index'), 10);
+              if (!isNaN(idx)) scrollToSlide(idx);
+            });
+          });
+
+          track.addEventListener('scroll', function () {
+            if (pendingIdx === null && !rafId) {
+              rafId = requestAnimationFrame(function () {
+                rafId = null;
+                var nearest = getNearestSlideIndex();
+                if (nearest !== currentIdx) {
+                  currentIdx = nearest;
+                  syncMarkers(nearest);
+                }
+                syncNavButtons();
+              });
+            }
+            if (!('onscrollend' in window)) {
+              clearTimeout(scrollTimer);
+              scrollTimer = setTimeout(onScrollSettled, 140);
+            }
+          }, { passive: true });
+
+          if ('onscrollend' in window) {
+            track.addEventListener('scrollend', onScrollSettled);
+          }
+          window.addEventListener('resize', syncNavButtons, { passive: true });
+          syncNavButtons();
+
+          // Sync completed series progress from localStorage into TOC items
+          function hydrateTocProgress() {
+            var completed = {};
+            try {
+              completed = JSON.parse(localStorage.getItem('gcloudcafe_series_progress_v1') || '{}') || {};
+            } catch (e) {}
+            tocContents.forEach(function (pane) {
+              var slug = pane.getAttribute('data-toc-content');
+              var links = pane.querySelectorAll('[data-toc-part-url]');
+              var done = 0;
+              links.forEach(function (a) {
+                var u = a.getAttribute('data-toc-part-url');
+                var badge = a.querySelector('[data-toc-step-badge]');
+                if (completed[u]) {
+                  done++;
+                  if (badge) {
+                    badge.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
+                    badge.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+                    badge.innerHTML = '<i class="fa-solid fa-check text-[10px]" aria-hidden="true"></i>';
+                  }
+                }
+              });
+              var pBadge = pane.querySelector('[data-toc-progress-badge="' + slug + '"]');
+              if (pBadge && done > 0) {
+                pBadge.textContent = done + '/' + links.length + ' read';
+                pBadge.classList.remove('hidden');
+              }
+            });
+          }
+          hydrateTocProgress();
+
+          function openTrackToc(slug) {
+            if (!tocPanel) return;
+            if (activeTocSlug === slug) {
+              closeTrackToc();
+              return;
+            }
+            activeTocSlug = slug;
+            tocContents.forEach(function (pane) {
+              pane.classList.toggle('hidden', pane.getAttribute('data-toc-content') !== slug);
+            });
+            slides.forEach(function (s, idx) {
+              var isMatch = s.getAttribute('data-track-slug') === slug;
+              s.classList.toggle('is-toc-open', isMatch);
+              if (isMatch) {
+                // Ensure clicked slide is scrolled cleanly into view inside the carousel
+                var slideLeft = s.offsetLeft;
+                var slideRight = slideLeft + s.offsetWidth;
+                if (slideLeft < track.scrollLeft || slideRight > track.scrollLeft + track.clientWidth) {
+                  scrollToSlide(idx);
+                }
+              }
+            });
+            exploreBtns.forEach(function (b) {
+              var isMatch = b.getAttribute('data-explore-track') === slug;
+              b.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+              var lbl = b.querySelector('[data-explore-label]');
+              if (lbl) lbl.textContent = isMatch ? 'Viewing syllabus' : 'Explore syllabus';
+            });
+            tocPanel.classList.remove('hidden');
+            tocPanel.classList.remove('tracks-toc-panel-animate');
+            void tocPanel.offsetWidth;
+            tocPanel.classList.add('tracks-toc-panel-animate');
+          }
+
+          function closeTrackToc() {
+            if (!tocPanel) return;
+            activeTocSlug = null;
+            tocPanel.classList.add('hidden');
+            slides.forEach(function (s) { s.classList.remove('is-toc-open'); });
+            exploreBtns.forEach(function (b) {
+              b.setAttribute('aria-expanded', 'false');
+              var lbl = b.querySelector('[data-explore-label]');
+              if (lbl) lbl.textContent = 'Explore syllabus';
+            });
+          }
+
+          exploreBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              openTrackToc(this.getAttribute('data-explore-track'));
+            });
+          });
+          switchBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var target = this.getAttribute('data-switch-track');
+              if (target && target !== activeTocSlug) {
+                activeTocSlug = null;
+                openTrackToc(target);
+              }
+            });
+          });
+          closeBtns.forEach(function (btn) {
+            btn.addEventListener('click', closeTrackToc);
+          });
+        });
+      })();
+    </script>
     {{ end }}
 
     <!-- ========================================================================= -->
