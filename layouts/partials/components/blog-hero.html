@@ -115,23 +115,23 @@
             </div>
 
             <!-- 2. ARTICLE HEADLINE (Commanding Primary Focus) -->
-            <h1 id="featured-post-title" class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 dark:text-white leading-[1.3] tracking-tight mb-3" style="text-wrap: balance;">
+            <h1 id="featured-post-title" class="text-2xl sm:text-[28px] lg:text-[31px] font-extrabold text-slate-950 dark:text-white leading-[1.18] tracking-[-0.025em] mb-3.5" style="text-wrap: balance;">
               <a href="{{ $page.RelPermalink }}" class="no-underline text-current hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
                 {{ $cleanTitle }}
               </a>
             </h1>
 
             <!-- 3. EDITORIAL SUMMARY -->
-            <p class="text-sm sm:text-[15px] lg:text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.65] font-normal mb-5 max-w-2xl">
+            <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-300 leading-[1.68] font-normal mb-6 max-w-2xl">
               {{ $teaser }}
             </p>
           </div>
 
           <!-- 4. AUTHOR BYLINE + READ ACTION + BOOKMARK -->
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 flex-wrap sm:flex-nowrap">
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 flex-wrap sm:flex-nowrap">
             <div class="flex items-center gap-2.5 shrink-0">
               {{ if $authorImage }}
-                <img src="{{ $authorImage | relURL }}" alt="{{ $authorName }}" class="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700 shadow-xs" width="32" height="32" decoding="async" loading="lazy" onerror="this.onerror=null; this.src='{{ `/images/avatar.png` | relURL }}';">
+                <img src="{{ $authorImage | relURL }}" alt="{{ $authorName }}" class="w-8 h-8 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700 shadow-sm" width="32" height="32" decoding="async" loading="lazy" onerror="this.onerror=null; this.src='{{ `/images/avatar.png` | relURL }}';">
               {{ else }}
                 <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-xs flex items-center justify-center shrink-0">
                   {{ substr $authorName 0 1 }}
@@ -140,9 +140,9 @@
               <div class="flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-slate-900 dark:text-white whitespace-nowrap">
                 <span class="font-bold text-slate-900 dark:text-white">{{ $authorName }}</span>
                 <span class="text-slate-300 dark:text-slate-600">·</span>
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">{{ $page.Date.Format "Jan 02, 2006" }}</span>
+                <span class="font-mono text-xs text-slate-600 dark:text-slate-400">{{ $page.Date.Format "Jan 02, 2006" }}</span>
                 <span class="text-slate-300 dark:text-slate-600 hidden sm:inline">·</span>
-                <span class="hidden sm:inline-flex items-center gap-1 font-mono text-xs text-slate-500 dark:text-slate-400">
+                <span class="hidden sm:inline-flex items-center gap-1 font-mono text-xs text-slate-600 dark:text-slate-400">
                   {{ $page.ReadingTime }} {{ i18n "min_read" }}
                 </span>
               </div>
@@ -151,13 +151,13 @@
             <div class="editorial-series-strip flex items-center gap-2.5 shrink-0 ml-auto">
               {{ if and $seriesName (gt $totalSeriesParts 1) }}
                 <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}"
-                   class="editorial-series-step hidden lg:inline-flex items-center gap-1 font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
+                   class="editorial-series-step hidden lg:inline-flex items-center gap-1 font-mono text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
                   {{ if $isItalian }}Tutte le {{ $totalSeriesParts }} parti →{{ else }}All {{ $totalSeriesParts }} parts →{{ end }}
                 </a>
               {{ end }}
 
               <a href="{{ $page.RelPermalink }}"
-                 class="editorial-series-step inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-sky-600 dark:bg-white dark:hover:bg-sky-400 text-white dark:text-slate-950 font-semibold text-xs no-underline transition-colors shadow-2xs">
+                 class="editorial-series-step group/cta inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 hover:bg-sky-600 dark:bg-white dark:hover:bg-sky-400 text-white dark:text-slate-950 font-semibold text-xs no-underline transition-colors shadow-sm">
                 <span>{{ if $isItalian }}Leggi l'articolo{{ else }}Read article{{ end }}</span>
                 <span>→</span>
               </a>
