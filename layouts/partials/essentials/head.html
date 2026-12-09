@@ -25,6 +25,53 @@
   })();
 </script>
 
+<!-- Progressive loading: text paints first, lazy images fade in as they arrive -->
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    function reveal(e) {
+      var t = e.target;
+      if (t && t.tagName === "IMG") t.classList.add("is-loaded");
+    }
+    document.addEventListener("load", reveal, true);
+    document.addEventListener("error", reveal, true);
+    // Safety net: never leave an image hidden if its load event was missed.
+    window.addEventListener("load", function () {
+      var imgs = document.querySelectorAll("img.img:not(.is-loaded)");
+      for (var i = 0; i < imgs.length; i++) {
+        if (imgs[i].complete) imgs[i].classList.add("is-loaded");
+      }
+      setTimeout(function () {
+        var rest = document.querySelectorAll("img.img:not(.is-loaded)");
+        for (var j = 0; j < rest.length; j++) rest[j].classList.add("is-loaded");
+      }, 4000);
+    });
+  })();
+</script>
+
+<!-- Instant navigation: prefetch on hover, prerender on press (same-origin content pages only) -->
+<script type="speculationrules">
+{
+  "prefetch": [{
+    "where": { "and": [
+      { "href_matches": "/*" },
+      { "not": { "href_matches": ["/admin*", "/*-admin*", "/*.xml", "/*.txt", "/*.json", "/sw.js"] } },
+      { "not": { "selector_matches": "[rel~=nofollow], [target=_blank], [download]" } }
+    ] },
+    "eagerness": "moderate"
+  }],
+  "prerender": [{
+    "where": { "and": [
+      { "href_matches": "/*" },
+      { "not": { "href_matches": ["/admin*", "/*-admin*", "/*.xml", "/*.txt", "/*.json", "/sw.js"] } },
+      { "not": { "selector_matches": "[rel~=nofollow], [target=_blank], [download]" } }
+    ] },
+    "eagerness": "conservative"
+  }]
+}
+</script>
+
 <!-- responsive meta -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
