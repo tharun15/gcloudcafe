@@ -43,307 +43,307 @@
   {{ end }}
   {{ $seriesList = sort $seriesList "Count" "desc" }}
 
-  <!-- Modern Ambient Editorial Canvas -->
+  <!-- Modern Ambient Editorial Canvas with Live Series-Tracking Sidebar -->
   <div class="relative overflow-x-clip">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-sky-50/80 via-white/40 to-transparent dark:from-sky-950/25 dark:via-slate-950/10 dark:to-transparent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[300px] bg-gradient-to-b from-sky-50/75 via-white/30 to-transparent dark:from-sky-950/20 dark:via-slate-950/10 dark:to-transparent" aria-hidden="true"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10 pb-14 space-y-12 sm:space-y-16" id="primary-content-column">
+    <div class="relative w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 sm:pt-7 pb-12">
 
-      <!-- 1. Modern Editorial Hero Header + Quick Topic Jump -->
-      <section aria-label="Platform Overview" class="max-w-3xl space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-[11px] font-mono font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-          <span>Cloud · Kubernetes · AI Engineering</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12] m-0" style="text-wrap: balance;">
-          Production cloud architecture, explained from first principles.
-        </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl m-0">
-          Hands-on blueprints, multi-part labs, and exam strategies for
-          <a href="{{ `categories/kubernetes/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-4 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Kubernetes</a>,
-          <a href="{{ `categories/google-cloud/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-4 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Google Cloud</a>,
-          <a href="{{ `categories/openshift/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-4 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">OpenShift</a>, and AI agents.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#articles-heading"
-             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-sky-600 dark:bg-white dark:hover:bg-sky-400 text-white dark:text-slate-950 text-sm font-semibold no-underline transition-colors shadow-sm">
-            <span>Browse {{ len $posts }} guides</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a href="{{ `series/` | relLangURL }}"
-             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 text-slate-800 dark:text-slate-200 text-sm font-semibold no-underline transition-colors">
-            <span>Explore {{ len $seriesList }} learning series</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- 2. Flagship Featured Spotlight -->
-      {{ $featuredCleanTitle := "" }}
-      {{ with $featured }}
-        {{ $featuredCleanTitle = .Title }}
-        {{ if .Params.series }}
-          {{ $featuredCleanTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $featuredCleanTitle }}
-          {{ $featuredCleanTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $featuredCleanTitle }}
-          {{ $featuredCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers):\s*` "" $featuredCleanTitle }}
-          {{ if eq (trim $featuredCleanTitle " ") "" }}{{ $featuredCleanTitle = .Title }}{{ end }}
-        {{ end }}
-      {{ end }}
-      <section aria-label="Featured Architecture Guide"
-               class="w-full"
-               data-feed-article="true"
-               data-article-title="{{ $featuredCleanTitle }}"
-               data-article-url="{{ with $featured }}{{ .RelPermalink }}{{ end }}"
-               data-article-series="{{ with $featured }}{{ .Params.series | default `` }}{{ end }}"
-               data-article-series-order="{{ with $featured }}{{ .Params.series_order | default 0 }}{{ end }}"
-               data-article-readingtime="{{ with $featured }}{{ .ReadingTime }}{{ end }}">
-        {{ partial "components/blog-hero" (dict "Featured" $featured "Posts" $posts) }}
-      </section>
-
-      <!-- 3. Guided Learning Tracks (High-Dwell-Time 3-Col Bento Showcase) -->
-      {{ if gt (len $seriesList) 0 }}
-      <section aria-labelledby="learning-tracks-heading" class="w-full">
-        <div class="flex items-end justify-between gap-4 mb-5">
-          <div>
-            <p class="font-mono text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1 m-0">
-              Start a track
+      <!-- Compact Modern Editorial Orientation Header -->
+      <section aria-label="Platform Overview" class="mb-6 sm:mb-7 pb-5 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-2xl space-y-1.5">
+            <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 m-0">
+              Cloud · Kubernetes · AI Engineering
             </p>
-            <h2 id="learning-tracks-heading" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight m-0">
-              Guided Engineering Series
-            </h2>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight m-0" style="text-wrap: balance;">
+              Production cloud architecture, explained from first principles.
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed m-0">
+              Hands-on blueprints, multi-part labs, and exam strategies for
+              <a href="{{ `categories/kubernetes/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-2 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Kubernetes</a>,
+              <a href="{{ `categories/google-cloud/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-2 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Google Cloud</a>,
+              <a href="{{ `categories/openshift/` | relLangURL }}" class="font-medium text-slate-900 dark:text-white underline decoration-sky-400/60 underline-offset-2 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">OpenShift</a>, and AI agents.
+            </p>
           </div>
-          <a href="{{ `series/` | relLangURL }}"
-             class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline shrink-0">
-            <span>All {{ len $seriesList }} series</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="#articles-heading"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-sky-600 dark:bg-white dark:hover:bg-sky-400 text-white dark:text-slate-950 text-xs font-semibold no-underline transition-colors shadow-sm">
+              <span>Browse {{ len $posts }} guides</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="{{ `series/` | relLangURL }}"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 text-slate-800 dark:text-slate-200 text-xs font-semibold no-underline transition-colors">
+              <span>{{ len $seriesList }} learning series</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
+      </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {{ range $sIdx, $track := first 3 $seriesList }}
-            {{ $firstPost := $track.First }}
-            <a href="{{ $firstPost.RelPermalink }}"
-               class="group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 hover:border-sky-400/80 dark:hover:border-sky-600 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 no-underline">
+      <!-- 2-Column Editorial Layout: Left Content Stream + Right Sticky Live Series Tracker -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 xl:gap-10 items-start">
+
+        <!-- Main Content Stream (Hero Guide, Guided Tracks, Compact Horizontal Feed, Author) -->
+        <div class="w-full min-w-0 lg:col-span-8 space-y-8 sm:space-y-9" id="primary-content-column">
+
+          <!-- 1. Flagship Hero Guide Card (Parallel to Right Live Series Tracker) -->
+          {{ $featuredCleanTitle := "" }}
+          {{ with $featured }}
+            {{ $featuredCleanTitle = .Title }}
+            {{ if .Params.series }}
+              {{ $featuredCleanTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $featuredCleanTitle }}
+              {{ $featuredCleanTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $featuredCleanTitle }}
+              {{ $featuredCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers):\s*` "" $featuredCleanTitle }}
+              {{ if eq (trim $featuredCleanTitle " ") "" }}{{ $featuredCleanTitle = .Title }}{{ end }}
+            {{ end }}
+          {{ end }}
+          <section aria-label="Featured Architecture Guide"
+                   class="w-full"
+                   data-feed-article="true"
+                   data-article-title="{{ $featuredCleanTitle }}"
+                   data-article-url="{{ with $featured }}{{ .RelPermalink }}{{ end }}"
+                   data-article-series="{{ with $featured }}{{ .Params.series | default `` }}{{ end }}"
+                   data-article-series-order="{{ with $featured }}{{ .Params.series_order | default 0 }}{{ end }}"
+                   data-article-readingtime="{{ with $featured }}{{ .ReadingTime }}{{ end }}">
+            {{ partial "components/blog-hero" (dict "Featured" $featured "Posts" $posts) }}
+          </section>
+
+          <!-- 2. Compact Guided Learning Tracks Strip (3 Quick Entry Cards) -->
+          {{ if gt (len $seriesList) 0 }}
+          <section aria-labelledby="learning-tracks-heading" class="w-full">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 id="learning-tracks-heading" class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 m-0">
+                Start a guided series
+              </h2>
+              <a href="{{ `series/` | relLangURL }}" class="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
+                All {{ len $seriesList }} tracks →
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              {{ range $sIdx, $track := first 3 $seriesList }}
+                {{ $firstPost := $track.First }}
+                <a href="{{ $firstPost.RelPermalink }}"
+                   class="group flex flex-col justify-between p-4 rounded-xl bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800/85 hover:border-sky-400/80 dark:hover:border-sky-600 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 no-underline">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="font-mono text-[11px] font-bold text-sky-600 dark:text-sky-400 tabular-nums">
+                        {{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }}
+                      </span>
+                      <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
+                        ~{{ $track.Minutes }}m
+                      </span>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-snug line-clamp-2 m-0 transition-colors">
+                      {{ $track.Name }}
+                    </h3>
+                  </div>
+                  <span class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 inline-flex items-center justify-between transition-colors">
+                    <span>Start Part 1</span>
+                    <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+                  </span>
+                </a>
+              {{ end }}
+            </div>
+          </section>
+          {{ end }}
+
+          <!-- 3. Anchored Topic Filter + Compact Horizontal Article Feed -->
+          <section aria-labelledby="articles-heading" class="w-full scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 mb-6 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800/70 font-mono text-[11px] font-bold text-sky-700 dark:text-sky-300 tabular-nums">
-                    {{ $track.Count }} {{ if eq $track.Count 1 }}Part{{ else }}Parts{{ end }}
-                  </span>
-                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                    ~{{ $track.Minutes }} min
-                  </span>
-                </div>
-
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-snug mb-2 m-0 transition-colors">
-                  {{ $track.Name }}
-                </h3>
-
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 m-0">
-                  {{ $firstPost.Params.description | default $firstPost.Summary | plainify | truncate 135 }}
+                <h2 id="articles-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight m-0">
+                  {{ if eq site.Language.Lang "it" }}Tutti gli Articoli{{ else }}Latest Engineering Guides{{ end }}
+                </h2>
+                <p id="articles-feed-count" aria-live="polite" class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-0">
+                  {{ len $gridPosts }} {{ if eq site.Language.Lang "it" }}articoli di ingegneria{{ else }}engineering guides &amp; blueprints{{ end }}
                 </p>
               </div>
 
-              <div class="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                <span>Start with Part 1</span>
-                <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-              </div>
-            </a>
-          {{ end }}
-        </div>
-      </section>
-      {{ end }}
-
-      <!-- 4. Anchored Topic Filter + Modern 2-Column Visual Article Grid -->
-      <section aria-labelledby="articles-heading" class="w-full scroll-mt-24">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-7 border-b border-slate-200/80 dark:border-slate-800">
-          <div>
-            <h2 id="articles-heading" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight m-0">
-              {{ if eq site.Language.Lang "it" }}Tutti gli Articoli{{ else }}Latest Engineering Guides{{ end }}
-            </h2>
-            <p id="articles-feed-count" aria-live="polite" class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1 mb-0">
-              {{ len $gridPosts }} {{ if eq site.Language.Lang "it" }}articoli di ingegneria{{ else }}engineering guides &amp; blueprints{{ end }}
-            </p>
-          </div>
-
-          <!-- Topic Filter Segmented Control -->
-          <span class="sr-only" id="topics-filter-label">Topics</span>
-          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full"
-               id="homepage-category-filters"
-               role="tablist"
-               aria-labelledby="topics-filter-label"
-               aria-label="Filter articles by category">
-            <a href="{{ `blog/` | relLangURL }}"
-               data-category-filter="all"
-               role="tab"
-               aria-selected="true"
-               class="pulse-filter-chip is-active category-tab-active">
-              <span>All</span>
-            </a>
-            {{ $primaryCats := slice "kubernetes" "security" "google-cloud" "devops" "openshift" "certifications" }}
-            {{ range $catSlug := $primaryCats }}
-              {{ with site.GetPage (printf "/categories/%s" $catSlug) }}
-                <a href="{{ .RelPermalink }}"
-                   data-category-filter="{{ $catSlug }}"
+              <!-- Horizontal Category Filter Segmented Control -->
+              <span class="sr-only" id="topics-filter-label">Topics</span>
+              <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full"
+                   id="homepage-category-filters"
+                   role="tablist"
+                   aria-labelledby="topics-filter-label"
+                   aria-label="Filter articles by category">
+                <a href="{{ `blog/` | relLangURL }}"
+                   data-category-filter="all"
                    role="tab"
-                   aria-selected="false"
-                   class="pulse-filter-chip">
-                  <span>{{ if eq $catSlug "openshift" }}OpenShift{{ else }}{{ .Title }}{{ end }}</span>
+                   aria-selected="true"
+                   class="pulse-filter-chip is-active category-tab-active">
+                  <span>All</span>
                 </a>
-              {{ end }}
-            {{ end }}
-          </div>
-        </div>
-
-        <!-- 2-Column Modern Visual Card Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7 w-full" id="homepage-articles-feed">
-          {{ if eq (len $gridPosts) 0 }}
-            <div class="md:col-span-2 text-center py-16 bg-white dark:bg-[#0c1220] rounded-2xl border border-slate-200 dark:border-slate-800">
-              <p class="text-slate-600 dark:text-slate-400 font-semibold">No additional articles found.</p>
+                {{ $primaryCats := slice "kubernetes" "security" "google-cloud" "devops" "openshift" "certifications" }}
+                {{ range $catSlug := $primaryCats }}
+                  {{ with site.GetPage (printf "/categories/%s" $catSlug) }}
+                    <a href="{{ .RelPermalink }}"
+                       data-category-filter="{{ $catSlug }}"
+                       role="tab"
+                       aria-selected="false"
+                       class="pulse-filter-chip">
+                      <span>{{ if eq $catSlug "openshift" }}OpenShift{{ else }}{{ .Title }}{{ end }}</span>
+                    </a>
+                  {{ end }}
+                {{ end }}
+              </div>
             </div>
-          {{ else }}
-            {{ range $idx, $post := $gridPosts }}
-              {{ $postCats := slice }}
-              {{ range $post.Params.categories }}
-                {{ $postCats = $postCats | append (. | urlize | lower) }}
-              {{ end }}
-              {{ range $post.Params.tags }}
-                {{ $postCats = $postCats | append (. | urlize | lower) }}
-              {{ end }}
-              {{ $postCleanTitle := $post.Title }}
-              {{ if $post.Params.series }}
-                {{ $postCleanTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $postCleanTitle }}
-                {{ $postCleanTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $postCleanTitle }}
-                {{ $postCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers):\s*` "" $postCleanTitle }}
-                {{ if eq (trim $postCleanTitle " ") "" }}{{ $postCleanTitle = $post.Title }}{{ end }}
-              {{ end }}
-              {{ if lt $idx 8 }}
-                <div class="w-full h-full transition-all duration-300"
-                     data-article-card="true"
-                     data-feed-article="true"
-                     data-article-title="{{ $postCleanTitle }}"
-                     data-article-url="{{ $post.RelPermalink }}"
-                     data-article-series="{{ $post.Params.series | default `` }}"
-                     data-article-series-order="{{ $post.Params.series_order | default 0 }}"
-                     data-article-readingtime="{{ $post.ReadingTime }}"
-                     data-categories="{{ delimit $postCats " " }}">
-                  {{ partial "components/blog-card" (dict "Page" $post "Layout" "grid") }}
+
+            <!-- 1-Column Compact Horizontal Articles Feed (Right-Aligned Thumbnails + Live Series Tracking) -->
+            <div class="flex flex-col space-y-5 sm:space-y-6 w-full" id="homepage-articles-feed">
+              {{ if eq (len $gridPosts) 0 }}
+                <div class="text-center py-16 bg-white dark:bg-[#0c1220] rounded-xl border border-slate-200 dark:border-slate-800">
+                  <p class="text-slate-600 dark:text-slate-400 font-semibold">No additional articles found.</p>
                 </div>
               {{ else }}
-                <div class="w-full h-full opacity-0 translate-y-4 transition-all duration-500 ease-out"
-                     data-article-card="true"
-                     data-feed-article="true"
-                     data-article-title="{{ $postCleanTitle }}"
-                     data-article-url="{{ $post.RelPermalink }}"
-                     data-article-series="{{ $post.Params.series | default `` }}"
-                     data-article-series-order="{{ $post.Params.series_order | default 0 }}"
-                     data-article-readingtime="{{ $post.ReadingTime }}"
-                     data-categories="{{ delimit $postCats " " }}"
-                     data-extra-article="true"
-                     style="display: none;">
-                  {{ partial "components/blog-card" (dict "Page" $post "Layout" "grid") }}
-                </div>
-              {{ end }}
-            {{ end }}
-          {{ end }}
-        </div>
-
-        <!-- Empty State for Filter with 0 Results -->
-        <div id="articles-filter-empty" class="hidden text-center py-14 bg-white dark:bg-[#0c1220] rounded-2xl border border-slate-200/80 dark:border-slate-800/80 mt-4">
-          <p class="text-slate-600 dark:text-slate-400 text-sm mb-3">
-            {{ if eq site.Language.Lang "it" }}Nessun articolo trovato per questa categoria.{{ else }}No engineering articles found for this topic.{{ end }}
-          </p>
-          <button type="button"
-                  id="btn-filter-reset-all"
-                  class="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-sm">
-            {{ if eq site.Language.Lang "it" }}Mostra tutti gli articoli{{ else }}Show All Articles{{ end }}
-          </button>
-        </div>
-
-        <!-- View All Articles Button (In-Place Seamless Loader) -->
-        {{ if gt (len $gridPosts) 8 }}
-        <div class="mt-10 text-center" id="view-all-articles-container">
-          <a class="inline-flex items-center justify-center gap-2 px-6 py-2.5 btn-secondary rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0c1220] text-slate-800 dark:text-slate-200 hover:border-sky-400 dark:hover:border-sky-600 hover:text-sky-600 dark:hover:text-sky-400 text-sm font-semibold transition-all no-underline shadow-sm cursor-pointer group"
-             id="btn-load-more-articles"
-             href="{{ `blog/` | relLangURL }}"
-             role="button"
-             aria-label="{{ i18n "view_all_articles_btn" }}">
-            <span class="btn-text inline-flex items-center gap-2">
-              <span>{{ i18n "view_all_articles_btn" }}</span>
-              <span class="text-xs transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </span>
-            <span class="btn-loading hidden inline-flex items-center gap-2 text-slate-600 dark:text-slate-300">
-              <svg class="animate-spin h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              <span>{{ i18n "loading_articles" }}</span>
-            </span>
-          </a>
-        </div>
-        {{ end }}
-      </section>
-
-      <!-- 5. Author Credibility Section -->
-      <section aria-label="Author Bio" class="w-full pt-2">
-        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0c1220] p-6 sm:p-8 shadow-sm">
-          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 text-center sm:text-left">
-            <img src="{{ `/images/authors/profilepic_tharun.png` | relURL }}"
-                 alt="Tharun Vempati"
-                 width="80"
-                 height="80"
-                 class="w-20 h-20 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"
-                 loading="lazy"
-                 decoding="async"
-                 onerror="this.onerror=null; this.src='{{ `/images/avatar.png` | relURL }}';" />
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                <div>
-                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">
-                    {{ if eq site.Language.Lang "it" }}Autore &amp; Ingegnere: Tharun Vempati{{ else }}Written by Tharun Vempati{{ end }}
-                  </h3>
-                  <p class="font-mono text-xs text-slate-500 dark:text-slate-400 m-0">
-                    GCP Professional Cloud Architect · CKA · Red Hat EX280
-                  </p>
-                </div>
-                <div class="flex items-center justify-center gap-2">
-                  <a href="https://github.com/tharun15" target="_blank" rel="noopener noreferrer" class="w-10 h-10 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="GitHub Profile">
-                    <i class="fa-brands fa-github text-base"></i>
-                  </a>
-                  <a href="https://www.linkedin.com/in/tharunvempati" target="_blank" rel="noopener noreferrer" class="w-10 h-10 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-[#0a66c2] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="LinkedIn Profile">
-                    <i class="fa-brands fa-linkedin text-base"></i>
-                  </a>
-                </div>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-                {{ if eq site.Language.Lang "it" }}
-                  Cloud Architect &amp; DevOps Engineer. Guide pratiche su Kubernetes, OpenShift, Google Cloud e sicurezza TLS.
-                {{ else }}
-                  Cloud Architect &amp; DevOps Engineer writing practical guides on Kubernetes, OpenShift, Google Cloud, and TLS security.
+                {{ range $idx, $post := $gridPosts }}
+                  {{ $postCats := slice }}
+                  {{ range $post.Params.categories }}
+                    {{ $postCats = $postCats | append (. | urlize | lower) }}
+                  {{ end }}
+                  {{ range $post.Params.tags }}
+                    {{ $postCats = $postCats | append (. | urlize | lower) }}
+                  {{ end }}
+                  {{ $postCleanTitle := $post.Title }}
+                  {{ if $post.Params.series }}
+                    {{ $postCleanTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $postCleanTitle }}
+                    {{ $postCleanTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $postCleanTitle }}
+                    {{ $postCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers):\s*` "" $postCleanTitle }}
+                    {{ if eq (trim $postCleanTitle " ") "" }}{{ $postCleanTitle = $post.Title }}{{ end }}
+                  {{ end }}
+                  {{ if lt $idx 9 }}
+                    <div class="w-full transition-all duration-300"
+                         data-article-card="true"
+                         data-feed-article="true"
+                         data-article-title="{{ $postCleanTitle }}"
+                         data-article-url="{{ $post.RelPermalink }}"
+                         data-article-series="{{ $post.Params.series | default `` }}"
+                         data-article-series-order="{{ $post.Params.series_order | default 0 }}"
+                         data-article-readingtime="{{ $post.ReadingTime }}"
+                         data-categories="{{ delimit $postCats " " }}">
+                      {{ partial "components/blog-card" $post }}
+                    </div>
+                  {{ else }}
+                    <div class="w-full opacity-0 translate-y-4 transition-all duration-500 ease-out"
+                         data-article-card="true"
+                         data-feed-article="true"
+                         data-article-title="{{ $postCleanTitle }}"
+                         data-article-url="{{ $post.RelPermalink }}"
+                         data-article-series="{{ $post.Params.series | default `` }}"
+                         data-article-series-order="{{ $post.Params.series_order | default 0 }}"
+                         data-article-readingtime="{{ $post.ReadingTime }}"
+                         data-categories="{{ delimit $postCats " " }}"
+                         data-extra-article="true"
+                         style="display: none;">
+                      {{ partial "components/blog-card" $post }}
+                    </div>
+                  {{ end }}
                 {{ end }}
+              {{ end }}
+            </div>
+
+            <!-- Empty State for Filter with 0 Results -->
+            <div id="articles-filter-empty" class="hidden text-center py-14 bg-white dark:bg-[#0c1220] rounded-xl border border-slate-200/80 dark:border-slate-800/80 mt-2">
+              <p class="text-slate-600 dark:text-slate-400 text-sm mb-3">
+                {{ if eq site.Language.Lang "it" }}Nessun articolo trovato per questa categoria.{{ else }}No engineering articles found for this topic.{{ end }}
               </p>
-              <div class="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/80">
-                  <i class="fa-solid fa-check text-[9px] text-sky-600 dark:text-sky-400"></i> GCP PCA
+              <button type="button"
+                      id="btn-filter-reset-all"
+                      class="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-sm">
+                {{ if eq site.Language.Lang "it" }}Mostra tutti gli articoli{{ else }}Show All Articles{{ end }}
+              </button>
+            </div>
+
+            <!-- View All Articles Button (In-Place Seamless Loader) -->
+            {{ if gt (len $gridPosts) 9 }}
+            <div class="mt-10 mb-10 text-center" id="view-all-articles-container">
+              <a class="inline-flex items-center justify-center gap-2 px-6 py-2.5 btn-secondary rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0c1220] text-slate-800 dark:text-slate-200 hover:border-sky-400 dark:hover:border-sky-600 hover:text-sky-600 dark:hover:text-sky-400 text-sm font-semibold transition-all no-underline shadow-sm cursor-pointer group"
+                 id="btn-load-more-articles"
+                 href="{{ `blog/` | relLangURL }}"
+                 role="button"
+                 aria-label="{{ i18n "view_all_articles_btn" }}">
+                <span class="btn-text inline-flex items-center gap-2">
+                  <span>{{ i18n "view_all_articles_btn" }}</span>
+                  <span class="text-xs transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/80">
-                  <i class="fa-solid fa-check text-[9px] text-sky-600 dark:text-sky-400"></i> CNCF CKA
+                <span class="btn-loading hidden inline-flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                  <svg class="animate-spin h-4 w-4 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <span>{{ i18n "loading_articles" }}</span>
                 </span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/80">
-                  <i class="fa-solid fa-check text-[9px] text-sky-600 dark:text-sky-400"></i> Red Hat EX280
-                </span>
-                <a href="{{ `about/` | relLangURL }}" class="font-mono text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline inline-flex items-center gap-1 ml-1 transition-colors">
-                  <span>{{ if eq site.Language.Lang "it" }}Scopri di più{{ else }}Read Author Bio{{ end }}</span>
-                  <span class="text-[10px]">→</span>
-                </a>
+              </a>
+            </div>
+            {{ end }}
+
+            <!-- Author Credibility Section -->
+            <div class="mt-10 mb-2 w-full">
+              <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0c1220] p-6 sm:p-7 shadow-sm">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 text-center sm:text-left">
+                  <img src="{{ `/images/authors/profilepic_tharun.png` | relURL }}"
+                       alt="Tharun Vempati"
+                       width="80"
+                       height="80"
+                       class="w-20 h-20 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"
+                       loading="lazy"
+                       decoding="async"
+                       onerror="this.onerror=null; this.src='{{ `/images/avatar.png` | relURL }}';" />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                      <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white m-0">
+                          {{ if eq site.Language.Lang "it" }}Autore &amp; Ingegnere: Tharun Vempati{{ else }}Written by Tharun Vempati{{ end }}
+                        </h3>
+                        <p class="font-mono text-xs text-slate-500 dark:text-slate-400 m-0">
+                          GCP Professional Cloud Architect · CKA · Red Hat EX280
+                        </p>
+                      </div>
+                      <div class="flex items-center justify-center gap-2">
+                        <a href="https://github.com/tharun15" target="_blank" rel="noopener noreferrer" class="w-10 h-10 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="GitHub Profile">
+                          <i class="fa-brands fa-github text-base"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tharunvempati" target="_blank" rel="noopener noreferrer" class="w-10 h-10 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-[#0a66c2] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="LinkedIn Profile">
+                          <i class="fa-brands fa-linkedin text-base"></i>
+                        </a>
+                      </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                      {{ if eq site.Language.Lang "it" }}
+                        Cloud Architect &amp; DevOps Engineer. Guide pratiche su Kubernetes, OpenShift, Google Cloud e sicurezza TLS.
+                      {{ else }}
+                        Cloud Architect &amp; DevOps Engineer writing practical guides on Kubernetes, OpenShift, Google Cloud, and TLS security.
+                      {{ end }}
+                    </p>
+                    <div class="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/80">
+                        <i class="fa-solid fa-check text-[9px] text-sky-600 dark:text-sky-400"></i> GCP PCA
+                      </span>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/80">
+                        <i class="fa-solid fa-check text-[9px] text-sky-600 dark:text-sky-400"></i> CNCF CKA
+                      </span>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/80">
+                        <i class="fa-solid fa-check text-[9px] text-sky-600 dark:text-sky-400"></i> Red Hat EX280
+                      </span>
+                      <a href="{{ `about/` | relLangURL }}" class="font-mono text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline inline-flex items-center gap-1 ml-1 transition-colors">
+                        <span>{{ if eq site.Language.Lang "it" }}Scopri di più{{ else }}Read Author Bio{{ end }}</span>
+                        <span class="text-[10px]">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
+        </div>
+
+        <!-- Right Column: Sticky Live Series-Tracking Sidebar (Tracks Current Post on Scroll/Hover) -->
+        <aside class="lg:col-span-4 w-full lg:pl-6 xl:pl-8 lg:sticky lg:top-24 space-y-5 shrink-0" aria-label="Series Tracker">
+          {{ partial "components/homepage-sidebar" (dict "Featured" $featured "Posts" $posts) }}
+        </aside>
+
+      </div>
     </div>
   </div>
 
