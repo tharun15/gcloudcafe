@@ -136,6 +136,21 @@
     </div>
 
     <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 ml-auto">
+      {{ if and $seriesName (gt $totalSeriesParts 1) }}
+        {{ $nextPart := false }}
+        {{ range $sortedSeriesPages }}
+          {{ if and (not $nextPart) (eq (.Params.series_order | default 0) (add $seriesOrder 1)) }}
+            {{ $nextPart = . }}
+          {{ end }}
+        {{ end }}
+        {{ with $nextPart }}
+          <a href="{{ .RelPermalink }}"
+             class="hidden sm:inline-flex items-center text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline whitespace-nowrap"
+             title="Up next: {{ .Title }}">
+            {{ if $isItalian }}Avanti: Parte {{ add $seriesOrder 1 }} →{{ else }}Up next: Part {{ add $seriesOrder 1 }} →{{ end }}
+          </a>
+        {{ end }}
+      {{ end }}
       <span class="text-xs font-mono flex items-center gap-1">
         <i class="fa-regular fa-clock text-xs"></i> {{ $page.ReadingTime }} {{ i18n "min_read" }}
       </span>
