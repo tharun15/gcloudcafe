@@ -60,23 +60,33 @@
 <!-- GRID CARD LAYOUT (Multi-Column Grid Views) -->
 <!-- ========================================== -->
 <article class="blog-card blog-card-grid relative flex flex-col justify-between h-full rounded-2xl overflow-hidden
-                bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90
-                hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 p-4 sm:p-5 group">
+                bg-white dark:bg-[#0c1220] border border-slate-200/80 dark:border-slate-800/85
+                hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 p-4 sm:p-5 group">
   <div>
-    <!-- Top Row: Distinct Series Eyebrow or Category -->
-    <div class="editorial-series-kicker flex items-center gap-2 mb-3 flex-wrap">
+    <!-- Full-Width Responsive Preview Banner -->
+    <a class="block w-full aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden bg-slate-900 border border-slate-100 dark:border-slate-800 shrink-0 relative no-underline mb-3.5"
+       href="{{ $page.RelPermalink }}"
+       aria-label="Read: {{ $cleanTitle }}">
+      {{ with $page.Params.image }}
+        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
+      {{ else }}
+        <div class="flex items-center justify-center h-full bg-slate-900 p-2 text-center font-mono text-xs text-slate-400">
+          {{ substr $firstCat 0 4 }}
+        </div>
+      {{ end }}
+    </a>
+
+    <!-- Quiet Series / Category Eyebrow -->
+    <div class="editorial-series-kicker flex items-center gap-1.5 mb-2 flex-wrap">
       {{ if $seriesName }}
         <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}"
-           class="series-pill-badge inline-flex items-center gap-1.5 text-xs no-underline group/serieslink min-w-0"
+           class="series-pill-badge inline-flex items-center gap-1.5 text-xs no-underline group/serieslink min-w-0 max-w-full"
            title="{{ $seriesName }}">
-          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 shrink-0">
-            {{ if $isItalian }}Serie{{ else }}Series{{ end }}
-          </span>
-          <span class="text-sky-300 dark:text-sky-700 select-none shrink-0">·</span>
-          <span class="font-bold text-slate-900 dark:text-white group-hover/serieslink:text-sky-700 dark:group-hover/serieslink:text-sky-300 truncate max-w-[140px] sm:max-w-[180px] transition-colors">
+          <span class="font-semibold text-sky-700 dark:text-sky-400 group-hover/serieslink:underline truncate">
             {{ $seriesName }}
           </span>
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800/70 font-mono text-xs font-semibold text-sky-700 dark:text-sky-300 shrink-0 tabular-nums">
+          <span class="text-slate-300 dark:text-slate-700 select-none shrink-0" aria-hidden="true">·</span>
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0 tabular-nums whitespace-nowrap">
             {{ if gt $totalSeriesParts 1 }}
               {{ if $isItalian }}Parte {{ $seriesOrder }}/{{ $totalSeriesParts }}{{ else }}Part {{ $seriesOrder }}/{{ $totalSeriesParts }}{{ end }}
             {{ else }}
@@ -86,41 +96,28 @@
         </a>
       {{ else }}
         <a href="{{ `categories/` | relLangURL }}{{ $firstCat | urlize | lower }}/"
-           class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider {{ $badgeBg }} no-underline hover:opacity-90 transition-opacity shrink-0">
-          {{ $firstCat | humanize }}
+           class="font-mono text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline no-underline shrink-0">
+          {{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}
         </a>
       {{ end }}
     </div>
 
-    <!-- Full-Width Responsive Preview Banner -->
-    <a class="block w-full aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-800 shrink-0 group-hover:scale-[1.02] transition-transform duration-300 relative shadow-xs no-underline mb-3.5"
-       href="{{ $page.RelPermalink }}"
-       aria-label="Read: {{ $cleanTitle }}">
-      {{ with $page.Params.image }}
-        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Class" "w-full h-full object-cover" "Loading" "lazy") }}
-      {{ else }}
-        <div class="flex items-center justify-center h-full bg-slate-900 p-2 text-center font-mono text-xs text-slate-400">
-          {{ substr $firstCat 0 4 }}
-        </div>
-      {{ end }}
-    </a>
-
     <!-- Clean, Focused Headline -->
-    <h3 class="text-base sm:text-lg lg:text-[19px] font-bold text-slate-900 dark:text-white transition-colors line-clamp-2 leading-[1.38] tracking-tight mb-2">
+    <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white transition-colors line-clamp-2 leading-[1.35] tracking-tight mb-2" style="text-wrap: balance;">
       <a href="{{ $page.RelPermalink }}" class="no-underline text-current hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
         {{ $cleanTitle }}
       </a>
     </h3>
 
     <!-- Breathing Editorial Teaser -->
-    <p class="text-[13.5px] sm:text-sm text-slate-600 dark:text-slate-300 leading-[1.62] font-normal line-clamp-2 mb-3.5">
+    <p class="text-[13.5px] sm:text-sm text-slate-600 dark:text-slate-400 leading-[1.6] font-normal line-clamp-2 mb-3.5">
       {{ $teaser }}
     </p>
   </div>
 
   <!-- Card Footer: Author Mention + Read Time + Bookmark -->
-  <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-auto flex-wrap sm:flex-nowrap">
-    <div class="flex items-center gap-2 min-w-0 shrink-0">
+  <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mt-auto">
+    <div class="flex items-center gap-2 min-w-0">
       {{ if $authorImage }}
         <img src="{{ $authorImage | relURL }}" alt="{{ $authorName }}" class="w-6 h-6 rounded-full object-cover shrink-0" width="24" height="24" decoding="async" loading="lazy" onerror="this.onerror=null; this.src='{{ `/images/avatar.png` | relURL }}';">
       {{ else }}
@@ -128,16 +125,12 @@
           {{ substr $authorName 0 1 }}
         </div>
       {{ end }}
-      <div class="flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">
-        <span class="font-semibold text-slate-900 dark:text-white truncate">{{ $authorName }}</span>
-        <span class="text-slate-400 dark:text-slate-600">·</span>
-        <span class="text-xs font-mono text-slate-500 dark:text-slate-400">{{ $page.Date.Format "Jan 02" }}</span>
-      </div>
+      <span class="font-medium text-slate-800 dark:text-slate-200 truncate">{{ $authorName }}</span>
     </div>
 
-    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 ml-auto">
-      <span class="text-xs font-mono flex items-center gap-1">
-        <i class="fa-regular fa-clock text-xs"></i> {{ $page.ReadingTime }} {{ i18n "min_read" }}
+    <div class="flex items-center gap-2 shrink-0">
+      <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+        {{ $page.ReadingTime }} {{ i18n "min_read" }}
       </span>
 
       <button
@@ -150,7 +143,7 @@
         class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
         aria-label="Save {{ $cleanTitle }} for later"
         title="{{ i18n `save_for_later` }}">
-        <i class="fa-regular fa-bookmark text-xs"></i>
+        <i class="fa-regular fa-bookmark text-xs" aria-hidden="true"></i>
       </button>
     </div>
   </div>
@@ -158,37 +151,30 @@
 
 {{ else }}
 <!-- ===================================================================== -->
-<!-- HORIZONTAL CARD LAYOUT (Substack-Style Series vs. Article Hierarchy)  -->
+<!-- HORIZONTAL CARD LAYOUT (Clean Editorial Archive Row)                  -->
 <!-- ===================================================================== -->
 <article class="blog-card blog-card-horizontal relative flex flex-col justify-between h-full rounded-2xl overflow-hidden
-                bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800/85
-                hover:shadow-md dark:hover:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.5)] hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 p-5 sm:p-6 group">
+                bg-white dark:bg-[#0c1220] border border-slate-200/80 dark:border-slate-800/85
+                hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-200 p-4 sm:p-5 group">
 
   <!-- 2-Column Editorial Split: Story + Byline on Left, Properly Proportioned Artwork on Right -->
-  <div class="flex items-center justify-between gap-5 sm:gap-7 lg:gap-8">
-    <!-- Left Column: Series Eyebrow + Article Headline + 2-Line Deck + Footer Byline -->
+  <div class="flex items-start sm:items-center justify-between gap-4 sm:gap-6">
+    <!-- Left Column: Quiet Eyebrow + Headline + 2-Line Deck + Clean Byline -->
     <div class="flex-1 min-w-0 flex flex-col justify-between">
       
-      <!-- 1. SERIES / TOPIC EYEBROW (Visually Distinct from Article Headline) -->
-      <div class="editorial-series-kicker flex items-center gap-2 mb-2 flex-wrap">
+      <!-- 1. SERIES / TOPIC EYEBROW (Quiet Typographic Line — No Bulky Box) -->
+      <div class="editorial-series-kicker flex items-center gap-2 mb-1.5 flex-wrap">
         {{ if $seriesName }}
           <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}"
-             class="series-pill-badge inline-flex items-center gap-2 text-xs no-underline group/serieslink min-w-0"
+             class="series-pill-badge inline-flex items-center gap-1.5 text-xs no-underline group/serieslink min-w-0 max-w-full"
              title="{{ $seriesName }}">
-            <!-- Explicit Uppercase Mono Collection Label -->
-            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-sky-500 dark:bg-sky-400"></span>
-              <span>{{ if $isItalian }}Serie{{ else }}Series{{ end }}</span>
-            </span>
-            <span class="text-sky-300 dark:text-sky-700 select-none shrink-0">/</span>
-            <!-- Series Title in Editorial Accent Color -->
-            <span class="font-bold text-slate-900 dark:text-white group-hover/serieslink:text-sky-700 dark:group-hover/serieslink:text-sky-300 truncate transition-colors">
+            <span class="font-semibold text-sky-700 dark:text-sky-400 group-hover/serieslink:underline truncate">
               {{ $seriesName }}
             </span>
-            <!-- Part Counter Pill -->
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70 font-mono text-xs font-semibold shrink-0 tabular-nums">
+            <span class="text-slate-300 dark:text-slate-700 select-none shrink-0" aria-hidden="true">·</span>
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0 tabular-nums whitespace-nowrap">
               {{ if gt $totalSeriesParts 1 }}
-                {{ if $isItalian }}Parte {{ $seriesOrder }} di {{ $totalSeriesParts }}{{ else }}Part {{ $seriesOrder }} of {{ $totalSeriesParts }}{{ end }}
+                {{ if $isItalian }}Parte {{ $seriesOrder }}/{{ $totalSeriesParts }}{{ else }}Part {{ $seriesOrder }}/{{ $totalSeriesParts }}{{ end }}
               {{ else }}
                 {{ if $isItalian }}Parte 1{{ else }}Part 1{{ end }}
               {{ end }}
@@ -196,26 +182,26 @@
           </a>
         {{ else }}
           <a href="{{ `categories/` | relLangURL }}{{ $firstCat | urlize | lower }}/"
-             class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-bold uppercase tracking-wider {{ $badgeBg }} no-underline hover:opacity-90 transition-opacity shrink-0">
-            {{ $firstCat | humanize }}
+             class="font-mono text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline no-underline shrink-0">
+            {{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}
           </a>
         {{ end }}
       </div>
 
       <!-- 2. ARTICLE HEADLINE (High-Contrast Primary Focus) -->
-      <h3 class="text-lg sm:text-xl lg:text-[21px] font-bold text-slate-900 dark:text-white line-clamp-2 leading-[1.34] tracking-tight mb-2" style="text-wrap: balance;">
+      <h3 class="text-base sm:text-lg lg:text-[20px] font-bold text-slate-900 dark:text-white line-clamp-2 leading-[1.32] tracking-tight mb-1.5" style="text-wrap: balance;">
         <a href="{{ $page.RelPermalink }}" class="no-underline text-current hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
           {{ $cleanTitle }}
         </a>
       </h3>
 
       <!-- 3. 2-LINE EDITORIAL SUMMARY -->
-      <p class="text-[13.5px] sm:text-sm lg:text-[15px] text-slate-600 dark:text-slate-300 leading-[1.6] font-normal line-clamp-2 mb-4">
+      <p class="text-[13px] sm:text-sm text-slate-600 dark:text-slate-400 leading-[1.58] font-normal line-clamp-2 mb-3.5">
         {{ $teaser }}
       </p>
 
-      <!-- 4. COMPACT BYLINE & SERIES ACTION ROW -->
-      <div class="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <!-- 4. CLEAN SINGLE-ROW BYLINE (Author Name Never Truncates or Wraps Awkwardly) -->
+      <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div class="flex items-center gap-2 min-w-0">
           {{ if $authorImage }}
             <img src="{{ $authorImage | relURL }}" alt="{{ $authorName }}" class="w-6 h-6 rounded-full object-cover shrink-0" width="24" height="24" decoding="async" loading="lazy" onerror="this.onerror=null; this.src='{{ `/images/avatar.png` | relURL }}';">
@@ -224,23 +210,23 @@
               {{ substr $authorName 0 1 }}
             </div>
           {{ end }}
-          <div class="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap min-w-0">
-            <span class="font-semibold text-slate-900 dark:text-white truncate">{{ $authorName }}</span>
-            <span class="text-slate-300 dark:text-slate-600">·</span>
-            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">{{ $page.Date.Format "Jan 02, 2006" }}</span>
-            <span class="text-slate-300 dark:text-slate-600 hidden sm:inline">·</span>
-            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline-flex items-center gap-1">
+          <div class="flex items-center gap-1.5 min-w-0 truncate">
+            <span class="font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap shrink-0">{{ $authorName }}</span>
+            <span class="text-slate-300 dark:text-slate-700 shrink-0" aria-hidden="true">·</span>
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0">{{ $page.Date.Format "Jan 02, 2006" }}</span>
+            <span class="text-slate-300 dark:text-slate-700 hidden sm:inline shrink-0" aria-hidden="true">·</span>
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline tabular-nums whitespace-nowrap shrink-0">
               {{ $page.ReadingTime }} {{ i18n "min_read" }}
             </span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
           {{ if and $seriesName (gt $totalSeriesParts 1) }}
-            <div class="editorial-series-strip hidden sm:flex items-center gap-2">
+            <div class="editorial-series-strip hidden 2xl:flex items-center">
               <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}"
-                 class="editorial-series-step text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors whitespace-nowrap">
-                {{ if $isItalian }}Vedi tutte le {{ $totalSeriesParts }} parti →{{ else }}All {{ $totalSeriesParts }} parts →{{ end }}
+                 class="editorial-series-step text-xs font-mono font-medium text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors whitespace-nowrap">
+                {{ if $isItalian }}{{ $totalSeriesParts }} parti →{{ else }}{{ $totalSeriesParts }} parts →{{ end }}
               </a>
             </div>
           {{ end }}
@@ -255,18 +241,18 @@
             class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             aria-label="Save {{ $cleanTitle }} for later"
             title="{{ i18n `save_for_later` }}">
-            <i class="fa-regular fa-bookmark text-xs"></i>
+            <i class="fa-regular fa-bookmark text-xs" aria-hidden="true"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: Properly Proportioned 3:2 Editorial Artwork Thumbnail (Valid Tailwind Height Classes) -->
-    <a class="block w-14 h-14 rounded-xl overflow-hidden sm:w-36 sm:h-24 md:w-44 md:h-28 lg:w-48 lg:h-32 bg-slate-900 border border-slate-200/80 dark:border-slate-800 shrink-0 group-hover:scale-[1.02] transition-transform duration-300 relative shadow-xs no-underline"
+    <!-- Right Column: Properly Proportioned 3:2 Editorial Artwork Thumbnail -->
+    <a class="block w-14 h-14 rounded-xl overflow-hidden sm:w-36 sm:h-24 md:w-44 md:h-28 bg-slate-900 border border-slate-100 dark:border-slate-800 shrink-0 relative no-underline"
        href="{{ $page.RelPermalink }}"
        aria-label="Read: {{ $cleanTitle }}">
       {{ with $page.Params.image }}
-        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Class" "w-full h-full object-cover" "Loading" "lazy") }}
+        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
       {{ else }}
         <div class="flex items-center justify-center h-full bg-slate-900 p-2 text-center font-mono text-xs text-slate-400">
           {{ substr $firstCat 0 4 }}

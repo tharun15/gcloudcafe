@@ -68,15 +68,16 @@
     {{ end }}
   {{ end }}
 
-  <!-- Main Publication Content Container -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-12 sm:pt-6 sm:pb-14 space-y-12 sm:space-y-14" id="primary-content-column">
+  <!-- Main Publication Content Canvas (Pure Clean White / Deep Dark with Balanced Medium-Style Proportions) -->
+  <div class="bg-white dark:bg-[#080d19]">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 pt-7 pb-16 sm:pt-9 sm:pb-20" id="primary-content-column">
 
     <!-- ========================================================================= -->
-    <!-- 1. QUIET EDITORIAL MASTHEAD + IMMEDIATE CONTENT SPLIT (Article-First)     -->
+    <!-- 1. QUIET EDITORIAL MASTHEAD + BALANCED READING STAGE & SECONDARY RAIL     -->
     <!-- ========================================================================= -->
     <div>
-      <!-- Quiet Single-Line Editorial Context Bar (Never competes with the Flagship Article) -->
-      <header aria-label="GCloudCafe Engineering Publication" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4 mb-5 border-b border-slate-200/75 dark:border-slate-800/85">
+      <!-- Full-Width Quiet Editorial Context Bar (Anchors the Page Cleanly Left-to-Right) -->
+      <header aria-label="GCloudCafe Engineering Publication" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4 mb-8 border-b border-slate-200/75 dark:border-slate-800/80">
         <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1 min-w-0">
           <span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
           <h1 class="text-xs sm:text-[13.5px] font-bold text-slate-900 dark:text-white tracking-tight m-0">
@@ -88,7 +89,7 @@
           </span>
         </div>
 
-        <div class="flex items-center gap-4 text-xs shrink-0">
+        <div class="flex items-center gap-5 text-xs shrink-0">
           {{ if gt (len $trackCards) 0 }}
             <a href="#learning-tracks"
                class="inline-flex items-center gap-1.5 font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 no-underline transition-colors">
@@ -105,17 +106,18 @@
         </div>
       </header>
 
-      <!-- Editorial Split: Flagship Latest Article + Feed (8 Cols) & Cloud Pulse + Community (4 Cols) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Medium-Style Split: Centered 780px Reading Stage inside Primary Pane | Thin Hairline | Slim Pushed-Right Secondary Rail -->
+      <div class="flex flex-col lg:flex-row lg:items-start gap-12 lg:gap-0">
 
-      <!-- LEFT COLUMN (8 cols): Topic Bar + Flagship Featured Article + 2-Column Feed -->
-      <section aria-labelledby="articles-heading" class="lg:col-span-8 min-w-0 space-y-5 scroll-mt-24">
+      <!-- PRIMARY READING STAGE (Centers the 780px articles feed symmetrically with generous breathing air before the right rail) -->
+      <section aria-labelledby="articles-heading" class="flex-1 min-w-0 lg:pr-10 xl:pr-12 lg:border-r lg:border-slate-200/70 dark:lg:border-slate-800/70 scroll-mt-24">
+        <div class="w-full max-w-[780px] mx-auto">
 
-        <!-- Compact Single-Row Topic Filter Bar + Subtle Live Counter -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+        <!-- Medium-Style Horizontal Underline Topic Bar + Quiet Counter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 mb-8">
           <div class="w-full sm:w-auto min-w-0">
             <span class="sr-only" id="topics-filter-label">Topics</span>
-            <div class="flex sm:inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 overflow-x-auto no-scrollbar max-w-full"
+            <div class="medium-topic-tabs flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar max-w-full -mb-px"
                  id="homepage-category-filters"
                  role="tablist"
                  aria-labelledby="topics-filter-label"
@@ -142,18 +144,18 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-            <h2 id="articles-heading" class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 m-0">
-              {{ if $isItalian }}Ultimi Articoli{{ else }}Latest{{ end }}
+          <div class="hidden sm:flex items-center gap-1.5 shrink-0 pl-3 pb-2.5 font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
+            <h2 id="articles-heading" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 m-0">
+              {{ if $isItalian }}Ultimi{{ else }}Latest{{ end }}
             </h2>
-            <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+            <span aria-hidden="true">·</span>
             <span id="articles-feed-count" aria-live="polite">
               {{ len $gridPosts }} {{ if $isItalian }}guide{{ else }}guides{{ end }}
             </span>
           </div>
         </div>
 
-        <!-- Lead Featured Deep Dive Card (Primary Visual Focal Point + Embedded Series Roadmap) -->
+        <!-- Lead Flagship Deep Dive (Borderless Editorial Spotlight with Compact Right Artwork) -->
         {{ with $featured }}
           {{ $featCat := index (.Params.categories | default (slice "Architecture")) 0 }}
           {{ $featSeries := .Params.series }}
@@ -171,55 +173,45 @@
             {{ $featCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers):\s*` "" $featCleanTitle }}
             {{ if eq (trim $featCleanTitle " ") "" }}{{ $featCleanTitle = .Title }}{{ end }}
           {{ end }}
-          {{ $featTeaser := .Params.description | default .Summary | plainify | truncate 210 }}
-          <article class="pub-article-card group rounded-2xl overflow-hidden bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 border-t-2 border-t-sky-500/85 hover:border-sky-300 dark:hover:border-sky-700 shadow-md p-5 sm:p-6"
+          {{ $featTeaser := .Params.description | default .Summary | plainify | truncate 200 }}
+          <article class="group pb-9 border-b border-slate-200/80 dark:border-slate-800/80"
                    data-feed-article="true"
                    data-article-title="{{ $featCleanTitle }}"
                    data-article-url="{{ .RelPermalink }}"
                    data-article-series="{{ $featSeries | default `` }}"
                    data-article-series-order="{{ .Params.series_order | default 0 }}"
                    data-article-readingtime="{{ .ReadingTime }}">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              <!-- Left Media (5 cols) with Floating Deep Dive Pill -->
-              <a href="{{ .RelPermalink }}"
-                 class="pub-card-media md:col-span-5 relative block aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-slate-800 no-underline shadow-sm"
-                 aria-label="Read: {{ $featCleanTitle }}">
-                <span class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-600 text-white text-[11px] font-semibold tracking-wide shadow-sm">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sky-200"></span>
-                  <span>Latest · Deep Dive</span>
-                </span>
-                {{ with .Params.image }}
-                  {{ partial "image" (dict "Src" . "Context" $featured "Alt" $featCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "eager") }}
-                {{ end }}
-              </a>
-
-              <!-- Right Narrative (7 cols) -->
-              <div class="md:col-span-7 flex flex-col justify-between min-w-0">
-                <div>
-                  <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2 tabular-nums">
-                    <span class="font-semibold text-sky-700 dark:text-sky-400">{{ $featCat | humanize | title }}</span>
+            <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-6 sm:gap-8">
+              <!-- Left Editorial Narrative -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2.5 tabular-nums">
+                  <span class="inline-flex items-center gap-1.5 font-semibold text-sky-700 dark:text-sky-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500" aria-hidden="true"></span>
+                    <span>Latest</span>
+                  </span>
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  <span>{{ $featCat | humanize | title }}</span>
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  <span>{{ .ReadingTime }} min read</span>
+                  {{ if $featSeries }}
                     <span class="text-slate-300 dark:text-slate-700">·</span>
-                    <span>{{ .ReadingTime }} min read</span>
-                    {{ if $featSeries }}
-                      <span class="text-slate-300 dark:text-slate-700">·</span>
-                      <span class="text-slate-700 dark:text-slate-300 font-semibold">Part {{ $featOrder }}{{ if gt $featTotalParts 1 }} of {{ $featTotalParts }}{{ end }}</span>
-                    {{ end }}
-                  </div>
-
-                  <h3 id="featured-post-title" class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-slate-950 dark:text-white leading-[1.18] tracking-[-0.025em] mb-3 m-0" style="text-wrap: balance;">
-                    <a href="{{ .RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                      {{ $featCleanTitle }}
-                    </a>
-                  </h3>
-
-                  <p class="text-xs sm:text-[14.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 mb-4 m-0">
-                    {{ $featTeaser }}
-                  </p>
+                    <span class="text-slate-700 dark:text-slate-300 font-medium">Part {{ $featOrder }}{{ if gt $featTotalParts 1 }}/{{ $featTotalParts }}{{ end }}</span>
+                  {{ end }}
                 </div>
 
-                <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <h3 id="featured-post-title" class="text-2xl sm:text-[26px] lg:text-[28px] font-extrabold text-slate-950 dark:text-white leading-[1.2] tracking-[-0.025em] mb-3 m-0" style="text-wrap: balance;">
+                  <a href="{{ .RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                    {{ $featCleanTitle }}
+                  </a>
+                </h3>
+
+                <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-400 leading-[1.65] line-clamp-3 mb-5 m-0">
+                  {{ $featTeaser }}
+                </p>
+
+                <div class="flex items-center justify-between gap-3">
                   <a href="{{ .RelPermalink }}"
-                     class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold no-underline transition-colors shadow-sm">
+                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold no-underline transition-colors">
                     <span>Read featured guide</span>
                     <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
                   </a>
@@ -234,41 +226,48 @@
                     class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     aria-label="Save {{ $featCleanTitle }} for later"
                     title="{{ i18n `save_for_later` }}">
-                    <i class="fa-regular fa-bookmark text-xs"></i>
+                    <i class="fa-regular fa-bookmark text-xs" aria-hidden="true"></i>
                   </button>
                 </div>
               </div>
+
+              <!-- Right Compact Proportioned Thumbnail (Never Oversized) -->
+              <a href="{{ .RelPermalink }}"
+                 class="pub-card-media relative block w-full sm:w-52 md:w-56 aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200/70 dark:border-slate-800 no-underline shrink-0 sm:mt-1"
+                 aria-label="Read: {{ $featCleanTitle }}">
+                {{ with .Params.image }}
+                  {{ partial "image" (dict "Src" . "Context" $featured "Alt" $featCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "eager") }}
+                {{ end }}
+              </a>
             </div>
 
-            {{/* Embedded Series Organization Strip (Expandable Syllabus) */}}
+            {{/* Embedded Series Organization Strip (Clean Quiet Hairline Drawer) */}}
             {{ if $featSeries }}
-              <details class="pub-series-roadmap mt-4 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/90 overflow-hidden">
-                <summary class="flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer select-none hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors">
+              <details class="pub-series-roadmap mt-6 pt-3.5 border-t border-slate-100 dark:border-slate-800/70 overflow-hidden">
+                <summary class="flex items-center justify-between gap-3 py-0.5 cursor-pointer select-none group/sr transition-colors">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-5 h-5 rounded-md bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-400 inline-flex items-center justify-center shrink-0">
-                      <i class="fa-solid fa-layer-group text-[10px]" aria-hidden="true"></i>
-                    </span>
-                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 shrink-0">Series</span>
+                    <i class="fa-solid fa-layer-group text-[11px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
+                    <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 shrink-0">Series</span>
                     <span class="text-slate-300 dark:text-slate-700 shrink-0">·</span>
-                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">{{ $featSeries }}</span>
+                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 group-hover/sr:text-sky-600 dark:group-hover/sr:text-sky-400 truncate transition-colors">{{ $featSeries }}</span>
                   </div>
                   <div class="flex items-center gap-2.5 shrink-0">
                     <div class="hidden sm:flex items-center gap-1" aria-hidden="true">
                       {{ range $sIdx, $sp := $featSortedSeries }}
                         {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
-                        <span class="h-1.5 rounded-full {{ if eq $spOrder $featOrder }}w-4 bg-sky-600 dark:bg-sky-400{{ else if lt $spOrder $featOrder }}w-2 bg-sky-300 dark:bg-sky-700{{ else }}w-2 bg-slate-300 dark:bg-slate-700{{ end }}"></span>
+                        <span class="h-1.5 rounded-full {{ if eq $spOrder $featOrder }}w-4 bg-sky-600 dark:bg-sky-400{{ else if lt $spOrder $featOrder }}w-2 bg-sky-300 dark:bg-sky-700{{ else }}w-2 bg-slate-200 dark:bg-slate-700{{ end }}"></span>
                       {{ end }}
                       {{ if eq $featTotalParts 1 }}
                         <span class="h-1.5 w-2 rounded-full bg-slate-200 dark:bg-slate-700"></span>
                       {{ end }}
                     </div>
-                    <span class="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-400 tabular-nums">
+                    <span class="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
                       {{ if gt $featTotalParts 1 }}Part {{ $featOrder }}/{{ $featTotalParts }}{{ else }}Part 1 · Ongoing{{ end }}
                     </span>
                     <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 pub-series-chevron transition-transform duration-200" aria-hidden="true"></i>
                   </div>
                 </summary>
-                <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 space-y-1.5">
+                <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1">
                   <ol class="space-y-1 list-none p-0 m-0">
                     {{ range $sIdx, $sp := $featSortedSeries }}
                       {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
@@ -281,14 +280,14 @@
                       <li class="m-0">
                         <a href="{{ $sp.RelPermalink }}"
                            {{ if $isCurr }}aria-current="page"{{ end }}
-                           class="flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg text-xs no-underline transition-colors {{ if $isCurr }}bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 text-slate-950 dark:text-white font-semibold{{ else }}text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400{{ end }}">
+                           class="flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-lg text-xs no-underline transition-colors {{ if $isCurr }}bg-sky-50/90 dark:bg-sky-950/50 text-slate-950 dark:text-white font-semibold{{ else }}text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-sky-600 dark:hover:text-sky-400{{ end }}">
                           <span class="flex items-center gap-2 min-w-0">
                             <span class="font-mono text-[10.5px] font-bold tabular-nums shrink-0 {{ if $isCurr }}text-sky-700 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">{{ printf "%02d" $spOrder }}</span>
                             <span class="truncate">{{ $spTitle }}</span>
                           </span>
                           <span class="flex items-center gap-2 shrink-0 font-mono text-[10.5px] tabular-nums">
                             {{ if $isCurr }}
-                              <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[9.5px] font-semibold uppercase tracking-wide">This post</span>
+                              <span class="text-[10px] font-semibold text-sky-600 dark:text-sky-400">Current</span>
                             {{ end }}
                             <span class="text-slate-400 dark:text-slate-500">{{ $sp.ReadingTime }}m</span>
                           </span>
@@ -313,8 +312,8 @@
           </article>
         {{ end }}
 
-        <!-- 2-Column Visually Distinct Article Cards Feed (Quick Guide / Learning Track / Deep Dive) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full" id="homepage-articles-feed">
+        <!-- Content-First 2-Column Editorial Grid (Compact Right Thumbnails + Rich Full-Width Summaries + Independent Heights) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-9 gap-y-8 items-start pt-8 w-full" id="homepage-articles-feed">
           {{ range $idx, $post := $gridPosts }}
             {{ $postCats := slice }}
             {{ range $post.Params.categories }}
@@ -339,23 +338,9 @@
               {{ $postCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $postCleanTitle }}
               {{ if eq (trim $postCleanTitle " ") "" }}{{ $postCleanTitle = $post.Title }}{{ end }}
             {{ end }}
-            {{ $teaser := $post.Params.description | default $post.Summary | plainify | truncate 135 }}
+            {{ $teaser := $post.Params.description | default $post.Summary | plainify | truncate 185 }}
 
-            {{/* Visually Distinct Editorial Type Badge */}}
-            {{ $typeBadge := "Deep Dive" }}
-            {{ $typeBadgeCls := "bg-sky-600 text-white" }}
-            {{ $ctaLabel := "Read article" }}
-            {{ if $seriesName }}
-              {{ $typeBadge = "Learning Track" }}
-              {{ $typeBadgeCls = "bg-emerald-600 text-white" }}
-              {{ $ctaLabel = "Read part" }}
-            {{ else if lt $post.ReadingTime 10 }}
-              {{ $typeBadge = "Quick Guide" }}
-              {{ $typeBadgeCls = "bg-amber-500 text-slate-950" }}
-              {{ $ctaLabel = "Read guide" }}
-            {{ end }}
-
-            <div class="w-full h-full {{ if ge $idx 6 }}opacity-0 translate-y-4 transition-all duration-500 ease-out{{ end }}"
+            <div class="flex flex-col w-full min-w-0 {{ if ge $idx 6 }}opacity-0 translate-y-4 transition-all duration-500 ease-out{{ end }}"
                  data-article-card="true"
                  data-feed-article="true"
                  data-article-title="{{ $postCleanTitle }}"
@@ -365,139 +350,139 @@
                  data-article-readingtime="{{ $post.ReadingTime }}"
                  data-categories="{{ delimit $postCats " " }}"
                  {{ if ge $idx 6 }}data-extra-article="true" style="display: none;"{{ end }}>
-              <article class="pub-article-card group flex flex-col h-full rounded-2xl overflow-hidden bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 hover:border-sky-300 dark:hover:border-sky-700 shadow-sm">
-                <!-- Compact 16:9 Artwork with Editorial Type Pill -->
-                <a href="{{ $post.RelPermalink }}"
-                   class="pub-card-media relative block w-full aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 no-underline"
-                   aria-label="Read: {{ $postCleanTitle }}">
-                  <span class="absolute top-2.5 left-2.5 z-10 inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold tracking-wide shadow-sm {{ $typeBadgeCls }}">
-                    {{ $typeBadge }}
-                  </span>
-                  {{ with $post.Params.image }}
-                    {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
-                  {{ else }}
-                    <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center font-mono text-xs text-sky-400">
-                      {{ $firstCat }}
-                    </div>
-                  {{ end }}
-                </a>
+              <article class="group w-full flex flex-col pb-7 border-b border-slate-200/70 dark:border-slate-800/75">
+                <!-- Quiet Topic + Read Time + Series Part Eyebrow & Bookmark -->
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-[11.5px] font-mono text-slate-500 dark:text-slate-400 tabular-nums min-w-0">
+                    <span class="font-semibold text-sky-700 dark:text-sky-400">{{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}</span>
+                    <span class="text-slate-300 dark:text-slate-700">·</span>
+                    <span>{{ $post.ReadingTime }} min</span>
+                    {{ if and $seriesName (gt $totalSeriesParts 1) }}
+                      <span class="text-slate-300 dark:text-slate-700">·</span>
+                      <span class="text-slate-700 dark:text-slate-300 font-medium">Part {{ $seriesOrder }}/{{ $totalSeriesParts }}</span>
+                    {{ end }}
+                  </div>
 
-                <!-- Card Content -->
-                <div class="p-4 sm:p-5 flex flex-col flex-1">
-                  <h3 class="text-base sm:text-[17px] font-bold text-slate-900 dark:text-white leading-snug tracking-tight line-clamp-2 mb-2 m-0">
+                  <button
+                    type="button"
+                    data-bookmark-btn
+                    data-article-url="{{ $post.RelPermalink }}"
+                    data-article-title="{{ $postCleanTitle }}"
+                    data-article-category="{{ $firstCat }}"
+                    data-article-readtime="{{ $post.ReadingTime }} min read"
+                    class="w-7 h-7 -mr-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                    aria-label="Save {{ $postCleanTitle }} for later"
+                    title="{{ i18n `save_for_later` }}">
+                    <i class="fa-regular fa-bookmark text-[11px]" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <!-- Headline + Compact Right-Side Thumbnail (Reclaims Vertical Space for Engineering Content) -->
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <h3 class="flex-1 min-w-0 text-[16.5px] sm:text-[17.5px] font-bold text-slate-950 dark:text-white leading-[1.3] tracking-[-0.015em] line-clamp-3 m-0" style="text-wrap: balance;">
                     <a href="{{ $post.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                       {{ $postCleanTitle }}
                     </a>
                   </h3>
 
-                  <div class="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2.5 tabular-nums">
-                    <span class="font-semibold text-slate-700 dark:text-slate-300">{{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}</span>
-                    <span class="text-slate-300 dark:text-slate-700">·</span>
-                    <span>{{ $post.ReadingTime }} min read</span>
-                    {{ if and $seriesName (gt $totalSeriesParts 1) }}
-                      <span class="text-slate-300 dark:text-slate-700">·</span>
-                      <span class="text-sky-700 dark:text-sky-400">Part {{ $seriesOrder }}/{{ $totalSeriesParts }}</span>
-                    {{ end }}
-                  </div>
-
-                  <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-3.5 m-0">
-                    {{ $teaser }}
-                  </p>
-
-                  {{/* Compact Embedded Series Roadmap Strip (Shows Series Name + Position + Expandable Parts) */}}
-                  {{ if $seriesName }}
-                    <details class="pub-series-roadmap mb-3.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/90 overflow-hidden">
-                      <summary class="flex items-center justify-between gap-2 px-3 py-2 cursor-pointer select-none hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors">
-                        <span class="flex items-center gap-1.5 min-w-0">
-                          <i class="fa-solid fa-layer-group text-[10px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
-                          <span class="text-[11.5px] font-semibold text-slate-800 dark:text-slate-200 truncate" title="{{ $seriesName }}">{{ $seriesName }}</span>
-                        </span>
-                        <span class="flex items-center gap-1.5 shrink-0">
-                          <span class="inline-flex items-center gap-0.5" aria-hidden="true">
-                            {{ range $sIdx, $sp := first 7 $sortedSeriesPages }}
-                              {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
-                              <span class="h-1.5 rounded-full {{ if eq $spOrder $seriesOrder }}w-3 bg-sky-600 dark:bg-sky-400{{ else if lt $spOrder $seriesOrder }}w-1.5 bg-sky-300 dark:bg-sky-700{{ else }}w-1.5 bg-slate-300 dark:bg-slate-700{{ end }}"></span>
-                            {{ end }}
-                          </span>
-                          <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 pub-series-chevron transition-transform duration-200" aria-hidden="true"></i>
-                        </span>
-                      </summary>
-                      <div class="px-2.5 pb-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 space-y-1">
-                        <ol class="space-y-0.5 list-none p-0 m-0">
-                          {{ range $sIdx, $sp := $sortedSeriesPages }}
-                            {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
-                            {{ $isCurr := eq $sp.RelPermalink $post.RelPermalink }}
-                            {{ $spTitle := $sp.Title }}
-                            {{ $spTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $spTitle }}
-                            {{ $spTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $spTitle }}
-                            {{ $spTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $spTitle }}
-                            {{ if eq (trim $spTitle " ") "" }}{{ $spTitle = $sp.Title }}{{ end }}
-                            <li class="m-0">
-                              <a href="{{ $sp.RelPermalink }}"
-                                 {{ if $isCurr }}aria-current="page"{{ end }}
-                                 class="flex items-center justify-between gap-2 px-2 py-1 rounded-md text-[11.5px] no-underline transition-colors {{ if $isCurr }}bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-200 font-semibold{{ else }}text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400{{ end }}">
-                                <span class="flex items-center gap-1.5 min-w-0">
-                                  <span class="font-mono text-[10px] font-bold tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">{{ printf "%02d" $spOrder }}</span>
-                                  <span class="truncate">{{ $spTitle }}</span>
-                                </span>
-                                <span class="font-mono text-[10px] tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">
-                                  {{ if $isCurr }}●{{ else }}{{ $sp.ReadingTime }}m{{ end }}
-                                </span>
-                              </a>
-                            </li>
-                          {{ end }}
-                        </ol>
-                        <div class="pt-1 flex justify-end">
-                          <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}" class="font-mono text-[10.5px] font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
-                            Full series →
-                          </a>
-                        </div>
+                  <a href="{{ $post.RelPermalink }}"
+                     class="pub-card-media relative block w-[96px] h-[62px] sm:w-[108px] sm:h-[68px] rounded-lg bg-slate-900 overflow-hidden border border-slate-200/60 dark:border-slate-800/80 shrink-0 mt-0.5 no-underline"
+                     aria-label="Read: {{ $postCleanTitle }}">
+                    {{ with $post.Params.image }}
+                      {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300" "Loading" "lazy") }}
+                    {{ else }}
+                      <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center font-mono text-[10px] text-sky-400">
+                        {{ $firstCat }}
                       </div>
-                    </details>
-                  {{ end }}
+                    {{ end }}
+                  </a>
+                </div>
 
-                  <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                <!-- Full-Width 3-Line Engineering Summary (Substance First) -->
+                <p class="text-[13.5px] text-slate-600 dark:text-slate-400 leading-[1.6] line-clamp-3 mb-3.5 m-0">
+                  {{ $teaser }}
+                </p>
+
+                <!-- Quiet Inline Series Roadmap OR Standalone Read Link -->
+                {{ if $seriesName }}
+                  <details class="pub-series-roadmap overflow-hidden">
+                    <summary class="flex items-center justify-between gap-2 py-0.5 cursor-pointer select-none group/sr">
+                      <span class="flex items-center gap-1.5 min-w-0">
+                        <i class="fa-solid fa-layer-group text-[10px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
+                        <span class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/sr:text-sky-600 dark:group-hover/sr:text-sky-400 truncate transition-colors" title="{{ $seriesName }}">{{ $seriesName }}</span>
+                      </span>
+                      <span class="flex items-center gap-1.5 shrink-0">
+                        <span class="flex items-center gap-0.5" aria-hidden="true">
+                          {{ range $sIdx, $sp := first 7 $sortedSeriesPages }}
+                            {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
+                            <span class="h-1 rounded-full {{ if eq $spOrder $seriesOrder }}w-2.5 bg-sky-600 dark:bg-sky-400{{ else if lt $spOrder $seriesOrder }}w-1.5 bg-sky-300 dark:bg-sky-700{{ else }}w-1.5 bg-slate-200 dark:bg-slate-700{{ end }}"></span>
+                          {{ end }}
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 pub-series-chevron transition-transform duration-200" aria-hidden="true"></i>
+                      </span>
+                    </summary>
+                    <div class="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1">
+                      <ol class="space-y-0.5 list-none p-0 m-0">
+                        {{ range $sIdx, $sp := $sortedSeriesPages }}
+                          {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
+                          {{ $isCurr := eq $sp.RelPermalink $post.RelPermalink }}
+                          {{ $spTitle := $sp.Title }}
+                          {{ $spTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $spTitle }}
+                          {{ $spTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $spTitle }}
+                          {{ $spTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $spTitle }}
+                          {{ if eq (trim $spTitle " ") "" }}{{ $spTitle = $sp.Title }}{{ end }}
+                          <li class="m-0">
+                            <a href="{{ $sp.RelPermalink }}"
+                               {{ if $isCurr }}aria-current="page"{{ end }}
+                               class="flex items-center justify-between gap-2 px-2 py-1 rounded-md text-xs no-underline transition-colors {{ if $isCurr }}bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-200 font-semibold{{ else }}text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400{{ end }}">
+                              <span class="flex items-center gap-1.5 min-w-0">
+                                <span class="font-mono text-[10px] font-bold tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">{{ printf "%02d" $spOrder }}</span>
+                                <span class="truncate">{{ $spTitle }}</span>
+                              </span>
+                              <span class="font-mono text-[10px] tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">
+                                {{ if $isCurr }}●{{ else }}{{ $sp.ReadingTime }}m{{ end }}
+                              </span>
+                            </a>
+                          </li>
+                        {{ end }}
+                      </ol>
+                      <div class="pt-1 flex justify-end">
+                        <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}" class="font-mono text-[10.5px] font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
+                          Full series →
+                        </a>
+                      </div>
+                    </div>
+                  </details>
+                {{ else }}
+                  <div class="flex items-center">
                     <a href="{{ $post.RelPermalink }}"
                        class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 no-underline transition-colors">
-                      <span>{{ $ctaLabel }}</span>
+                      <span>Read guide</span>
                       <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
                     </a>
-
-                    <button
-                      type="button"
-                      data-bookmark-btn
-                      data-article-url="{{ $post.RelPermalink }}"
-                      data-article-title="{{ $postCleanTitle }}"
-                      data-article-category="{{ $firstCat }}"
-                      data-article-readtime="{{ $post.ReadingTime }} min read"
-                      class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                      aria-label="Save {{ $postCleanTitle }} for later"
-                      title="{{ i18n `save_for_later` }}">
-                      <i class="fa-regular fa-bookmark text-xs"></i>
-                    </button>
                   </div>
-                </div>
+                {{ end }}
               </article>
             </div>
           {{ end }}
         </div>
 
         <!-- Empty State for Filter with 0 Results -->
-        <div id="articles-filter-empty" class="hidden text-center py-12 bg-white dark:bg-[#0c1220] rounded-2xl border border-slate-200/80 dark:border-slate-800/80">
+        <div id="articles-filter-empty" class="hidden text-center py-14">
           <p class="text-slate-600 dark:text-slate-400 text-sm mb-3">
             No engineering articles found for this topic.
           </p>
           <button type="button"
                   id="btn-filter-reset-all"
-                  class="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-sm">
+                  class="px-4 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
             Show All Articles
           </button>
         </div>
 
         <!-- Load More Articles Button -->
         {{ if gt (len $gridPosts) 6 }}
-        <div class="pt-2 text-center" id="view-all-articles-container">
-          <a class="inline-flex items-center justify-center gap-2 px-6 py-2.5 btn-secondary rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0c1220] text-slate-800 dark:text-slate-200 hover:border-sky-400 dark:hover:border-sky-600 hover:text-sky-600 dark:hover:text-sky-400 text-sm font-semibold transition-all no-underline shadow-sm cursor-pointer group"
+        <div class="pt-10 text-center" id="view-all-articles-container">
+          <a class="inline-flex items-center justify-center gap-2 px-6 py-2.5 btn-secondary rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0c1220] text-slate-800 dark:text-slate-200 hover:border-sky-400 dark:hover:border-sky-600 hover:text-sky-600 dark:hover:text-sky-400 text-xs sm:text-sm font-semibold transition-all no-underline cursor-pointer group"
              id="btn-load-more-articles"
              href="{{ `blog/` | relLangURL }}"
              role="button"
@@ -516,26 +501,27 @@
           </a>
         </div>
         {{ end }}
+        </div>
       </section>
 
-      <!-- RIGHT SIDEBAR (4 cols): Cloud Pulse Live Radar + Non-Intrusive Community Newsletter -->
-      <aside class="lg:col-span-4 w-full lg:sticky lg:top-24 space-y-6 shrink-0" aria-label="Cloud Pulse and Community">
+      <!-- RIGHT SECONDARY RAIL (Slim rail pushed cleanly to right edge with quiet secondary hierarchy) -->
+      <aside class="w-full lg:w-[272px] xl:w-[288px] lg:pl-8 xl:pl-10 lg:sticky lg:top-24 space-y-8 shrink-0" aria-label="Cloud Pulse and Community">
 
-        <!-- Widget 1: Cloud Pulse Sidebar -->
-        <section aria-labelledby="sidebar-pulse-heading" class="rounded-2xl bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-tower-broadcast text-sky-600 dark:text-sky-400 text-sm" aria-hidden="true"></i>
-              <h2 id="sidebar-pulse-heading" class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight m-0">
+        <!-- Widget 1: Quiet Secondary Cloud Pulse Feed -->
+        <section aria-labelledby="sidebar-pulse-heading">
+          <div class="pt-1 pb-3 mb-1 border-b border-slate-200/75 dark:border-slate-800/75 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <i class="fa-solid fa-tower-broadcast text-slate-400 dark:text-slate-500 text-[10px]" aria-hidden="true"></i>
+              <h2 id="sidebar-pulse-heading" class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400 m-0">
                 Cloud Pulse
               </h2>
             </div>
-            <a href="{{ `pulse/` | relLangURL }}" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
+            <a href="{{ `pulse/` | relLangURL }}" class="text-[11px] font-medium text-slate-400 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
               View all →
             </a>
           </div>
 
-          <div class="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div class="divide-y divide-slate-100/90 dark:divide-slate-800/60">
             {{ range $pulseItems }}
               {{ $tagsStr := lower (printf "%s %s" (delimit (.tags | default (slice)) " ") (.title | default "")) }}
               {{ $provider := "cloud" }}
@@ -555,10 +541,10 @@
                 {{ $provider = "security" }}
               {{ end }}
               <a href="{{ `pulse/` | relLangURL }}#pulse-{{ .id }}"
-                 class="group flex items-start gap-3.5 px-5 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-900/60 transition-colors no-underline">
+                 class="group flex items-start gap-2.5 py-3 transition-colors no-underline">
                 {{ if eq $provider "openshift" }}
-                  <span class="w-10 h-10 rounded-xl bg-red-50/90 dark:bg-red-950/45 border border-red-200/80 dark:border-red-900/70 flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <span class="w-7 h-7 rounded-lg bg-red-50/70 dark:bg-red-950/40 border border-red-200/50 dark:border-red-900/50 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M7.35 8.15C8.55 6.45 10.55 5.45 12.75 5.65C14.75 5.85 16.45 7.05 17.35 8.8L19.85 7.9C18.45 4.95 15.4 2.95 11.95 3C7.95 3.05 4.55 5.75 3.45 9.55L6.5 10.65C6.65 9.75 6.95 8.9 7.35 8.15Z" fill="#EE0000"/>
                       <path d="M16.65 15.85C15.45 17.55 13.45 18.55 11.25 18.35C9.25 18.15 7.55 16.95 6.65 15.2L4.15 16.1C5.55 19.05 8.6 21.05 12.05 21C16.05 20.95 19.45 18.25 20.55 14.45L17.5 13.35C17.35 14.25 17.05 15.1 16.65 15.85Z" fill="#EE0000"/>
                       <path d="M5.7 12.35L2.9 11.35C2.85 12.2 2.95 13.05 3.15 13.85L6.0 12.8C5.85 12.65 5.75 12.5 5.7 12.35Z" fill="#CC0000"/>
@@ -566,8 +552,8 @@
                     </svg>
                   </span>
                 {{ else if eq $provider "gcp" }}
-                  <span class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <span class="w-7 h-7 rounded-lg bg-slate-50/90 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M15.65 8.85L17.9 6.6L18.1 5.65C16.55 4.25 14.5 3.4 12.25 3.4C8.4 3.4 5.15 5.95 4.1 9.45C4.35 9.3 4.9 9.45 4.9 9.45L9.4 8.7C9.4 8.7 9.65 8.3 9.75 8.35C10.4 7.65 11.25 7.2 12.25 7.2C13.6 7.2 14.8 7.85 15.65 8.85Z" fill="#EA4335"/>
                       <path d="M20.3 9.45C19.85 7.9 19.05 6.6 18.1 5.65L15.4 8.35C16.25 9.05 16.8 10.1 16.8 11.3V11.75C17.85 11.75 18.7 12.6 18.7 13.65C18.7 14.7 17.85 15.55 16.8 15.55H12.95L12.55 15.95V18.25L12.95 18.65H16.8C19.55 18.65 21.8 16.4 21.8 13.65C21.8 11.95 21.2 10.45 20.3 9.45Z" fill="#4285F4"/>
                       <path d="M7.75 18.65H12.95V15.55H7.75C7.35 15.55 7.0 15.45 6.7 15.3L5.95 15.55L4.4 17.1L4.2 17.8C5.2 18.35 6.4 18.65 7.75 18.65Z" fill="#34A853"/>
@@ -575,40 +561,40 @@
                     </svg>
                   </span>
                 {{ else if eq $provider "k8s" }}
-                  <span class="w-10 h-10 rounded-xl bg-[#326CE5]/10 dark:bg-[#326CE5]/20 border border-[#326CE5]/25 dark:border-[#326CE5]/40 flex items-center justify-center text-[#326CE5] dark:text-[#60a5fa] shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-dharmachakra text-lg"></i>
+                  <span class="w-7 h-7 rounded-lg bg-[#326CE5]/10 dark:bg-[#326CE5]/15 border border-[#326CE5]/15 dark:border-[#326CE5]/30 flex items-center justify-center text-[#326CE5] dark:text-[#60a5fa] shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-dharmachakra text-xs"></i>
                   </span>
                 {{ else if eq $provider "aws" }}
-                  <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/70 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-brands fa-aws text-base"></i>
+                  <span class="w-7 h-7 rounded-lg bg-amber-50/75 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/50 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-brands fa-aws text-xs"></i>
                   </span>
                 {{ else if eq $provider "azure" }}
-                  <span class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <span class="w-7 h-7 rounded-lg bg-sky-50/75 dark:bg-sky-950/50 border border-sky-200/50 dark:border-sky-800/50 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M13.05 4.2L6.6 18.8H3L9.8 5.95L13.05 4.2Z" fill="#0078D4"/>
                       <path d="M14.1 6.1L10.35 14.3L15.15 17.6L8.25 18.8H21L14.1 6.1Z" fill="#50E6FF"/>
                     </svg>
                   </span>
                 {{ else if eq $provider "ai" }}
-                  <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200/80 dark:border-cyan-800/70 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-microchip text-sm"></i>
+                  <span class="w-7 h-7 rounded-lg bg-cyan-50/75 dark:bg-cyan-950/50 border border-cyan-200/50 dark:border-cyan-800/50 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-microchip text-[11px]"></i>
                   </span>
                 {{ else if eq $provider "security" }}
-                  <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                  <span class="w-7 h-7 rounded-lg bg-emerald-50/75 dark:bg-emerald-950/50 border border-emerald-200/50 dark:border-emerald-800/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-shield-halved text-[11px]"></i>
                   </span>
                 {{ else }}
-                  <span class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-cloud text-sm"></i>
+                  <span class="w-7 h-7 rounded-lg bg-sky-50/75 dark:bg-sky-950/50 border border-sky-200/50 dark:border-sky-800/50 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-cloud text-[11px]"></i>
                   </span>
                 {{ end }}
                 <div class="min-w-0 flex-1">
                   {{ with .created_at }}
-                    <span class="block font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums mb-0.5">
+                    <span class="block font-mono text-[10.5px] text-slate-400 dark:text-slate-500 tabular-nums mb-0.5">
                       {{ (time .).Format "Jan 02, 2006" }}
                     </span>
                   {{ end }}
-                  <h3 class="text-[13.5px] font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-snug line-clamp-2 m-0 transition-colors">
+                  <h3 class="text-[12.5px] font-medium text-slate-700 dark:text-slate-300 group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-[1.4] line-clamp-2 m-0 transition-colors">
                     {{ .title }}
                   </h3>
                 </div>
@@ -617,43 +603,35 @@
           </div>
         </section>
 
-        <!-- Widget 2: Join the GCloudCafe Community (Non-Intrusive Sidebar Newsletter) -->
-        <section aria-labelledby="newsletter-heading" class="rounded-2xl bg-gradient-to-br from-sky-50/80 via-white to-white dark:from-[#0f1c33] dark:via-[#0c1220] dark:to-[#0c1220] border border-sky-200/70 dark:border-slate-800 shadow-sm p-5 sm:p-6">
-          <div class="flex items-center gap-2.5 mb-2.5">
-            <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center shrink-0">
-              <i class="fa-regular fa-envelope text-xs" aria-hidden="true"></i>
-            </span>
-            <h2 id="newsletter-heading" class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight m-0">
-              Join the GCloudCafe Community
-            </h2>
-          </div>
+        <!-- Widget 2: Understated Secondary Community Digest -->
+        <section aria-labelledby="newsletter-heading" class="pt-6 border-t border-slate-100 dark:border-slate-800/70">
+          <h2 id="newsletter-heading" class="text-[13px] font-semibold text-slate-800 dark:text-slate-200 tracking-tight mb-1 m-0">
+            Join the GCloudCafe Community
+          </h2>
 
-          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mb-4 m-0">
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3.5 m-0">
             {{ i18n "newsletter_desc" }}
           </p>
           <span class="sr-only">{{ i18n "newsletter_heading" }}</span>
 
-          <form action="{{ `newsletter/` | relLangURL }}" method="get" data-supabase-subscribe class="space-y-2.5">
+          <form action="{{ `newsletter/` | relLangURL }}" method="get" data-supabase-subscribe class="space-y-2">
             <input
               type="email"
               name="email"
               required
               placeholder="{{ i18n `newsletter_placeholder` }}"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-400"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/70 text-xs text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-400"
               aria-label="Email address for GCloudCafe engineering newsletter" />
             <button
               type="submit"
-              class="w-full px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm flex items-center justify-center gap-1.5">
+              class="w-full px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 border border-transparent dark:border-slate-700/80 text-white font-medium text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5">
               <span>{{ i18n "newsletter_submit" }}</span>
               <span aria-hidden="true">→</span>
             </button>
           </form>
 
-          <div class="mt-3 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-            <span class="inline-flex items-center gap-1">
-              <i class="fa-solid fa-shield-halved text-[10px] text-emerald-500" aria-hidden="true"></i>
-              <span>Zero spam · Unsubscribe anytime</span>
-            </span>
+          <div class="mt-2.5 flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400 dark:text-slate-500">
+            <span>Zero spam · Unsubscribe anytime</span>
             <span data-newsletter-status class="hidden text-emerald-600 dark:text-emerald-400 font-semibold"></span>
           </div>
         </section>
@@ -670,21 +648,16 @@
     <section id="learning-tracks"
              aria-roledescription="carousel"
              aria-labelledby="learning-tracks-heading"
-             class="scroll-mt-24 pt-10 border-t border-slate-200/80 dark:border-slate-800/80">
+             class="scroll-mt-24 pt-14 mt-14 border-t border-slate-200/80 dark:border-slate-800/80">
       <!-- Header Row with Native Carousel Controls & View All Link -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div class="flex items-start gap-3">
-          <span class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
-            <i class="fa-solid fa-graduation-cap text-sm" aria-hidden="true"></i>
-          </span>
-          <div>
-            <h2 id="learning-tracks-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight m-0">
-              Explore Engineering Learning Tracks
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5 mb-0">
-              Swipe through all {{ $totalTracks }} tracks or click <strong>Explore syllabus</strong> to inspect a series table of contents right here.
-            </p>
-          </div>
+        <div>
+          <h2 id="learning-tracks-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight m-0">
+            Learning Tracks
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 mb-0">
+            Structured multi-part engineering series — click <strong>Syllabus</strong> to preview any track in place.
+          </p>
         </div>
 
         <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
@@ -694,15 +667,15 @@
                     id="tracks-carousel-prev"
                     data-direction="previous"
                     aria-label="Previous learning track"
-                    class="tracks-carousel-btn w-9 h-9 rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer">
-              <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+                    class="tracks-carousel-btn w-8 h-8 rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center justify-center transition-colors cursor-pointer">
+              <i class="fa-solid fa-chevron-left text-[11px]" aria-hidden="true"></i>
             </button>
             <button type="button"
                     id="tracks-carousel-next"
                     data-direction="next"
                     aria-label="Next learning track"
-                    class="tracks-carousel-btn w-9 h-9 rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center justify-center shadow-sm transition-colors cursor-pointer">
-              <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+                    class="tracks-carousel-btn w-8 h-8 rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center justify-center transition-colors cursor-pointer">
+              <i class="fa-solid fa-chevron-right text-[11px]" aria-hidden="true"></i>
             </button>
           </div>
 
@@ -726,7 +699,7 @@
           {{ $trackSlug := $track.Slug }}
           {{ $firstPost := $track.First }}
           {{ $isComplete := ge $track.Count 2 }}
-          {{ $trackDesc := $firstPost.Params.description | default $firstPost.Summary | plainify | truncate 110 }}
+          {{ $trackDesc := $firstPost.Params.description | default $firstPost.Summary | plainify | truncate 105 }}
           {{ $slideNum := add $tIdx 1 }}
           <article role="group"
                    aria-roledescription="slide"
@@ -734,19 +707,11 @@
                    data-track-slide="{{ $tIdx }}"
                    data-track-slug="{{ $trackSlug }}"
                    data-marker-name="Show {{ $trackName }}"
-                   class="tracks-carousel-slide pub-track-card group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:border-sky-300 dark:hover:border-sky-700">
-            <!-- Compact 16:9 Series Cover -->
+                   class="tracks-carousel-slide pub-track-card group flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#0c1220] border border-slate-200/80 dark:border-slate-800/85 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+            <!-- Clean 16:9 Series Cover (No Confusing "Completed" Badge Overlay) -->
             <a href="{{ $firstPost.RelPermalink }}"
-               class="pub-card-media relative block w-full aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 no-underline"
+               class="pub-card-media relative block w-full aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-100 dark:border-slate-800/80 no-underline"
                aria-label="Start {{ $trackName }}">
-              <span class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold shadow-sm {{ if $isComplete }}bg-emerald-600/95 text-white{{ else }}bg-sky-600/95 text-white{{ end }}">
-                {{ if $isComplete }}
-                  <i class="fa-solid fa-circle-check text-[9px]" aria-hidden="true"></i>
-                  <span>Completed</span>
-                {{ else }}
-                  <span>Ongoing</span>
-                {{ end }}
-              </span>
               {{ with $track.Image }}
                 {{ partial "image" (dict "Src" . "Context" $firstPost "Alt" $trackName "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
               {{ else }}
@@ -758,42 +723,40 @@
 
             <!-- Series Card Body -->
             <div class="p-4 sm:p-5 flex flex-col flex-1">
-              <h3 class="text-[15.5px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2 m-0">
+              <!-- Quiet Telemetry Eyebrow -->
+              <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1.5 tabular-nums">
+                <span>{{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }}</span>
+                <span class="text-slate-300 dark:text-slate-700">·</span>
+                <span>~{{ $track.Minutes }} min</span>
+                {{ if not $isComplete }}
+                  <span class="text-slate-300 dark:text-slate-700">·</span>
+                  <span class="text-sky-600 dark:text-sky-400 font-semibold">Ongoing</span>
+                {{ end }}
+              </div>
+
+              <h3 class="text-[15.5px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 mb-2 m-0" style="text-wrap: balance;">
                 <a href="{{ $firstPost.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                   {{ $trackName }}
                 </a>
               </h3>
 
-              <!-- Telemetry Row -->
-              <div class="flex items-center flex-wrap gap-x-2 gap-y-1 text-[11.5px] font-mono text-slate-600 dark:text-slate-400 mb-2.5 tabular-nums">
-                <span class="inline-flex items-center gap-1">
-                  <i class="fa-regular fa-file-lines text-[10px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
-                  <span>{{ $track.Count }} {{ if eq $track.Count 1 }}part{{ else }}parts{{ end }}</span>
-                </span>
-                <span class="text-slate-300 dark:text-slate-700">·</span>
-                <span class="inline-flex items-center gap-1">
-                  <i class="fa-regular fa-clock text-[10px] text-slate-400" aria-hidden="true"></i>
-                  <span>~{{ $track.Minutes }} min</span>
-                </span>
-              </div>
-
-              <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-4 m-0">
+              <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4 m-0">
                 {{ $trackDesc }}
               </p>
 
-              <!-- Interactive Footer: Explore Syllabus In-Place + Direct Start -->
+              <!-- Interactive Footer: Clean Syllabus Toggle + Direct Start -->
               <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
                 <button type="button"
                         data-explore-track="{{ $trackSlug }}"
                         aria-expanded="false"
                         aria-controls="tracks-inline-toc-panel"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-600 dark:bg-sky-950/60 dark:hover:bg-sky-500 text-sky-700 hover:text-white dark:text-sky-300 dark:hover:text-slate-950 border border-sky-200/80 dark:border-sky-800/70 text-xs font-semibold transition-colors cursor-pointer">
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 -ml-2.5 rounded-lg text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 text-xs font-semibold transition-colors cursor-pointer bg-transparent border-0">
                   <i class="fa-solid fa-list-ul text-[10px]" aria-hidden="true"></i>
                   <span data-explore-label>Explore syllabus</span>
                 </button>
 
                 <a href="{{ $firstPost.RelPermalink }}"
-                   class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
+                   class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white no-underline transition-colors">
                   <span>Start</span>
                   <span aria-hidden="true">→</span>
                 </a>
@@ -1165,79 +1128,7 @@
     </script>
     {{ end }}
 
-    <!-- ========================================================================= -->
-    <!-- 4. WHY GCLOUDCAFE? (Strong Engineering Publication Brand Banner)          -->
-    <!-- ========================================================================= -->
-    <section aria-labelledby="why-gcloudcafe-heading" class="rounded-2xl bg-gradient-to-r from-sky-50/90 via-white to-sky-50/70 dark:from-[#0d172a] dark:via-[#0c1220] dark:to-[#0f1d35] border border-sky-200/70 dark:border-slate-800/90 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-4 flex-1">
-          <div class="flex items-center gap-3">
-            <img src="{{ `/images/authors/profilepic_tharun.png` | relURL }}"
-                 alt="Tharun Vempati"
-                 width="44"
-                 height="44"
-                 class="w-11 h-11 rounded-xl object-cover border border-sky-200 dark:border-slate-700 shrink-0"
-                 loading="lazy"
-                 decoding="async"
-                 onerror="this.onerror=null; this.src='{{ `/images/avatar.png` | relURL }}';" />
-            <div>
-              <h2 id="why-gcloudcafe-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight m-0">
-                Why GCloudCafe?
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 m-0">
-                A trusted resource for Cloud &amp; DevOps engineers — authored by Tharun Vempati (GCP PCA · CKA · Red Hat EX280).
-              </p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-1">
-            <div class="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200">
-              <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
-                <i class="fa-solid fa-book-open text-xs" aria-hidden="true"></i>
-              </span>
-              <span>In-Depth Technical Guides</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200">
-              <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-amber-500 shrink-0">
-                <i class="fa-solid fa-bolt text-xs" aria-hidden="true"></i>
-              </span>
-              <span>Practical Production Labs</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200">
-              <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
-                <i class="fa-solid fa-route text-xs" aria-hidden="true"></i>
-              </span>
-              <span>Structured Learning Paths</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200">
-              <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-                <i class="fa-solid fa-code-branch text-xs" aria-hidden="true"></i>
-              </span>
-              <span>Built for Real Workloads</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2.5 shrink-0">
-          <a href="{{ `about/` | relLangURL }}"
-             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold no-underline transition-colors shadow-sm">
-            <span>About GCloudCafe</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="https://github.com/tharun15" target="_blank" rel="noopener noreferrer"
-             class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-600 transition-colors"
-             aria-label="GitHub Profile">
-            <i class="fa-brands fa-github text-base"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/tharunvempati" target="_blank" rel="noopener noreferrer"
-             class="w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-flex items-center justify-center text-[#0a66c2] hover:border-sky-400 transition-colors"
-             aria-label="LinkedIn Profile">
-            <i class="fa-brands fa-linkedin text-base"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
+  </div>
   </div>
 
   {{/* Floating Community Poll Widget (kept gated off so layout stays clean & publication-focused) */}}

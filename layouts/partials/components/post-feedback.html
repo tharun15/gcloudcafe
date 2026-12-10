@@ -1,72 +1,56 @@
-<section class="mt-14 pt-8 border-t border-border/60 dark:border-darkmode-border/60"
+<section class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80"
   aria-labelledby="post-engagement-heading">
   <div
-    class="post-feedback-widget rounded-2xl sm:rounded-3xl p-5 sm:p-8 bg-theme-light/60 dark:bg-darkmode-theme-light/40 border border-border/60 dark:border-darkmode-border/60 shadow-sm"
+    class="post-feedback-widget-inline space-y-5"
     data-post-feedback="{{ .RelPermalink }}" data-supabase-url="{{ site.Params.supabase.url }}"
     data-supabase-key="{{ site.Params.supabase.anon_key }}">
 
-    <!-- Reaction Header & Emoji Bar -->
-    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      <h2 id="post-engagement-heading" class="text-lg font-bold tracking-tight sm:text-xl m-0">
-        Was this article helpful?
-      </h2>
+    <!-- Clean Inline Feedback & Share Bar (No Heavy Card Box, No Emoji Clutter) -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Post reactions">
+        <h2 id="post-engagement-heading" class="text-sm font-bold text-slate-900 dark:text-white mr-1 m-0">
+          Was this helpful?
+        </h2>
 
-      <!-- Playful Reactions Group -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3" role="group" aria-label="Post reactions">
         <button
-          class="engagement-btn blog-focus-ring flex items-center gap-2 rounded-full border border-border/70 dark:border-darkmode-border/70 bg-body dark:bg-darkmode-body px-3.5 py-2 text-xs font-semibold shadow-xs transition-all hover:scale-105 hover:border-primary active:scale-95 cursor-pointer"
+          class="engagement-btn blog-focus-ring inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0c1220] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
           type="button" data-reaction-btn="helpful">
-          <span class="text-base">👍</span> <span class="font-bold">Helpful</span>
-          <span class="reaction-count text-[11px] rounded-full bg-theme-light dark:bg-darkmode-theme-light px-2 py-0.5"
-            data-reaction-count="helpful">0</span>
+          <i class="fa-regular fa-thumbs-up text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+          <span>Helpful</span>
+          <span class="reaction-count font-mono text-[11px] text-slate-400 tabular-nums" data-reaction-count="helpful">0</span>
         </button>
 
         <button
-          class="engagement-btn blog-focus-ring flex items-center gap-2 rounded-full border border-border/70 dark:border-darkmode-border/70 bg-body dark:bg-darkmode-body px-3.5 py-2 text-xs font-semibold shadow-xs transition-all hover:scale-105 hover:border-primary active:scale-95 cursor-pointer"
+          class="engagement-btn blog-focus-ring inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0c1220] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
           type="button" data-reaction-btn="insightful">
-          <span class="text-base">💡</span> <span class="font-bold">Insightful</span>
-          <span class="reaction-count text-[11px] rounded-full bg-theme-light dark:bg-darkmode-theme-light px-2 py-0.5"
-            data-reaction-count="insightful">0</span>
+          <i class="fa-regular fa-lightbulb text-[11px] text-amber-500" aria-hidden="true"></i>
+          <span>Insightful</span>
+          <span class="reaction-count font-mono text-[11px] text-slate-400 tabular-nums" data-reaction-count="insightful">0</span>
         </button>
 
         <button
-          class="engagement-btn blog-focus-ring flex items-center gap-2 rounded-full border border-border/70 dark:border-darkmode-border/70 bg-body dark:bg-darkmode-body px-3.5 py-2 text-xs font-semibold shadow-xs transition-all hover:scale-105 hover:border-primary active:scale-95 cursor-pointer"
+          class="engagement-btn blog-focus-ring inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0c1220] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
           type="button" data-reaction-btn="awesome">
-          <span class="text-base">🔥</span> <span class="font-bold">Awesome</span>
-          <span class="reaction-count text-[11px] rounded-full bg-theme-light dark:bg-darkmode-theme-light px-2 py-0.5"
-            data-reaction-count="awesome">0</span>
-        </button>
-
-        <button
-          class="engagement-btn blog-focus-ring flex items-center gap-2 rounded-full border border-border/70 dark:border-darkmode-border/70 bg-body dark:bg-darkmode-body px-3.5 py-2 text-xs font-semibold shadow-xs transition-all hover:scale-105 hover:border-primary active:scale-95 cursor-pointer"
-          type="button" data-reaction-btn="brewtiful">
-          <span class="text-base">☕</span> <span class="font-bold">Brew-tiful</span>
-          <span class="reaction-count text-[11px] rounded-full bg-theme-light dark:bg-darkmode-theme-light px-2 py-0.5"
-            data-reaction-count="brewtiful">0</span>
+          <i class="fa-solid fa-bolt text-[11px] text-sky-500" aria-hidden="true"></i>
+          <span>Practical</span>
+          <span class="reaction-count font-mono text-[11px] text-slate-400 tabular-nums" data-reaction-count="awesome">0</span>
         </button>
       </div>
-    </div>
 
-    <!-- Share Bar & Copy Link -->
-    <div
-      class="pt-6 border-t border-border/40 dark:border-darkmode-border/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-text/90 dark:text-darkmode-text/90">{{ i18n
-          "share_this_guide" }}</span>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
+      <!-- Quiet Single Bottom Share Row -->
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span class="sr-only">{{ i18n "share_this_guide" }}</span>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | safeURL }}" target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-[#0a66c2] hover:bg-[#004182] text-white px-4 py-2 text-xs font-bold shadow-xs transition-all hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer no-underline"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0c1220] hover:border-sky-400 text-slate-700 dark:text-slate-300 hover:text-[#0a66c2] dark:hover:text-sky-400 px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer no-underline"
           aria-label="{{ i18n `share_on_linkedin` }}">
-          <i class="fa-brands fa-linkedin text-sm"></i> {{ i18n "share_on_linkedin" }}
+          <i class="fa-brands fa-linkedin text-xs" aria-hidden="true"></i> {{ i18n "share_on_linkedin" }}
         </a>
 
         <button type="button" data-copy-permalink="{{ .Permalink }}"
-          class="btn btn-primary btn-sm flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0c1220] hover:border-sky-400 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
           aria-label="{{ i18n `copy_link` }}">
-          <i class="fa-regular fa-copy"></i> {{ i18n "copy_link" }}
+          <i class="fa-regular fa-copy text-xs" aria-hidden="true"></i> {{ i18n "copy_link" }}
         </button>
       </div>
     </div>
@@ -74,13 +58,19 @@
 
   <!-- Giscus GitHub Discussions Comments Container -->
   {{ if site.Params.giscus.enable }}
-  <div class="giscus-wrapper mt-12" id="comments-section">
-    <div class="flex items-center justify-between mb-6">
-      <h3 class="text-xl font-bold tracking-tight flex items-center gap-2">
-        <i class="fa-regular fa-comments text-primary"></i> Community Discussion
-      </h3>
-    </div>
-    <div class="giscus"></div>
+  <details class="giscus-wrapper mt-6 pt-5 border-t border-slate-200/70 dark:border-slate-800/80 group" id="comments-section">
+    <summary class="flex items-center justify-between cursor-pointer select-none list-none py-1">
+      <span class="text-sm font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-2">
+        <i class="fa-regular fa-comments text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+        <span>Community Discussion</span>
+      </span>
+      <span class="font-mono text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1.5">
+        <span class="group-open:hidden">Join discussion</span>
+        <span class="hidden group-open:inline">Hide</span>
+        <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-open:rotate-180" aria-hidden="true"></i>
+      </span>
+    </summary>
+    <div class="giscus mt-5"></div>
     <script src="https://giscus.app/client.js" data-repo="{{ site.Params.giscus.repo }}" {{ with
       site.Params.giscus.repo_id }}data-repo-id="{{ . }}" {{ end }} {{ with site.Params.giscus.category
       }}data-category="{{ . }}" {{ end }} {{ with site.Params.giscus.category_id }}data-category-id="{{ . }}" {{ end }}
@@ -92,49 +82,58 @@
       data-theme="{{ site.Params.giscus.theme | default " preferred_color_scheme" }}"
       data-lang="{{ site.Params.giscus.lang | default " en" }}" data-loading="lazy" crossorigin="anonymous" async>
       </script>
-  </div>
+  </details>
   {{ else }}
-  <!-- Fallback Local Discussion Box -->
-  <div class="comments-section mt-12" id="comments-section">
-    <div class="flex items-center justify-between mb-6">
-      <h3 class="text-xl font-bold tracking-tight flex items-center gap-2">
-        <i class="fa-regular fa-comments text-primary"></i> Community Discussion
-        <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-primary/10 text-primary"
+  <!-- Collapsible Community Discussion Disclosure (Keeps End-of-Article Clean Until Requested) -->
+  <details class="comments-section mt-6 pt-5 border-t border-slate-200/70 dark:border-slate-800/80 group" id="comments-section">
+    <summary class="flex items-center justify-between cursor-pointer select-none list-none py-1">
+      <span class="text-sm font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-2">
+        <i class="fa-regular fa-comments text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+        <span>Community Discussion</span>
+        <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums"
           data-comments-count-badge>0</span>
-      </h3>
+      </span>
+      <span class="font-mono text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1.5">
+        <span class="group-open:hidden">Write a comment</span>
+        <span class="hidden group-open:inline">Hide</span>
+        <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-open:rotate-180" aria-hidden="true"></i>
+      </span>
+    </summary>
+
+    <div class="mt-5">
+      <form data-comment-form
+        class="mb-6 border border-slate-200/85 dark:border-slate-800 p-4 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-[#0c1220]">
+        <div class="mb-3.5">
+          <label for="comment-author-input"
+            class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Your Name / Handle (Optional)
+          </label>
+          <input id="comment-author-input" type="text" placeholder="Cloud Practitioner"
+            class="w-full sm:max-w-xs rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" maxlength="50" />
+        </div>
+
+        <div class="mb-3.5">
+          <label for="comment-text-input"
+            class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Add to the conversation
+          </label>
+          <textarea id="comment-text-input" rows="3" required
+            placeholder="Share your thoughts, questions, or hands-on experience with this article..."
+            class="w-full rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-slate-900 dark:text-white"
+            maxlength="800"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end">
+          <button type="submit"
+            class="btn-primary rounded-xl px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors">
+            <span>Post Comment</span>
+            <i class="fa-solid fa-paper-plane text-[10px]" aria-hidden="true"></i>
+          </button>
+        </div>
+      </form>
+
+      <div data-comments-list class="space-y-4"></div>
     </div>
-
-    <form data-comment-form
-      class="blog-article-shell mb-8 border border-border/60 dark:border-darkmode-border/60 p-6 rounded-2xl bg-body dark:bg-darkmode-body shadow-xs">
-      <div class="mb-4">
-        <label for="comment-author-input"
-          class="block text-xs font-bold uppercase tracking-wider text-text/80 dark:text-darkmode-text/80 mb-2">
-          Your Name / Handle (Optional)
-        </label>
-        <input id="comment-author-input" type="text" placeholder="Cloud Practitioner"
-          class="blog-newsletter-input text-sm w-full sm:max-w-xs" maxlength="50" />
-      </div>
-
-      <div class="mb-4">
-        <label for="comment-text-input"
-          class="block text-xs font-bold uppercase tracking-wider text-text/80 dark:text-darkmode-text/80 mb-2">
-          Add to the conversation
-        </label>
-        <textarea id="comment-text-input" rows="3" required
-          placeholder="Share your thoughts, questions, or hands-on experience with this article..."
-          class="w-full rounded-xl border border-border/80 dark:border-darkmode-border/80 bg-theme-light/40 dark:bg-darkmode-theme-light/40 p-3 text-sm focus:outline-hidden focus:ring-2 focus:ring-primary/50 text-dark dark:text-darkmode-dark"
-          maxlength="800"></textarea>
-      </div>
-
-      <div class="flex items-center justify-end">
-        <button type="submit"
-          class="btn btn-primary rounded-xl px-5 py-2 text-xs font-semibold shadow-xs cursor-pointer">
-          Post Comment <i class="fa-solid fa-paper-plane ml-1"></i>
-        </button>
-      </div>
-    </form>
-
-    <div data-comments-list class="space-y-4"></div>
-  </div>
+  </details>
   {{ end }}
 </section>

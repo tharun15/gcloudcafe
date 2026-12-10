@@ -1,38 +1,57 @@
 {{ define "main" }}
   {{ $posts := sort .RegularPages "Date" "desc" }}
+  {{ $isIt := eq site.Language.Lang "it" }}
 
-  <section class="section pt-4 sm:pt-6 pb-16" aria-labelledby="blog-posts-heading">
+  <section class="section pt-5 sm:pt-7 pb-16" aria-labelledby="blog-posts-heading">
     <div class="bytedepth-container">
-      <h1 id="blog-posts-heading" class="sr-only">{{ .Title | default "Articles" }}</h1>
+      <!-- Quiet Editorial Archive Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 mb-6 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div>
+          <h1 id="blog-posts-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white m-0">
+            {{ .Title | default "Articles" }}
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 mb-0">
+            {{ if $isIt }}Guide di architettura, workflow pratici e laboratori cloud.{{ else }}Architecture blueprints, practical workflows, and hands-on engineering guides.{{ end }}
+          </p>
+        </div>
+        <span class="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
+          {{ len .RegularPages }} {{ if $isIt }}articoli{{ else }}articles{{ end }}
+        </span>
+      </div>
 
-      <!-- Category Filter Chips (Unified Capsule Dock) -->
-      <div class="mb-8">
+      <!-- Curated Category Filter Chips (Consistent with Homepage) -->
+      <div class="mb-7">
         <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full"
              role="tablist"
              aria-label="Filter posts by category">
-          <a class="category-tab-active inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold no-underline bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs shrink-0 cursor-pointer"
+          <a class="category-tab-active inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold no-underline bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm shrink-0 cursor-pointer"
              href="{{ .RelPermalink }}"
              role="tab"
              aria-selected="true">
-            <span>{{ if eq site.Language.Lang "it" }}Tutti{{ else }}All{{ end }}</span>
-            <span class="ml-1 opacity-80">({{ len .RegularPages }})</span>
+            <span>{{ if $isIt }}Tutti{{ else }}All{{ end }}</span>
+            <span class="ml-1 opacity-70 tabular-nums">({{ len .RegularPages }})</span>
           </a>
-          {{ range site.Taxonomies.categories.ByCount }}
-            <a class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-slate-900/80 transition-all shrink-0 no-underline cursor-pointer"
-               href="{{ .Page.RelPermalink }}"
-               role="tab"
-               aria-selected="false">
-              <span>{{ .Page.Title }}</span>
-              <span class="ml-1 text-slate-500 dark:text-slate-400">({{ .Count }})</span>
-            </a>
+          {{ $curatedCats := slice "architecture" "google-cloud" "devops" "kubernetes" "openshift" "security" "certifications" }}
+          {{ range $slug := $curatedCats }}
+            {{ with site.GetPage (printf "/categories/%s" $slug) }}
+              {{ $label := .Title }}
+              {{ if eq $slug "openshift" }}{{ $label = "OpenShift" }}{{ else if eq $slug "devops" }}{{ $label = "DevOps" }}{{ end }}
+              <a class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-slate-900/80 transition-colors shrink-0 no-underline cursor-pointer"
+                 href="{{ .RelPermalink }}"
+                 role="tab"
+                 aria-selected="false">
+                <span>{{ $label }}</span>
+                <span class="ml-1 text-slate-400 dark:text-slate-500 tabular-nums">({{ len .Pages }})</span>
+              </a>
+            {{ end }}
           {{ end }}
         </div>
       </div>
 
       <div class="row gx-5 gy-5">
-        <!-- 1-Column Articles Feed (Medium Style) -->
+        <!-- 1-Column Clean Editorial Articles Feed -->
         <div class="lg:col-8">
-          <div class="flex flex-col space-y-5 sm:space-y-6">
+          <div class="flex flex-col space-y-4 sm:space-y-5">
             {{ $paginator := .Paginate $posts }}
             {{ range $paginator.Pages }}
               <div class="w-full">
