@@ -68,49 +68,52 @@
     {{ end }}
   {{ end }}
 
-  <!-- Main Publication Content Canvas (Pure Clean White / Deep Dark with Generous Medium-Style Whitespace) -->
+  <!-- Main Publication Content Canvas (Pure Clean White / Deep Dark with Centered Reading Stage) -->
   <div class="bg-white dark:bg-[#080d19]">
-  <div class="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10 pt-7 pb-16 sm:pt-9 sm:pb-20" id="primary-content-column">
+  <div class="max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-8 xl:px-10 pt-7 pb-16 sm:pt-9 sm:pb-20" id="primary-content-column">
 
     <!-- ========================================================================= -->
-    <!-- 1. QUIET EDITORIAL MASTHEAD + SPACIOUS MEDIUM-STYLE 2-COLUMN SPLIT        -->
+    <!-- 1. CENTERED ARTICLES STAGE + PUSHED-RIGHT SECONDARY COMPANION RAIL        -->
     <!-- ========================================================================= -->
     <div>
-      <!-- Quiet Single-Line Editorial Context Bar -->
-      <header aria-label="GCloudCafe Engineering Publication" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-5 mb-8 border-b border-slate-200/75 dark:border-slate-800/80">
-        <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1 min-w-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
-          <h1 class="text-xs sm:text-[13.5px] font-bold text-slate-900 dark:text-white tracking-tight m-0">
-            Cloud, Kubernetes &amp; AI Architecture
-          </h1>
-          <span class="hidden md:inline text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
-          <span class="hidden md:inline text-xs text-slate-500 dark:text-slate-400">
-            Production blueprints, deep dives, and hands-on engineering guides
-          </span>
-        </div>
+      <!-- 3-Track Centered Editorial Layout on XL: Quiet Left Margin | Centered 780px Main Feed | Pushed-Right Secondary Rail -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_256px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,780px)_minmax(284px,1fr)] xl:gap-0 items-start">
 
-        <div class="flex items-center gap-5 text-xs shrink-0">
-          {{ if gt (len $trackCards) 0 }}
-            <a href="#learning-tracks"
-               class="inline-flex items-center gap-1.5 font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 no-underline transition-colors">
-              <i class="fa-solid fa-graduation-cap text-[10px]" aria-hidden="true"></i>
-              <span>{{ len $trackCards }} Learning Tracks</span>
-              <span aria-hidden="true">↓</span>
+      <!-- LEFT BREATHING MARGIN (Balances the right rail so the articles feed sits dead-center on desktop) -->
+      <div class="hidden xl:block" aria-hidden="true"></div>
+
+      <!-- CENTER MAIN STAGE (780px Centered): Masthead + Underline Topic Tabs + Flagship Story + 2-Col Feed -->
+      <section aria-labelledby="articles-heading" class="w-full min-w-0 scroll-mt-24">
+
+        <!-- Quiet Single-Line Editorial Context Bar (Frames the Centered Articles Stage) -->
+        <header aria-label="GCloudCafe Engineering Publication" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4 mb-6 border-b border-slate-200/75 dark:border-slate-800/80">
+          <div class="flex items-center flex-wrap gap-x-2 gap-y-1 min-w-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
+            <h1 class="text-xs sm:text-[13.5px] font-bold text-slate-900 dark:text-white tracking-tight m-0">
+              Cloud, Kubernetes &amp; AI Architecture
+            </h1>
+            <span class="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+            <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400">
+              Production blueprints &amp; deep dives
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs shrink-0">
+            {{ if gt (len $trackCards) 0 }}
+              <a href="#learning-tracks"
+                 class="inline-flex items-center gap-1.5 font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 no-underline transition-colors">
+                <i class="fa-solid fa-graduation-cap text-[10px]" aria-hidden="true"></i>
+                <span>{{ len $trackCards }} Tracks</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            {{ end }}
+            <a href="{{ `blog/` | relLangURL }}"
+               class="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white no-underline transition-colors">
+              <span>All articles</span>
+              <span aria-hidden="true">→</span>
             </a>
-          {{ end }}
-          <a href="{{ `blog/` | relLangURL }}"
-             class="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white no-underline transition-colors">
-            <span>All articles</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </header>
-
-      <!-- Spacious Medium-Style Split: Borderless Editorial Feed (8 Cols) | Thin Divider | Quiet Sidebar (4 Cols) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-start">
-
-      <!-- LEFT COLUMN (8 cols): Clean Underline Topic Tabs + Flagship Story + Spacious Editorial Feed -->
-      <section aria-labelledby="articles-heading" class="lg:col-span-8 lg:pr-12 xl:pr-14 lg:border-r lg:border-slate-200/75 dark:lg:border-slate-800/80 min-w-0 scroll-mt-24">
+          </div>
+        </header>
 
         <!-- Medium-Style Horizontal Underline Topic Bar + Quiet Counter -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 mb-8">
@@ -501,24 +504,24 @@
         {{ end }}
       </section>
 
-      <!-- RIGHT SIDEBAR (4 cols): Airy Borderless Cloud Pulse + Quiet Community Newsletter -->
-      <aside class="lg:col-span-4 lg:pl-10 xl:pl-12 w-full lg:sticky lg:top-24 space-y-10 shrink-0" aria-label="Cloud Pulse and Community">
+      <!-- RIGHT SECONDARY RAIL (Pushed toward right edge, lower visual weight so centered feed stays hero) -->
+      <aside class="w-full lg:w-[256px] xl:w-[252px] xl:ml-auto lg:pl-6 lg:border-l lg:border-slate-200/60 dark:lg:border-slate-800/60 lg:sticky lg:top-24 lg:mt-11 space-y-8 shrink-0" aria-label="Cloud Pulse and Community">
 
-        <!-- Widget 1: Airy Borderless Cloud Pulse Column -->
+        <!-- Widget 1: Quiet Secondary Cloud Pulse Feed -->
         <section aria-labelledby="sidebar-pulse-heading">
-          <div class="pb-3.5 mb-1 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-tower-broadcast text-sky-600 dark:text-sky-400 text-xs" aria-hidden="true"></i>
-              <h2 id="sidebar-pulse-heading" class="text-sm font-bold text-slate-900 dark:text-white tracking-tight m-0">
+          <div class="pb-2.5 mb-1 border-b border-slate-100 dark:border-slate-800/70 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <i class="fa-solid fa-tower-broadcast text-slate-400 dark:text-slate-500 text-[10px]" aria-hidden="true"></i>
+              <h2 id="sidebar-pulse-heading" class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400 m-0">
                 Cloud Pulse
               </h2>
             </div>
-            <a href="{{ `pulse/` | relLangURL }}" class="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline no-underline">
+            <a href="{{ `pulse/` | relLangURL }}" class="text-[11px] font-medium text-slate-400 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
               View all →
             </a>
           </div>
 
-          <div class="divide-y divide-slate-100 dark:divide-slate-800/70">
+          <div class="divide-y divide-slate-100/90 dark:divide-slate-800/60">
             {{ range $pulseItems }}
               {{ $tagsStr := lower (printf "%s %s" (delimit (.tags | default (slice)) " ") (.title | default "")) }}
               {{ $provider := "cloud" }}
@@ -538,10 +541,10 @@
                 {{ $provider = "security" }}
               {{ end }}
               <a href="{{ `pulse/` | relLangURL }}#pulse-{{ .id }}"
-                 class="group flex items-start gap-3.5 py-4 transition-colors no-underline">
+                 class="group flex items-start gap-2.5 py-3 transition-colors no-underline">
                 {{ if eq $provider "openshift" }}
-                  <span class="w-9 h-9 rounded-xl bg-red-50/90 dark:bg-red-950/45 border border-red-200/70 dark:border-red-900/70 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <span class="w-7 h-7 rounded-lg bg-red-50/70 dark:bg-red-950/40 border border-red-200/50 dark:border-red-900/50 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M7.35 8.15C8.55 6.45 10.55 5.45 12.75 5.65C14.75 5.85 16.45 7.05 17.35 8.8L19.85 7.9C18.45 4.95 15.4 2.95 11.95 3C7.95 3.05 4.55 5.75 3.45 9.55L6.5 10.65C6.65 9.75 6.95 8.9 7.35 8.15Z" fill="#EE0000"/>
                       <path d="M16.65 15.85C15.45 17.55 13.45 18.55 11.25 18.35C9.25 18.15 7.55 16.95 6.65 15.2L4.15 16.1C5.55 19.05 8.6 21.05 12.05 21C16.05 20.95 19.45 18.25 20.55 14.45L17.5 13.35C17.35 14.25 17.05 15.1 16.65 15.85Z" fill="#EE0000"/>
                       <path d="M5.7 12.35L2.9 11.35C2.85 12.2 2.95 13.05 3.15 13.85L6.0 12.8C5.85 12.65 5.75 12.5 5.7 12.35Z" fill="#CC0000"/>
@@ -549,8 +552,8 @@
                     </svg>
                   </span>
                 {{ else if eq $provider "gcp" }}
-                  <span class="w-9 h-9 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/80 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <span class="w-7 h-7 rounded-lg bg-slate-50/90 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M15.65 8.85L17.9 6.6L18.1 5.65C16.55 4.25 14.5 3.4 12.25 3.4C8.4 3.4 5.15 5.95 4.1 9.45C4.35 9.3 4.9 9.45 4.9 9.45L9.4 8.7C9.4 8.7 9.65 8.3 9.75 8.35C10.4 7.65 11.25 7.2 12.25 7.2C13.6 7.2 14.8 7.85 15.65 8.85Z" fill="#EA4335"/>
                       <path d="M20.3 9.45C19.85 7.9 19.05 6.6 18.1 5.65L15.4 8.35C16.25 9.05 16.8 10.1 16.8 11.3V11.75C17.85 11.75 18.7 12.6 18.7 13.65C18.7 14.7 17.85 15.55 16.8 15.55H12.95L12.55 15.95V18.25L12.95 18.65H16.8C19.55 18.65 21.8 16.4 21.8 13.65C21.8 11.95 21.2 10.45 20.3 9.45Z" fill="#4285F4"/>
                       <path d="M7.75 18.65H12.95V15.55H7.75C7.35 15.55 7.0 15.45 6.7 15.3L5.95 15.55L4.4 17.1L4.2 17.8C5.2 18.35 6.4 18.65 7.75 18.65Z" fill="#34A853"/>
@@ -558,40 +561,40 @@
                     </svg>
                   </span>
                 {{ else if eq $provider "k8s" }}
-                  <span class="w-9 h-9 rounded-xl bg-[#326CE5]/10 dark:bg-[#326CE5]/20 border border-[#326CE5]/20 dark:border-[#326CE5]/40 flex items-center justify-center text-[#326CE5] dark:text-[#60a5fa] shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-dharmachakra text-base"></i>
+                  <span class="w-7 h-7 rounded-lg bg-[#326CE5]/10 dark:bg-[#326CE5]/15 border border-[#326CE5]/15 dark:border-[#326CE5]/30 flex items-center justify-center text-[#326CE5] dark:text-[#60a5fa] shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-dharmachakra text-xs"></i>
                   </span>
                 {{ else if eq $provider "aws" }}
-                  <span class="w-9 h-9 rounded-xl bg-amber-50/90 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/70 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-brands fa-aws text-sm"></i>
+                  <span class="w-7 h-7 rounded-lg bg-amber-50/75 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/50 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-brands fa-aws text-xs"></i>
                   </span>
                 {{ else if eq $provider "azure" }}
-                  <span class="w-9 h-9 rounded-xl bg-sky-50/90 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800/70 flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <span class="w-7 h-7 rounded-lg bg-sky-50/75 dark:bg-sky-950/50 border border-sky-200/50 dark:border-sky-800/50 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M13.05 4.2L6.6 18.8H3L9.8 5.95L13.05 4.2Z" fill="#0078D4"/>
                       <path d="M14.1 6.1L10.35 14.3L15.15 17.6L8.25 18.8H21L14.1 6.1Z" fill="#50E6FF"/>
                     </svg>
                   </span>
                 {{ else if eq $provider "ai" }}
-                  <span class="w-9 h-9 rounded-xl bg-cyan-50/90 dark:bg-cyan-950/60 border border-cyan-200/70 dark:border-cyan-800/70 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-microchip text-xs"></i>
+                  <span class="w-7 h-7 rounded-lg bg-cyan-50/75 dark:bg-cyan-950/50 border border-cyan-200/50 dark:border-cyan-800/50 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-microchip text-[11px]"></i>
                   </span>
                 {{ else if eq $provider "security" }}
-                  <span class="w-9 h-9 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/70 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-shield-halved text-xs"></i>
+                  <span class="w-7 h-7 rounded-lg bg-emerald-50/75 dark:bg-emerald-950/50 border border-emerald-200/50 dark:border-emerald-800/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-shield-halved text-[11px]"></i>
                   </span>
                 {{ else }}
-                  <span class="w-9 h-9 rounded-xl bg-sky-50/90 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800/70 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true">
-                    <i class="fa-solid fa-cloud text-xs"></i>
+                  <span class="w-7 h-7 rounded-lg bg-sky-50/75 dark:bg-sky-950/50 border border-sky-200/50 dark:border-sky-800/50 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+                    <i class="fa-solid fa-cloud text-[11px]"></i>
                   </span>
                 {{ end }}
                 <div class="min-w-0 flex-1">
                   {{ with .created_at }}
-                    <span class="block font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums mb-0.5">
+                    <span class="block font-mono text-[10.5px] text-slate-400 dark:text-slate-500 tabular-nums mb-0.5">
                       {{ (time .).Format "Jan 02, 2006" }}
                     </span>
                   {{ end }}
-                  <h3 class="text-[13.5px] font-semibold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-snug line-clamp-2 m-0 transition-colors">
+                  <h3 class="text-[12.5px] font-medium text-slate-700 dark:text-slate-300 group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-[1.4] line-clamp-2 m-0 transition-colors">
                     {{ .title }}
                   </h3>
                 </div>
@@ -600,34 +603,34 @@
           </div>
         </section>
 
-        <!-- Widget 2: Quiet Hairline Community Newsletter -->
-        <section aria-labelledby="newsletter-heading" class="pt-8 border-t border-slate-200/80 dark:border-slate-800/80">
-          <h2 id="newsletter-heading" class="text-[15px] font-bold text-slate-900 dark:text-white tracking-tight mb-1.5 m-0">
+        <!-- Widget 2: Understated Secondary Community Digest -->
+        <section aria-labelledby="newsletter-heading" class="pt-6 border-t border-slate-100 dark:border-slate-800/70">
+          <h2 id="newsletter-heading" class="text-[13px] font-semibold text-slate-800 dark:text-slate-200 tracking-tight mb-1 m-0">
             Join the GCloudCafe Community
           </h2>
 
-          <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed mb-4 m-0">
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3.5 m-0">
             {{ i18n "newsletter_desc" }}
           </p>
           <span class="sr-only">{{ i18n "newsletter_heading" }}</span>
 
-          <form action="{{ `newsletter/` | relLangURL }}" method="get" data-supabase-subscribe class="space-y-2.5">
+          <form action="{{ `newsletter/` | relLangURL }}" method="get" data-supabase-subscribe class="space-y-2">
             <input
               type="email"
               name="email"
               required
               placeholder="{{ i18n `newsletter_placeholder` }}"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-400"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/70 text-xs text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-400"
               aria-label="Email address for GCloudCafe engineering newsletter" />
             <button
               type="submit"
-              class="w-full px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+              class="w-full px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 border border-transparent dark:border-slate-700/80 text-white font-medium text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5">
               <span>{{ i18n "newsletter_submit" }}</span>
               <span aria-hidden="true">→</span>
             </button>
           </form>
 
-          <div class="mt-3 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 dark:text-slate-500">
+          <div class="mt-2.5 flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400 dark:text-slate-500">
             <span>Zero spam · Unsubscribe anytime</span>
             <span data-newsletter-status class="hidden text-emerald-600 dark:text-emerald-400 font-semibold"></span>
           </div>
@@ -645,7 +648,7 @@
     <section id="learning-tracks"
              aria-roledescription="carousel"
              aria-labelledby="learning-tracks-heading"
-             class="scroll-mt-24 pt-14 mt-14 border-t border-slate-200/80 dark:border-slate-800/80">
+             class="max-w-[1180px] mx-auto scroll-mt-24 pt-14 mt-14 border-t border-slate-200/80 dark:border-slate-800/80">
       <!-- Header Row with Native Carousel Controls & View All Link -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
