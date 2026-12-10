@@ -37,9 +37,9 @@ The value of Medallion architecture is not the naming convention—it is **expli
 ```mermaid
 flowchart TD
     Bronze["1. Bronze Layer · Immutable Raw Evidence (Append-Only)"]
-    Silver["2. Silver Layer · Typed, Deduplicated & Conformed Entities"]
+    Silver["2. Silver Layer · Typed, Deduplicated, Conformed Entities"]
     Assertions["3. Quality Assertions · Circuit Breakers (Fail Fast)"]
-    Gold["4. Gold Layer · Consumer-Scoped BI & Finance Marts"]
+    Gold["4. Gold Layer · Consumer-Scoped BI and Finance Marts"]
 
     Bronze --> Silver --> Assertions --> Gold
 ```

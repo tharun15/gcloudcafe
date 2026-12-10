@@ -30,7 +30,7 @@ This implementation guide walks through the **exact deployment sequence and IAM 
 flowchart TD
     S1["1. Dual-Region GCS Bucket + Parquet Landing"]
     S2["2. BigLake Cloud Resource Connection (IAM Delegation)"]
-    S3["3. Partitioned & Clustered BigQuery Fact Table"]
+    S3["3. Partitioned + Clustered BigQuery Fact Table"]
     S4["4. Partition-Scoped Idempotent MERGE"]
     S5["5. Time Travel Rollback + Authorized View Sharing"]
 

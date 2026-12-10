@@ -65,7 +65,7 @@ In JVM ecosystems (Spring Boot, Kafka, Elasticsearch) and enterprise gateways, m
 flowchart LR
     subgraph App["Your Microservice Runtime"]
         KS["KeyStore (Private Identity)<br/>Private Key + Leaf Cert + Chain<br/>Presented to remote peers"]
-        TS["TrustStore (Verification Anchors)<br/>Root & Intermediate CA Certs<br/>Used to verify remote peers"]
+        TS["TrustStore (Verification Anchors)<br/>Root and Intermediate CA Certs<br/>Used to verify remote peers"]
     end
 
     KS -->|"Proves who YOU are"| Peer["Remote Service / Gateway"]

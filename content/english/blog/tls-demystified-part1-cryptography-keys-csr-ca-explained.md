@@ -123,7 +123,7 @@ In production PKI, Root CAs almost never sign server certificates directly. They
 
 ```mermaid
 flowchart TD
-    Root["Root CA (Offline / Air-Gapped HSM)<br/>Pre-installed in OS & JVM Trust Stores"]
+    Root["Root CA (Offline / Air-Gapped HSM)<br/>Pre-installed in OS and JVM Trust Stores"]
     Inter["Intermediate CA (Online Issuing Tier)<br/>Signed by Root CA · Scoped Validity"]
     Leaf["Leaf Server Certificate (api.example.com)<br/>Signed by Intermediate CA · 24h–90d TTL"]
 

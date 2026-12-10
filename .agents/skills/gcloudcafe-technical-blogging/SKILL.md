@@ -32,7 +32,7 @@ Every ```` ```mermaid ```` block automatically uses `layouts/_default/_markup/re
 Guidelines for legible diagrams:
 - Keep diagrams focused (**3–6 nodes** with short, crisp labels).
 - Prefer `flowchart LR` for 3–4 step pipelines, `flowchart TD` for layered hierarchies, and `sequenceDiagram` for wire/control-plane protocols.
-- Never put semicolons (`;`) inside Mermaid `sequenceDiagram` `Note over` lines (breaks Mermaid v10 parser).
+- Never put semicolons (`;`) inside Mermaid `sequenceDiagram` `Note over` lines (breaks Mermaid v10 parser), and use `+` or `and` instead of `&` inside Mermaid labels so SVG text never renders literal `&amp;`.
 
 ### 2. Downloadable Collapsed Code Artifacts (`{{< arch-code >}}`)
 For architecture articles and multi-part series, wrap scripts, manifests, SQL, and Python implementations inside the reusable `arch-code` shortcode so readers get the **complete architectural mental model first** without code walls breaking reading flow, and can **1-click Download** or **Expand** (non-wrapped horizontal scroll) whenever needed:

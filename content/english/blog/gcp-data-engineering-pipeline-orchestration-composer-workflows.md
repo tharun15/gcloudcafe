@@ -55,7 +55,7 @@ flowchart TD
     Gate["2. Orchestration Gate · Reschedule Sensor / Cloud Workflows"]
     Compile["3. Dataform Compile · Pin Immutable Git Commit"]
     Invoke["4. Dataform Invocation · Silver → Assertions → Gold"]
-    Alert["5. SLA & Alerting · Cloud Monitoring / Slack"]
+    Alert["5. SLA and Alerting · Cloud Monitoring / Slack"]
 
     GCS --> Gate --> Compile --> Invoke --> Alert
 ```
