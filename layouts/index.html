@@ -555,12 +555,16 @@
             {{ range $pulseItems }}
               {{ $tagsStr := lower (printf "%s %s" (delimit (.tags | default (slice)) " ") (.title | default "")) }}
               {{ $provider := "cloud" }}
-              {{ if or (in $tagsStr "gcp") (in $tagsStr "google cloud") (in $tagsStr "googlecloud") (in $tagsStr "gke") (in $tagsStr "bigquery") (in $tagsStr "vertex") }}
+              {{ if or (in $tagsStr "openshift") (in $tagsStr "red hat") (in $tagsStr "redhat") (in $tagsStr "rosa") }}
+                {{ $provider = "openshift" }}
+              {{ else if or (in $tagsStr "gcp") (in $tagsStr "google cloud") (in $tagsStr "googlecloud") (in $tagsStr "gke") (in $tagsStr "bigquery") (in $tagsStr "vertex") }}
                 {{ $provider = "gcp" }}
               {{ else if or (in $tagsStr "kubernetes") (in $tagsStr "k8s") (in $tagsStr "cncf") (in $tagsStr "kube-proxy") }}
                 {{ $provider = "k8s" }}
               {{ else if or (in $tagsStr "aws") (in $tagsStr "amazon") (in $tagsStr "aurora") (in $tagsStr "eks") }}
                 {{ $provider = "aws" }}
+              {{ else if or (in $tagsStr "azure") (in $tagsStr "microsoft") }}
+                {{ $provider = "azure" }}
               {{ else if or (in $tagsStr "ai ") (in $tagsStr "#ai") (in $tagsStr "llm") (in $tagsStr "agent") }}
                 {{ $provider = "ai" }}
               {{ else if or (in $tagsStr "security") (in $tagsStr "tls") }}
@@ -568,7 +572,16 @@
               {{ end }}
               <a href="{{ `pulse/` | relLangURL }}#pulse-{{ .id }}"
                  class="group flex items-start gap-3.5 px-5 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-900/60 transition-colors no-underline">
-                {{ if eq $provider "gcp" }}
+                {{ if eq $provider "openshift" }}
+                  <span class="w-10 h-10 rounded-xl bg-red-50/90 dark:bg-red-950/45 border border-red-200/80 dark:border-red-900/70 flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7.35 8.15C8.55 6.45 10.55 5.45 12.75 5.65C14.75 5.85 16.45 7.05 17.35 8.8L19.85 7.9C18.45 4.95 15.4 2.95 11.95 3C7.95 3.05 4.55 5.75 3.45 9.55L6.5 10.65C6.65 9.75 6.95 8.9 7.35 8.15Z" fill="#EE0000"/>
+                      <path d="M16.65 15.85C15.45 17.55 13.45 18.55 11.25 18.35C9.25 18.15 7.55 16.95 6.65 15.2L4.15 16.1C5.55 19.05 8.6 21.05 12.05 21C16.05 20.95 19.45 18.25 20.55 14.45L17.5 13.35C17.35 14.25 17.05 15.1 16.65 15.85Z" fill="#EE0000"/>
+                      <path d="M5.7 12.35L2.9 11.35C2.85 12.2 2.95 13.05 3.15 13.85L6.0 12.8C5.85 12.65 5.75 12.5 5.7 12.35Z" fill="#CC0000"/>
+                      <path d="M18.3 11.65L21.1 12.65C21.15 11.8 21.05 10.95 20.85 10.15L18.0 11.2C18.15 11.35 18.25 11.5 18.3 11.65Z" fill="#CC0000"/>
+                    </svg>
+                  </span>
+                {{ else if eq $provider "gcp" }}
                   <span class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M15.65 8.85L17.9 6.6L18.1 5.65C16.55 4.25 14.5 3.4 12.25 3.4C8.4 3.4 5.15 5.95 4.1 9.45C4.35 9.3 4.9 9.45 4.9 9.45L9.4 8.7C9.4 8.7 9.65 8.3 9.75 8.35C10.4 7.65 11.25 7.2 12.25 7.2C13.6 7.2 14.8 7.85 15.65 8.85Z" fill="#EA4335"/>
@@ -584,6 +597,13 @@
                 {{ else if eq $provider "aws" }}
                   <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/70 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true">
                     <i class="fa-brands fa-aws text-base"></i>
+                  </span>
+                {{ else if eq $provider "azure" }}
+                  <span class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M13.05 4.2L6.6 18.8H3L9.8 5.95L13.05 4.2Z" fill="#0078D4"/>
+                      <path d="M14.1 6.1L10.35 14.3L15.15 17.6L8.25 18.8H21L14.1 6.1Z" fill="#50E6FF"/>
+                    </svg>
                   </span>
                 {{ else if eq $provider "ai" }}
                   <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200/80 dark:border-cyan-800/70 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" aria-hidden="true">
