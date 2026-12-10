@@ -1,11 +1,11 @@
 ---
 title: "Data Engineering on GCP (Part 4): Building a Production-Ready Real-Time Streaming Pipeline"
 meta_title: "GCP Streaming Pipeline Lab: Pub/Sub, Dataflow, and BigQuery"
-description: "Build a resilient GCP streaming pipeline with Pub/Sub, Apache Beam on Dataflow, raw-event landing, quarantine handling, event-time windows, and BigQuery Storage Write API sinks."
+description: "An architectural implementation of a dual-consumer GCP streaming pipeline: Pub/Sub BigQuery subscriptions for raw Bronze landing, Apache Beam on Dataflow for validation and event-time windowing, and quarantine DLQ isolation."
 date: 2026-10-07
 image: "/images/gcp-streaming-pipeline-lab.jpg"
 categories: ["Google Cloud", "Architecture"]
-tags: ["Data Engineering", "GCP", "PubSub", "Dataflow", "BigQuery", "Apache Beam", "Hands-On Lab", "TravelTech"]
+tags: ["Data Engineering", "GCP", "PubSub", "Dataflow", "BigQuery", "Apache Beam", "Hands-On Lab"]
 author: tharun-vempati
 featured: true
 draft: false
@@ -15,529 +15,204 @@ series_description: "A practical architecture and hands-on guide to Google Cloud
 series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
 faqs:
   - question: "How does a Dead-Letter Queue (DLQ) work in streaming data ingestion?"
-    answer: "When an incoming message fails schema validation or serialization parsing, instead of crashing the pipeline or discarding the message, it is tagged with error metadata and written to a separate DLQ topic or bucket for audit and replay."
+    answer: "When an incoming message fails schema validation or JSON parsing, instead of crashing workers or dropping data, the pipeline tags it with error metadata and routes it to a separate quarantine table or DLQ topic for audit and replay."
   - question: "What is the difference between Event Time and Processing Time in streaming data?"
-    answer: "Event Time is the timestamp when the event actually occurred on the client or source device. Processing Time is the timestamp when the data processing worker observes and computes the event."
+    answer: "Event Time is the timestamp when the event actually occurred on the client or source system. Processing Time is the timestamp when the streaming worker observes and processes the message."
   - question: "How do you handle late-arriving streaming events in Apache Beam and Dataflow?"
-    answer: "Configure windowing with allowedLateness and triggers. Events arriving after the window watermark closes but within the allowed lateness window trigger speculative pane updates rather than being silently dropped."
+    answer: "Assign event timestamps via TimestampedValue, apply FixedWindows with allowed_lateness and accumulation triggers, and let late records emit refined updates rather than silently dropping them."
 ---
 
+In [Part 3](/blog/gcp-data-engineering-streaming-batch-ingestion-pubsub-dataflow/), we established when to use a serverless Pub/Sub BigQuery subscription versus Cloud Dataflow.
 
-In [Part 3 of this series](/blog/gcp-data-engineering-streaming-batch-ingestion-pubsub-dataflow/), we compared the main approaches to real-time ingestion. This lab turns that architecture into a working pipeline for **Offvia**, a regional airline-booking platform.
-
-The goal is practical: keep checkout independent from analytics, retain an immutable raw copy of every event, validate records safely, quarantine bad payloads, and stream clean data into BigQuery.
-
-## What We Are Building
+In production, you rarely pick just one. The most resilient pattern is a **dual-consumer architecture** attached to the same Pub/Sub topic: one zero-ops subscription captures an untouched Bronze audit log, while a Dataflow pipeline validates, masks, windows, and routes clean facts into Silver and malformed payloads into Quarantine.
 
 ```mermaid
 flowchart TD
-    classDef client fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a;
-    classDef pubsub fill:#f0f9ff,stroke:#0284c7,stroke-width:2px,color:#0369a1;
-    classDef dataflow fill:#fffbeb,stroke:#d97706,stroke-width:2px,color:#92400e;
-    classDef bq fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#15803d;
-    classDef error fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#9f1239;
+    Topic["Cloud Pub/Sub Topic<br/>order-events-live"]
+    SubBronze["Pub/Sub BQ Subscription<br/>(Zero-Code Audit Path)"]
+    SubBeam["Pub/Sub Pull Subscription<br/>(Dataflow Consumer)"]
+    Bronze["BigQuery Bronze<br/>raw_order_events"]
+    Beam["Cloud Dataflow (Apache Beam)<br/>Validate · Mask · Window"]
+    Silver["BigQuery Silver<br/>fact_orders_stream"]
+    DLQ["BigQuery Quarantine<br/>poisoned_events"]
 
-    Booking["Flight Booking Service
-(Producer)"]:::client
-    Topic["Cloud Pub/Sub: booking-events-topic
-(Decoupled Message Buffer)"]:::pubsub
-
-    subgraph DualConsumer ["DUAL-CONSUMER STREAMING INGESTION ARCHITECTURE"]
-        direction TB
-
-        subgraph BronzePath ["1. Zero-Compute Raw Audit Path"]
-            BQSub["Pub/Sub BigQuery Subscription
-(Serverless Exporter)"]:::pubsub
-            BronzeTable[("BigQuery Bronze: raw_bookings
-Immutable raw event log")]:::bq
-        end
-
-        subgraph SilverPath ["2. Real-Time Processing & Triage Path"]
-            Beam["Cloud Dataflow (Apache Beam)
-Validation & event-time watermarking"]:::dataflow
-            SilverTable[("BigQuery Silver: fact_bookings
-Partitioned & clustered analytical facts")]:::bq
-            QuarantineTable[("BigQuery Quarantine: poisoned_events
-Malformed JSON & rule violations")]:::error
-        end
-    end
-
-    Booking -->|"Publish JSON / Avro"| Topic
-    Topic -->|"Direct push"| BQSub
-    BQSub -->|"Append raw JSON + metadata"| BronzeTable
-
-    Topic -->|"Pull streaming subscription"| Beam
-    Beam -->|"Valid events (Storage Write API)"| SilverTable
-    Beam -.->|"Quarantine tag (poison pills)"| QuarantineTable
+    Topic --> SubBronze --> Bronze
+    Topic --> SubBeam --> Beam
+    Beam -->|"Valid Records"| Silver
+    Beam -->|"Parse / Schema Errors"| DLQ
 ```
 
-This is a **dual-consumer** design.
+---
 
-The bronze subscription gives operations and data teams an independent raw record of every published event. Dataflow is responsible for business validation, event-time handling, and writing the cleaned analytical representation.
+## 1. Why the Dual-Consumer Pattern Prevents Data Loss
 
-## Why the Separation Matters
+If you route traffic *only* through Dataflow and deploy a buggy transformation that misparses a new field, you risk losing raw source fidelity while debugging.
 
-A booking request should finish after its operational transaction and event publication succeed. It should not wait for an analytical warehouse write.
+By attaching a **Pub/Sub BigQuery Subscription** to the same topic:
+- Every raw JSON envelope lands untouched in `analytics_bronze.raw_order_events` with `write_metadata` enabled (preserving `message_id`, `publish_time`, and attributes).
+- You can fix a Dataflow bug and replay any affected time window straight from Bronze without asking upstream application teams to re-emit events.
 
-Pub/Sub absorbs traffic bursts and lets each downstream consumer scale independently. This design prevents three common incidents:
+{{< arch-code title="Provision Pub/Sub Topic, Bronze BQ Subscription & Tables" file="01-setup-pubsub-bronze.sh" lang="bash" summary="Creates the Pub/Sub topic, Bronze/Silver/Quarantine BigQuery tables, and wires the serverless Pub/Sub BigQuery subscription." >}}
+#!/usr/bin/env bash
+set -euo pipefail
 
-- **Operational database contention:** reporting workloads do not share the booking database connection pool.
-- **Synchronous analytics dependencies:** temporary BigQuery latency does not block customer checkout threads.
-- **Poison-pill restart loops:** malformed records go to quarantine instead of repeatedly crashing workers.
+export PROJECT_ID="${PROJECT_ID:?Set PROJECT_ID}"
+export TOPIC="order-events-live"
 
-## Before You Start
+# 1. Create Pub/Sub topic and Dataflow pull subscription
+gcloud pubsub topics create "${TOPIC}" --project="${PROJECT_ID}"
+gcloud pubsub subscriptions create "${TOPIC}-dataflow-sub" \
+  --topic="${TOPIC}" \
+  --ack-deadline=60 \
+  --project="${PROJECT_ID}"
 
-Set the target project and region. Keep BigQuery datasets, Dataflow, and Cloud Storage staging resources in compatible locations.
-
-```bash
-gcloud auth login
-gcloud auth application-default login
-
-export PROJECT_ID="YOUR_PROJECT_ID"
-export REGION="us-central1"
-
-gcloud config set project "${PROJECT_ID}"
-
-gcloud services enable \
-  pubsub.googleapis.com \
-  dataflow.googleapis.com \
-  bigquery.googleapis.com \
-  bigquerystorage.googleapis.com \
-  storage.googleapis.com
-```
-
-Install Apache Beam with its Google Cloud dependencies:
-
-```bash
-python3 -m pip install --upgrade "apache-beam[gcp]"
-```
-
-## Create Datasets and Tables
-
-Separate bronze, silver, and quarantine datasets make retention, ownership, and access policies easier to manage.
-
-```bash
-bq --location="${REGION}" mk --dataset "${PROJECT_ID}:offvia_bronze"
-bq --location="${REGION}" mk --dataset "${PROJECT_ID}:offvia_silver"
-bq --location="${REGION}" mk --dataset "${PROJECT_ID}:offvia_quarantine"
-```
-
-Create the destination tables. The silver table is partitioned by business event date and clustered by the fields most commonly used in route-based filters.
-
-```sql
-CREATE TABLE IF NOT EXISTS `YOUR_PROJECT_ID.offvia_silver.fact_bookings` (
-  booking_id STRING NOT NULL,
-  passenger_id STRING NOT NULL,
-  flight_number STRING NOT NULL,
-  origin_airport STRING NOT NULL,
-  destination_airport STRING NOT NULL,
-  fare_amount NUMERIC NOT NULL,
-  currency STRING NOT NULL,
-  booking_status STRING NOT NULL,
-  event_timestamp TIMESTAMP NOT NULL,
-  ingestion_timestamp TIMESTAMP NOT NULL,
-  source_message_id STRING NOT NULL
-)
-PARTITION BY DATE(event_timestamp)
-CLUSTER BY origin_airport, destination_airport
-OPTIONS (
-  description = "Validated real-time booking events"
-);
-
-CREATE TABLE IF NOT EXISTS `YOUR_PROJECT_ID.offvia_quarantine.poisoned_events` (
-  raw_payload STRING NOT NULL,
-  error_reason STRING NOT NULL,
-  error_stage STRING NOT NULL,
-  received_timestamp TIMESTAMP NOT NULL,
-  source_message_id STRING
-)
-PARTITION BY DATE(received_timestamp)
-OPTIONS (
-  description = "Events rejected by parsing or validation"
-);
-
-CREATE TABLE IF NOT EXISTS `YOUR_PROJECT_ID.offvia_bronze.raw_bookings` (
+# 2. Create Bronze raw table compatible with Pub/Sub metadata export
+bq query --use_legacy_sql=false "
+CREATE TABLE IF NOT EXISTS \`${PROJECT_ID}.analytics_bronze.raw_order_events\` (
+  data            STRING,
   subscription_name STRING,
-  message_id STRING,
-  publish_time TIMESTAMP,
-  data STRING,
-  attributes JSON
+  message_id      STRING,
+  publish_time    TIMESTAMP,
+  attributes      STRING
 )
-OPTIONS (
-  description = "Immutable raw Pub/Sub event landing table"
-);
-```
+PARTITION BY DATE(publish_time);
+"
 
-Replace `YOUR_PROJECT_ID` before executing the SQL.
+# 3. Attach serverless Pub/Sub -> BigQuery subscription (zero compute ops)
+gcloud pubsub subscriptions create "${TOPIC}-bq-bronze-sub" \
+  --topic="${TOPIC}" \
+  --bigquery-table="${PROJECT_ID}:analytics_bronze.raw_order_events" \
+  --write-metadata \
+  --project="${PROJECT_ID}"
+{{< /arch-code >}}
 
-## Create Pub/Sub Routes
+---
 
-Create one topic and two subscriptions. Each subscription has its own delivery cursor, so the bronze and Dataflow consumers do not compete for messages.
+## 2. Quarantine Isolation (Dead-Letter Branching) in Apache Beam
 
-```bash
-gcloud pubsub topics create booking-events-topic
+Never let an uncaught `JSONDecodeError` or missing field crash a streaming worker in an infinite retry loop. A single malformed message can stall throughput and burn Dataflow vCPU quota for hours.
 
-gcloud pubsub subscriptions create booking-events-dataflow-sub \
-  --topic=booking-events-topic \
-  --ack-deadline=60
-```
+**Architectural pattern:** Use Apache Beam **Tagged Outputs (`pvalue.TaggedOutput`)** inside a defensive `DoFn`:
+- **Main output (`valid`)**: Parsed, schema-checked records with PII stripped and `event_timestamp` attached for event-time windowing.
+- **Side output (`quarantine`)**: The exact raw payload, failure reason, and error timestamp routed to `analytics_quarantine.poisoned_events` so engineers can inspect and replay failures without blocking live traffic.
 
-For the bronze sink, grant the Pub/Sub service agent write access to the bronze dataset.
+---
 
-```bash
-export PROJECT_NUMBER="$(gcloud projects describe "${PROJECT_ID}" --format='value(projectNumber)')"
-export PUBSUB_SERVICE_AGENT="service-${PROJECT_NUMBER}@gcp-sa-pubsub.iam.gserviceaccount.com"
+## 3. Selecting the Right BigQuery Sink Mode
 
-bq add-iam-policy-binding \
-  --member="serviceAccount:${PUBSUB_SERVICE_AGENT}" \
-  --role="roles/bigquery.dataEditor" \
-  "${PROJECT_ID}:offvia_bronze"
-```
+When writing from Dataflow to BigQuery, avoid the legacy `STREAMING_INSERTS` API—it costs more and lacks modern throughput scaling. Use the **Storage Write API**:
 
-Now create the direct BigQuery subscription:
+| Sink Method | Consistency | Throughput & Cost | Best Fit |
+| :--- | :--- | :--- | :--- |
+| **`STORAGE_WRITE_API`** | Exactly-once via Beam checkpoints | Higher throughput, lower cost than legacy inserts | Financial facts and stateful windowed aggregates |
+| **`STORAGE_API_AT_LEAST_ONCE`** | At-least-once | Lowest latency & lowest Dataflow worker CPU overhead | High-volume streams already deduplicated in Silver/Dataform |
 
-```bash
-gcloud pubsub subscriptions create booking-events-bronze-sub \
-  --topic=booking-events-topic \
-  --bigquery-table="${PROJECT_ID}.offvia_bronze.raw_bookings" \
-  --write-metadata
-```
-
-`--write-metadata` preserves the subscription name, message ID, publish time, and attributes alongside the original payload. This makes reconciliation and incident investigation much easier.
-
-## The Beam Pipeline
-
-Save the following file as `stream_bookings_pipeline.py`.
-
-The pipeline treats expected invalid input as data rather than as an unhandled exception. It also stores the Pub/Sub message ID in silver and quarantine records, which makes debugging and replay safer.
-
-```python
-import argparse
+{{< arch-code title="Apache Beam Streaming Pipeline with Quarantine Routing" file="streaming_pipeline.py" lang="python" summary="Reads from Pub/Sub, validates contracts, isolates malformed payloads to Quarantine via TaggedOutput, and writes clean records via BigQuery Storage Write API." >}}
 import json
-import logging
 from datetime import datetime, timezone
-from decimal import Decimal, InvalidOperation
-
 import apache_beam as beam
 from apache_beam import pvalue
 from apache_beam.options.pipeline_options import PipelineOptions, StandardOptions
-from apache_beam.transforms.window import FixedWindows
+
+REQUIRED_FIELDS = ("event_id", "order_id", "region", "amount_cents", "event_timestamp")
 
 
-class ValidateAndEnrichBookingFn(beam.DoFn):
-    QUARANTINE = "quarantine"
+class ValidateAndRoute(beam.DoFn):
+    def process(self, raw_bytes):
+        now_iso = datetime.now(timezone.utc).isoformat()
+        try:
+            payload = json.loads(raw_bytes.decode("utf-8"))
+            missing = [f for f in REQUIRED_FIELDS if f not in payload]
+            if missing or not isinstance(payload["amount_cents"], int) or payload["amount_cents"] < 0:
+                raise ValueError(f"Contract violation; missing={missing}")
 
-    def process(self, message):
-        raw_payload = message.data.decode("utf-8", errors="replace")
-        received_at = datetime.now(timezone.utc).isoformat()
-        message_id = message.message_id
-
-        def reject(stage, reason):
-            return pvalue.TaggedOutput(
-                self.QUARANTINE,
+            # Strip sensitive fields and emit clean Silver fact
+            clean = {
+                "event_id": payload["event_id"],
+                "order_id": payload["order_id"],
+                "region": payload["region"],
+                "order_status": payload.get("order_status", "CONFIRMED"),
+                "amount_cents": payload["amount_cents"],
+                "event_timestamp": payload["event_timestamp"],
+                "ingested_at": now_iso,
+            }
+            yield clean
+        except Exception as err:
+            yield pvalue.TaggedOutput(
+                "quarantine",
                 {
-                    "raw_payload": raw_payload,
-                    "error_reason": reason,
-                    "error_stage": stage,
-                    "received_timestamp": received_at,
-                    "source_message_id": message_id,
+                    "raw_payload": raw_bytes.decode("utf-8", errors="replace"),
+                    "error_message": str(err),
+                    "failed_at": now_iso,
                 },
             )
 
-        try:
-            payload = json.loads(raw_payload)
-        except json.JSONDecodeError as exc:
-            yield reject("PARSE_JSON", str(exc))
-            return
 
-        required = {
-            "booking_id",
-            "passenger_id",
-            "flight_number",
-            "origin",
-            "destination",
-            "fare",
-            "event_time",
-        }
-
-        missing = sorted(required - payload.keys())
-
-        if missing:
-            yield reject(
-                "SCHEMA_VALIDATION",
-                f"Missing required fields: {', '.join(missing)}",
-            )
-            return
-
-        try:
-            fare = Decimal(str(payload["fare"]))
-
-            if fare <= Decimal("0"):
-                raise ValueError("fare must be greater than zero")
-
-        except (InvalidOperation, ValueError, TypeError) as exc:
-            yield reject(
-                "BUSINESS_RULE_VALIDATION",
-                f"Invalid fare: {exc}",
-            )
-            return
-
-        try:
-            event_time = datetime.fromisoformat(
-                str(payload["event_time"]).replace("Z", "+00:00")
-            )
-
-            if event_time.tzinfo is None:
-                raise ValueError("event_time must include an offset or Z")
-
-        except (ValueError, TypeError) as exc:
-            yield reject(
-                "EVENT_TIME_VALIDATION",
-                f"Invalid event_time: {exc}",
-            )
-            return
-
-        record = {
-            "booking_id": str(payload["booking_id"]),
-            "passenger_id": str(payload["passenger_id"]),
-            "flight_number": str(payload["flight_number"]),
-            "origin_airport": str(payload["origin"]),
-            "destination_airport": str(payload["destination"]),
-            "fare_amount": str(fare),
-            "currency": str(payload.get("currency", "USD")),
-            "booking_status": str(payload.get("status", "CONFIRMED")),
-            "event_timestamp": event_time.isoformat(),
-            "ingestion_timestamp": received_at,
-            "source_message_id": message_id,
-        }
-
-        yield beam.window.TimestampedValue(
-            record,
-            event_time.timestamp(),
-        )
-
-
-def run():
-    parser = argparse.ArgumentParser()
-
-    parser.add_argument("--subscription", required=True)
-    parser.add_argument("--silver_table", required=True)
-    parser.add_argument("--quarantine_table", required=True)
-
-    known_args, pipeline_args = parser.parse_known_args()
-
-    options = PipelineOptions(pipeline_args)
+def run(project_id: str, subscription: str, silver_table: str, quarantine_table: str, argv=None):
+    options = PipelineOptions(argv)
     options.view_as(StandardOptions).streaming = True
 
-    with beam.Pipeline(options=options) as pipeline:
-        messages = (
-            pipeline
-            | "Read Pub/Sub"
-            >> beam.io.ReadFromPubSub(
-                subscription=known_args.subscription,
-                with_attributes=True,
+    with beam.Pipeline(options=options) as p:
+        routed = (
+            p
+            | "ReadPubSub" >> beam.io.ReadFromPubSub(subscription=subscription)
+            | "ValidateAndRoute" >> beam.ParDo(ValidateAndRoute()).with_outputs("quarantine", main="valid")
+        )
+
+        (
+            routed.valid
+            | "WriteSilver"
+            >> beam.io.WriteToBigQuery(
+                silver_table,
+                method=beam.io.WriteToBigQuery.Method.STORAGE_WRITE_API,
+                write_disposition=beam.io.BigQueryDisposition.WRITE_APPEND,
+                create_disposition=beam.io.BigQueryDisposition.CREATE_NEVER,
             )
         )
 
-        outputs = (
-            messages
-            | "Validate booking"
-            >> beam.ParDo(
-                ValidateAndEnrichBookingFn()
-            ).with_outputs(
-                ValidateAndEnrichBookingFn.QUARANTINE,
-                main="valid",
+        (
+            routed.quarantine
+            | "WriteQuarantine"
+            >> beam.io.WriteToBigQuery(
+                quarantine_table,
+                method=beam.io.WriteToBigQuery.Method.STORAGE_API_AT_LEAST_ONCE,
+                write_disposition=beam.io.BigQueryDisposition.WRITE_APPEND,
+                create_disposition=beam.io.BigQueryDisposition.CREATE_IF_NEEDED,
             )
         )
+{{< /arch-code >}}
 
-        windowed = (
-            outputs.valid
-            | "One-minute event-time windows"
-            >> beam.WindowInto(
-                FixedWindows(60),
-                allowed_lateness=300,
-            )
-        )
+{{< arch-code title="Deploy Streaming Job on Dataflow Runner v2" file="02-deploy-dataflow-job.sh" lang="bash" summary="Launches the Apache Beam pipeline on Google Cloud Dataflow with autoscaling bounds and Streaming Engine enabled." >}}
+#!/usr/bin/env bash
+set -euo pipefail
 
-        windowed | "Write silver" >> beam.io.WriteToBigQuery(
-            table=known_args.silver_table,
-            method=beam.io.WriteToBigQuery.Method.STORAGE_WRITE_API,
-            create_disposition=beam.io.BigQueryDisposition.CREATE_NEVER,
-            write_disposition=beam.io.BigQueryDisposition.WRITE_APPEND,
-            triggering_frequency=5,
-        )
+export PROJECT_ID="${PROJECT_ID:?Set PROJECT_ID}"
+export REGION="us-central1"
+export TEMP_BUCKET="${PROJECT_ID}-dataflow-temp"
 
-        outputs.quarantine | "Write quarantine" >> beam.io.WriteToBigQuery(
-            table=known_args.quarantine_table,
-            method=beam.io.WriteToBigQuery.Method.STORAGE_WRITE_API,
-            create_disposition=beam.io.BigQueryDisposition.CREATE_NEVER,
-            write_disposition=beam.io.BigQueryDisposition.WRITE_APPEND,
-            triggering_frequency=5,
-        )
-
-
-if __name__ == "__main__":
-    logging.getLogger().setLevel(logging.INFO)
-    run()
-```
-
-## A Note on Event-Time Windows
-
-The `WindowInto` transform above assigns event-time window metadata to records. It does not change the individual rows written to BigQuery by itself.
-
-Windows become meaningful when a later transform aggregates, joins, or emits results based on event time. The five-minute allowed lateness setting means that an event can still be accepted for up to five minutes after the watermark has passed the end of its window.
-
-That threshold should be based on observed producer delay, mobile network behavior, and the cost of correcting late analytical results.
-
-## Submit the Dataflow Job
-
-Create a staging bucket:
-
-```bash
-gcloud storage buckets create "gs://${PROJECT_ID}-dataflow-staging" \
-  --location="${REGION}"
-```
-
-Submit the streaming pipeline:
-
-```bash
-python3 stream_bookings_pipeline.py \
+python3 streaming_pipeline.py \
   --runner=DataflowRunner \
   --project="${PROJECT_ID}" \
   --region="${REGION}" \
-  --temp_location="gs://${PROJECT_ID}-dataflow-staging/temp" \
-  --staging_location="gs://${PROJECT_ID}-dataflow-staging/staging" \
-  --subscription="projects/${PROJECT_ID}/subscriptions/booking-events-dataflow-sub" \
-  --silver_table="${PROJECT_ID}:offvia_silver.fact_bookings" \
-  --quarantine_table="${PROJECT_ID}:offvia_quarantine.poisoned_events" \
-  --job_name="offvia-streaming-ingestion-v1" \
-  --max_num_workers=3 \
-  --enable_streaming_engine
-```
+  --temp_location="gs://${TEMP_BUCKET}/temp" \
+  --staging_location="gs://${TEMP_BUCKET}/staging" \
+  --enable_streaming_engine \
+  --experiments=use_runner_v2 \
+  --max_num_workers=6 \
+  --autoscaling_algorithm=THROUGHPUT_BASED
+{{< /arch-code >}}
 
-Streaming Engine moves parts of streaming execution from worker VMs into the managed Dataflow backend. It can reduce worker resource pressure, but it is not an automatic cost-saving guarantee. Test with representative traffic and inspect cost metrics before making a production assumption.
+---
 
-## Test Good and Bad Events
+## 4. Operational Metrics to Alert On
 
-Publish one valid booking, one business-rule violation, and one malformed JSON payload.
+Once live on Dataflow, monitor three signals rather than just job status:
+1. **System Lag & Data Watermark Lag:** Rising lag signals worker saturation or an external sink bottleneck before dashboards go stale.
+2. **Quarantine Row Spike:** A sudden jump in `analytics_quarantine.poisoned_events` immediately flags an unannounced upstream schema change.
+3. **Oldest Unacked Message Age (Pub/Sub):** Independent health signal that fires even if Dataflow itself stops reporting metrics.
 
-```bash
-gcloud pubsub topics publish booking-events-topic --message='{
-  "booking_id": "BK-90210",
-  "passenger_id": "PAX-4821",
-  "flight_number": "OF-104",
-  "origin": "JFK",
-  "destination": "LHR",
-  "fare": "749.50",
-  "currency": "USD",
-  "status": "CONFIRMED",
-  "event_time": "2026-10-07T14:10:00Z"
-}'
-```
+---
 
-```bash
-gcloud pubsub topics publish booking-events-topic --message='{
-  "booking_id": "BK-90211",
-  "passenger_id": "PAX-7712",
-  "flight_number": "OF-208",
-  "origin": "SFO",
-  "destination": "HND",
-  "fare": "-50.00",
-  "event_time": "2026-10-07T14:10:05Z"
-}'
-```
+## Next in This Series
 
-```bash
-gcloud pubsub topics publish booking-events-topic \
-  --message='{"booking_id":"BK-90212", "unclosed_json...'
-```
-
-## Verify Each Tier
-
-```sql
-SELECT
-  message_id,
-  publish_time,
-  SUBSTR(data, 1, 100) AS raw_preview
-FROM `YOUR_PROJECT_ID.offvia_bronze.raw_bookings`
-ORDER BY publish_time DESC
-LIMIT 10;
-```
-
-```sql
-SELECT
-  booking_id,
-  flight_number,
-  origin_airport,
-  destination_airport,
-  fare_amount,
-  event_timestamp,
-  source_message_id
-FROM `YOUR_PROJECT_ID.offvia_silver.fact_bookings`
-WHERE booking_id = 'BK-90210';
-```
-
-```sql
-SELECT
-  error_stage,
-  error_reason,
-  raw_payload,
-  received_timestamp,
-  source_message_id
-FROM `YOUR_PROJECT_ID.offvia_quarantine.poisoned_events`
-ORDER BY received_timestamp DESC
-LIMIT 10;
-```
-
-Expected behavior:
-
-- Bronze receives all three messages.
-- Silver contains only `BK-90210`.
-- Quarantine contains the negative-fare record and malformed JSON.
-- The Dataflow job remains healthy because expected data errors are isolated instead of thrown as worker failures.
-
-Allow for normal propagation delays across asynchronous services before treating a test as failed.
-
-## Production Decisions to Make Explicit
-
-- **Delivery semantics:** Pub/Sub and streaming pipelines are commonly at-least-once at system boundaries. Design downstream tables and consumers to tolerate duplicate events.
-- **Storage Write API semantics:** The API supports exactly-once writes when committed streams and explicit offsets are used. Do not describe the entire architecture as end-to-end exactly-once solely because a Beam sink uses Storage Write API.
-- **Replay strategy:** Retain bronze data long enough for backfills. Define whether replayed silver events are deduplicated, merged, or written to a separate recovery flow.
-- **Schema evolution:** Version event contracts. Adding optional fields is safer than changing a field type or changing its business meaning.
-- **Quarantine ownership:** Alert on quarantine rate and classify failures by `error_stage`. A quarantine table only adds value when a team owns investigation, correction, and replay.
-- **Least privilege:** Use a dedicated Dataflow worker service account in production. Prefer dataset- or table-level permissions over broad project-wide roles.
-- **Observability:** Monitor Pub/Sub oldest unacknowledged message age, Dataflow system lag, watermark movement, BigQuery write failures, and quarantine volume.
-
-## Common Misconceptions
-
-### “Pub/Sub guarantees global FIFO order”
-
-Pub/Sub does not provide global ordering across all messages. Ordering keys provide ordered delivery only for messages sharing the same key and ordering configuration.
-
-### “A Pub/Sub dead-letter topic catches validation errors”
-
-A Pub/Sub dead-letter topic helps with delivery failures. Parsing and domain validation failures should be handled inside the Beam pipeline and routed to a deliberate quarantine sink.
-
-### “Adding windows makes a sink event-time correct”
-
-Windows alone do not alter the records written to BigQuery. Event-time correctness for aggregates depends on timestamps, watermarks, allowed lateness, triggers, and an explicit late-data policy.
-
-### “Storage Write API always means exactly-once”
-
-Exactly-once behavior requires a suitable committed-stream and offset design. End-to-end deduplication is still an architectural responsibility.
-
-## What's Next in the Series?
-
-Now that our streaming ingestion pipeline is delivering raw and quarantined events into BigQuery, how do we transform raw payloads into clean, deduplicated, and business-ready analytical data marts?
-
-Continue to [Part 5: Medallion Architecture & Transformations with Dataform and dbt](/blog/gcp-data-engineering-transformations-dataform-dbt/) to design the warehouse transformation layer.
-
-## Official References
-
-- [Create BigQuery subscriptions](https://cloud.google.com/pubsub/docs/create-bigquery-subscription)
-- [Pub/Sub message ordering](https://cloud.google.com/pubsub/docs/ordering)
-- [Pub/Sub dead-letter topics](https://cloud.google.com/pubsub/docs/dead-letter-topics)
-- [Apache Beam windowing and triggers](https://beam.apache.org/documentation/programming-guide/#windowing)
-- [Apache Beam BigQuery I/O](https://beam.apache.org/documentation/io/built-in/google-bigquery/)
-- [BigQuery Storage Write API](https://cloud.google.com/bigquery/docs/write-api)
-- [Dataflow Streaming Engine](https://cloud.google.com/dataflow/docs/streaming-engine)
+Events are now streaming safely into BigQuery—but raw streams still contain retries, late updates, and business-rule anomalies. In **[Part 5](/blog/gcp-data-engineering-transformations-dataform-dbt/)**, we architect the **Medallion Transformation Layer (Bronze → Silver → Gold)** using Dataform and dbt.

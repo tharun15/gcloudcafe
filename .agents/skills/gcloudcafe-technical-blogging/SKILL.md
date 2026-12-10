@@ -1,132 +1,59 @@
 ---
 name: gcloudcafe-technical-blogging
 description: >-
-  Standardized guide and blueprint for writing high-authority, engaging, 9.5+/10 technical blog posts
-  for Gcloudcafe. Covers article structure, analogies, cryptographic/DevOps accuracy, responsive
-  Hugo Goldmark-safe diagrams, SEO frontmatter, misconception debunking, and hands-on labs.
+  Architect-first blueprint for writing crisp, practical, high-authority technical blog posts
+  for GCloudCafe. Enforces systems thinking, clean 1:1 Mermaid diagrams, collapsed downloadable
+  arch-code drawers, zero raw HTML div bloat, and practical workflows.
 ---
 
-# Gcloudcafe Technical Blogging Skill
+# GCloudCafe Technical Blogging Skill (Architect-First Standard)
 
-Use this skill whenever creating or refining technical tutorials, architecture guides, or multi-part deep dives for **gcloudcafe.com**.
+Use this skill whenever creating or refactoring architecture guides, engineering series, or practical labs for **gcloudcafe.com**.
 
-This framework transforms complex infrastructure, security, Kubernetes, and cloud concepts into high-ranking, highly bookmarked, 9.5+/10 reference tutorials.
+## Core Editorial Standard
+
+1. **Architect Mindset First**: Lead with real system boundaries, protocol/data flows, trade-offs, cost/latency drivers, and operational failure modes.
+2. **Tight, Respectful Length**: Target **1,100 – 1,700 words** (~6–8 min read) per post. Split broader topics into clean series parts rather than writing 4,000–6,000 word walls.
+3. **Zero AI-Template Fluff**:
+   - No fictional 3 AM drama hooks or invented startup timelines.
+   - No forced juvenile analogies (postcards, padlocks, passport control, bank vaults, wind tunnels).
+   - No giant 2-column "5 Fatal Misconceptions" HTML box walls.
+   - No manual HTML Tables of Contents (the site renders a native sidebar TOC).
+4. **Zero Raw HTML `<div>` Hacks**: Write pure Markdown (headings, crisp paragraphs, concise bullet lists, comparison tables, blockquotes) plus **Mermaid diagrams** and **Hugo shortcodes**.
+5. **No Raw LaTeX**: Hugo does not render KaTeX inside blog posts. Use plain Unicode symbols (`≥`, `≤`, `→`, `×`) instead of `$\ge$`.
 
 ---
 
-## 🏛️ The 12-Step Gcloudcafe Article Blueprint
+## Reusable Site Components
 
-Every deep-dive article follows this sequence:
+### 1. Mermaid Diagrams (Global Render Hook + 1:1 Scaling)
+Every ```` ```mermaid ```` block automatically uses `layouts/_default/_markup/render-codeblock-mermaid.html` and `layouts/partials/arch-content-scripts.html` (high-contrast Light/Dark GCloudCafe palette + exact 1:1 natural SVG width).
 
-```text
-Relatable Hook (Browser / Incident / CLI Error)
-    ↓
-Non-Technical Story / Real-World Analogy (e.g., Postcard Internet, Alice & Bob)
-    ↓
-The Modern Multi-Engine Architecture Breakdown (e.g., Auth vs Key Exchange vs Bulk Encryption)
-    ↓
-Responsive Architecture Mental Model Diagram (Light/Dark Adaptive)
-    ↓
-🚨 5 Fatal Misconceptions Every DevOps Engineer Must Unlearn (Callout Grid)
-    ↓
-The Lifecycle Pipeline Diagram (e.g., Key ➔ CSR ➔ CA ➔ Cert ➔ Ingress)
-    ↓
-Quick Comparison Cheat Sheet (Term | What it is | Role | Is it Secret?)
-    ↓
-Public vs. Private Infrastructure Comparison (e.g., Public CAs vs Vault / AWS Private CA)
-    ↓
-Hierarchical Trust Architecture (Root vs Intermediate vs Leaf)
-    ↓
-⚠️ Critical Production Gotcha (e.g., Chain order, client path building, JVM cacerts)
-    ↓
-Hands-On Terminal Lab (Step-by-step commands with exact ASCII file structures)
-    ↓
-Authoritative Standards (RFCs, NIST) + Executive Summary + Next Part Bridge
+Guidelines for legible diagrams:
+- Keep diagrams focused (**3–6 nodes** with short, crisp labels).
+- Prefer `flowchart LR` for 3–4 step pipelines, `flowchart TD` for layered hierarchies, and `sequenceDiagram` for wire/control-plane protocols.
+- Never put semicolons (`;`) inside Mermaid `sequenceDiagram` `Note over` lines (breaks Mermaid v10 parser).
+
+### 2. Downloadable Collapsed Code Artifacts (`{{< arch-code >}}`)
+For architecture articles and multi-part series, wrap scripts, manifests, SQL, and Python implementations inside the reusable `arch-code` shortcode so readers get the **complete architectural mental model first** without code walls breaking reading flow, and can **1-click Download** or **Expand** (non-wrapped horizontal scroll) whenever needed:
+
+```markdown
+{{< arch-code title="Generate ECDSA Private Key & SAN CSR" file="generate-san-csr.sh" lang="bash" summary="Creates a P-256 key and SAN-compliant CSR ready for CA signing." >}}
+#!/usr/bin/env bash
+set -euo pipefail
+openssl ecparam -name prime256v1 -genkey -noout -out api.key
+{{< /arch-code >}}
 ```
 
----
-
-## 📝 Frontmatter Specification
-
-```yaml
----
-title: "Topic for DevOps Engineers (Part X): Key Concepts, Pipeline & Architecture Demystified"
-meta_title: "Topic (Part X): Short Catchy Search Optimized Title"
-description: "Master modern [Topic] for DevOps & Kubernetes: The relatable problem, real-world analogies, multi-engine architecture, 5 common misconceptions, and hands-on lab commands."
-date: 2026-08-14
-image: "/images/[topic-slug].jpg"
-categories: ["Security", "DevOps", "Architecture"]
-tags: ["TLS", "Kubernetes", "OpenSSL", "Cloud", "Security"]
-author: tharun-vempati
-featured: false # true for hero post
-draft: false
----
-```
+*(Note: Short 1–3 line CLI exam tips in quick-reference series like EX280 may remain standard fenced code blocks where inline visibility is the core value.)*
 
 ---
 
-## 🎨 Hugo Goldmark HTML Styling Guidelines
+## Article Flow Blueprint
 
-Hugo's **Goldmark markdown parser** will break and render raw HTML tags if HTML blocks contain internal indentation or blank lines. Always follow these rules:
-
-### 1. Zero Internal Indentation & No Empty Lines in HTML Blocks
-```html
-<!-- ✅ CORRECT: Flush to left margin, zero internal empty lines -->
-<div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 my-8 shadow-sm space-y-3">
-<div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-base">
-<span>📮</span> Postcard Analogy
-</div>
-<p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed m-0">
-Analogy text goes here without empty lines inside the div.
-</p>
-</div>
-
-<!-- ❌ INCORRECT: Indenting with 4 spaces or inserting empty lines causes Goldmark to output raw code blocks -->
-    <div class="p-6">
-
-        <p>This will break and render as <pre><code>!</p>
-    </div>
-```
-
-### 2. Light / Dark Mode Adaptive Colors
-Always pair Tailwind background, border, and text classes for high contrast in both themes:
-
-- **Sky Container:** `bg-sky-50 dark:bg-sky-950/60 border-2 border-sky-300 dark:border-sky-600/70 text-sky-950 dark:text-sky-100`
-- **Indigo Container:** `bg-indigo-50 dark:bg-indigo-950/60 border-2 border-indigo-300 dark:border-indigo-600/70 text-indigo-950 dark:text-indigo-100`
-- **Blue Container:** `bg-blue-50 dark:bg-blue-950/60 border-2 border-blue-300 dark:border-blue-600/70 text-blue-950 dark:text-blue-100`
-- **Amber Container:** `bg-amber-50 dark:bg-amber-950/60 border-2 border-amber-300 dark:border-amber-600/70 text-amber-950 dark:text-amber-100`
-- **Emerald Container:** `bg-emerald-50 dark:bg-emerald-950/80 border-2 border-emerald-500 dark:border-emerald-500/80 text-emerald-900 dark:text-emerald-200`
-- **Flowchart Arrows:** `text-sky-600 dark:text-sky-400 font-black text-2xl`
-
----
-
-## 🛠️ Essential Content Elements
-
-### 1. Real-World Analogy with Modern Nuance
-- Use accessible analogies (e.g., padlocks, postcards, briefcases, hotel keycards).
-- **Always provide a modern technical disclaimer:** Clarify how modern protocols (e.g., TLS 1.3 ECDHE vs RSA key transport) evolve beyond the simplified analogy.
-
-### 2. 🚨 5 Fatal Misconceptions Callout
-Include a 2-column responsive grid dispelling common production myths with clear **Reality** explanations.
-
-### 3. Key-to-Deployment Pipeline
-Provide an ASCII or visual flow from local generation ➔ package request ➔ verification & signing ➔ deployment on Nginx / Kubernetes Ingress / OpenShift Routes.
-
-### 4. Hands-On OpenSSL / CLI Toolkit
-- Always show modern, algorithm-independent commands (e.g., SHA-256 public key digests instead of legacy MD5 modulus checks).
-- Always include mandatory modern parameters (e.g., `-addext "subjectAltName=..."`).
-- Show sample ASCII file representations (`BEGIN EC PRIVATE KEY`, `BEGIN CERTIFICATE REQUEST`).
-
-### 5. Strategic Internal Linking
-Link to related Gcloudcafe articles (e.g., [EX280 OpenShift Administrator Series](/blog/ex280-tips-part2/), [kubectl Speed Cheat Sheet](/blog/kubectl-oc-cli-speed-cheat-sheet/)) to strengthen topical search clusters.
-
----
-
-## 🚀 Images & Asset Workflow
-
-1. Generate or prepare cover image (16:9 ratio, 1200x675).
-2. Save image to both `assets/images/[name].jpg` and `static/images/[name].jpg`.
-3. In templates, use Hugo's native image partial:
-   ```html
-   {{ partial "image" (dict "Src" . "Context" $page "Alt" $page.Title "Class" "w-full h-full object-cover" "Loading" "eager") }}
-   ```
+1. **Direct Opening (3–5 lines)**: Name the real engineering problem and what architectural decision or workflow this part solves.
+2. **Core Mental Model + 1 Readable Mermaid Diagram**: Establish boundaries, components, and data/control flow before touching implementation.
+3. **Architecture & Decision Trade-Offs (2–4 Focused Sections)**: Crisp tables, key failure modes, and design rules.
+4. **Downloadable Implementation Artifacts (`{{< arch-code >}}`)**: Placed right after the architectural section they implement (collapsed by default, non-wrapped, 1-click downloadable).
+5. **Operational Failure Modes / Triage Table**: Exact errors → root causes → fixes.
+6. **Crisp Series Bridge**: 2–3 lines pointing cleanly to the next part.
