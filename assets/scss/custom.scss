@@ -4015,6 +4015,46 @@ table {
   display: none;
 }
 
+/* Medium-Style Clean Underline Topic Tabs on Homepage */
+.medium-topic-tabs .pulse-filter-chip {
+  background: transparent !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  box-shadow: none !important;
+  padding: 0.45rem 0.6rem 0.7rem !important;
+  font-size: 0.8125rem !important;
+  color: #64748b !important;
+  transition: color 0.15s ease, border-color 0.15s ease !important;
+
+  &:hover {
+    color: #0f172a !important;
+    background: transparent !important;
+  }
+
+  &.is-active {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+    border-bottom-color: #0284c7 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+:root.dark .medium-topic-tabs .pulse-filter-chip,
+.dark .medium-topic-tabs .pulse-filter-chip {
+  color: #94a3b8 !important;
+
+  &:hover {
+    color: #f8fafc !important;
+  }
+
+  &.is-active {
+    color: #f8fafc !important;
+    border-bottom-color: #38bdf8 !important;
+  }
+}
+
 /* Accessible syntax contrast: ensure comments meet WCAG AA 4.5:1 on dark code backgrounds in both light and dark themes */
 .highlight span[style*="color:#75715e"],
 .code-block-wrapper pre span[style*="color:#75715e"],

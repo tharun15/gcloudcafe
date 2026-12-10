@@ -154,9 +154,9 @@
 
         {{ $image:= .Params.image }}
         {{ if $image }}
-          <div class="overflow-hidden rounded-2xl shadow-sm bg-slate-100 dark:bg-slate-900/60 flex items-center justify-center p-1.5 sm:p-3 border border-border/40 dark:border-darkmode-border/40">
-            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "w-full h-auto max-h-[500px] object-contain rounded-xl" "FetchPriority" "high" "Loading" "eager") }}
-          </div>
+          <figure class="mx-auto max-w-[600px] overflow-hidden rounded-xl border border-slate-200/75 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900">
+            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "w-full h-auto max-h-[360px] object-contain block" "FetchPriority" "high" "Loading" "eager") }}
+          </figure>
         {{ else }}
           <div class="blog-fallback-media min-h-[220px] sm:min-h-[260px] rounded-2xl">
             <span class="blog-badge">
