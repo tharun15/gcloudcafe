@@ -1,4 +1,10 @@
-const { createSmartFallbackHook, executePulseHousekeeping, scorePulseCandidate } = require('./auto-publish-cloud-pulse.js');
+const {
+  createSmartFallbackHook,
+  executePulseHousekeeping,
+  scorePulseCandidate,
+  normalizePulseUrl,
+  normalizePulseTitle
+} = require('./auto-publish-cloud-pulse.js');
 /**
  * Autonomous Cloud Pulse Newsroom Scraper & Gemini AI Synthesizer
  * 
@@ -121,7 +127,7 @@ function parseItems(xmlText, feed) {
 
 async function getExistingPulseUrls() {
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/cloud_pulses?select=title,link_url&limit=100`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/cloud_pulses?select=title,link_url&order=created_at.desc&limit=500`, {
       headers: {
         "apikey": SUPABASE_KEY,
         "Authorization": `Bearer ${SUPABASE_KEY}`
@@ -131,8 +137,10 @@ async function getExistingPulseUrls() {
       const data = await res.json();
       const set = new Set();
       data.forEach(item => {
-        if (item.link_url) set.add(item.link_url.trim().toLowerCase());
-        if (item.title) set.add(item.title.trim().toLowerCase());
+        const uk = normalizePulseUrl(item.link_url);
+        const tk = normalizePulseTitle(item.title);
+        if (uk) set.add(uk);
+        if (tk) set.add(tk);
       });
       return set;
     }
@@ -273,14 +281,16 @@ async function runScraper() {
   const seenInBatch = new Set();
 
   for (const item of rawCandidates) {
-    const linkKey = item.link ? item.link.trim().toLowerCase() : "";
-    const titleKey = item.title.trim().toLowerCase();
+    const linkKey = normalizePulseUrl(item.link);
+    const titleKey = normalizePulseTitle(item.title);
 
     if (linkKey && existingPulses.has(linkKey)) continue;
-    if (existingPulses.has(titleKey)) continue;
-    if (seenInBatch.has(titleKey)) continue;
+    if (titleKey && existingPulses.has(titleKey)) continue;
+    if (linkKey && seenInBatch.has(linkKey)) continue;
+    if (titleKey && seenInBatch.has(titleKey)) continue;
 
-    seenInBatch.add(titleKey);
+    if (linkKey) seenInBatch.add(linkKey);
+    if (titleKey) seenInBatch.add(titleKey);
     toProcess.push(item);
   }
 

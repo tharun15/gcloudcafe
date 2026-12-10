@@ -164,7 +164,61 @@ const DEFAULT_AGING_TRACTION_DAYS = 28;
 const DEFAULT_STALE_PENDING_DAYS = 14;
 
 /**
- * Evaluates active approved and pending pulses for engagement, freshness, and cohort limits.
+ * Normalizes a pulse URL by removing tracking query strings, hashes, and trailing slashes.
+ */
+function normalizePulseUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  try {
+    const u = new URL(rawUrl.trim());
+    return (u.origin + u.pathname).replace(/\/+$/, '').toLowerCase();
+  } catch (e) {
+    return rawUrl.trim().split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+  }
+}
+
+/**
+ * Normalizes a pulse title for duplicate detection (case, punctuation, and whitespace insensitive).
+ */
+function normalizePulseTitle(rawTitle) {
+  if (!rawTitle || typeof rawTitle !== 'string') return '';
+  return rawTitle
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Deduplicates an array of pulses by normalized link_url or normalized title,
+ * preserving the first (highest priority / newest) copy of each story.
+ */
+function deduplicatePulses(pulses = []) {
+  const seenUrls = new Set();
+  const seenTitles = new Set();
+  const unique = [];
+  const duplicates = [];
+
+  for (const p of (pulses || [])) {
+    if (!p) continue;
+    const urlKey = normalizePulseUrl(p.link_url || p.url || p.source_url);
+    const titleKey = normalizePulseTitle(p.title);
+
+    const isDup = (urlKey && seenUrls.has(urlKey)) || (titleKey && seenTitles.has(titleKey));
+    if (isDup) {
+      duplicates.push(p);
+      continue;
+    }
+
+    if (urlKey) seenUrls.add(urlKey);
+    if (titleKey) seenTitles.add(titleKey);
+    unique.push(p);
+  }
+
+  return { unique, duplicates };
+}
+
+/**
+ * Evaluates active approved and pending pulses for engagement, freshness, duplicates, and cohort limits.
  * Pure deterministic logic - 0 AI API usage.
  */
 function evaluatePulseHousekeeping(approvedPulses = [], pendingPulses = [], options = {}) {
@@ -183,11 +237,45 @@ function evaluatePulseHousekeeping(approvedPulses = [], pendingPulses = [], opti
     low_traction: 0,
     stale_aging: 0,
     capacity_overflow: 0,
-    stale_pending: 0
+    stale_pending: 0,
+    duplicates: 0
   };
 
-  // 1. Evaluate pending queue for stale unreviewed items
+  // Track unique approved stories (highest score / newest wins) so duplicates are pruned cleanly
+  const approvedSortedNewest = (approvedPulses || []).slice().sort((a, b) => {
+    const scoreA = typeof a.score === 'number' ? a.score : ((a.upvotes || 0) - (a.downvotes || 0));
+    const scoreB = typeof b.score === 'number' ? b.score : ((b.upvotes || 0) - (b.downvotes || 0));
+    if (scoreB !== scoreA) return scoreB - scoreA;
+    return new Date(b.created_at || b.updated_at || 0) - new Date(a.created_at || a.updated_at || 0);
+  });
+
+  const { unique: uniqueApproved, duplicates: dupApproved } = deduplicatePulses(approvedSortedNewest);
+  dupApproved.forEach(p => {
+    approvedToPrune.push({ ...p, pruneReason: 'duplicate' });
+    stats.duplicates++;
+  });
+
+  const approvedUrlKeys = new Set(uniqueApproved.map(p => normalizePulseUrl(p.link_url || p.url || p.source_url)).filter(Boolean));
+  const approvedTitleKeys = new Set(uniqueApproved.map(p => normalizePulseTitle(p.title)).filter(Boolean));
+  const seenPendingUrls = new Set();
+  const seenPendingTitles = new Set();
+
+  // 1. Evaluate pending queue for duplicates and stale unreviewed items
   (pendingPulses || []).forEach(p => {
+    const urlKey = normalizePulseUrl(p.link_url || p.url || p.source_url);
+    const titleKey = normalizePulseTitle(p.title);
+    const isDupOfApproved = (urlKey && approvedUrlKeys.has(urlKey)) || (titleKey && approvedTitleKeys.has(titleKey));
+    const isDupOfPending = (urlKey && seenPendingUrls.has(urlKey)) || (titleKey && seenPendingTitles.has(titleKey));
+
+    if (isDupOfApproved || isDupOfPending) {
+      pendingToPrune.push({ ...p, pruneReason: 'duplicate' });
+      stats.duplicates++;
+      return;
+    }
+
+    if (urlKey) seenPendingUrls.add(urlKey);
+    if (titleKey) seenPendingTitles.add(titleKey);
+
     const createdTime = new Date(p.created_at || p.updated_at || now).getTime();
     const ageDays = (now - createdTime) / msInDay;
     if (ageDays >= stalePendingDays) {
@@ -196,10 +284,10 @@ function evaluatePulseHousekeeping(approvedPulses = [], pendingPulses = [], opti
     }
   });
 
-  // 2. Evaluate approved pulses for engagement and age
+  // 2. Evaluate unique approved pulses for engagement and age
   const retainedCandidates = [];
 
-  (approvedPulses || []).forEach(p => {
+  uniqueApproved.forEach(p => {
     const createdTime = new Date(p.created_at || now).getTime();
     const ageDays = (now - createdTime) / msInDay;
     const upvotes = typeof p.upvotes === 'number' ? p.upvotes : 0;
@@ -458,8 +546,25 @@ async function runAutoPublisher(options = {}) {
     };
   }
 
-  // 3. Select highest-impact candidate & strictly validate / enforce analogy format
-  const candidate = selectBestPendingCandidate(pendingPulses);
+  // 3. Filter out any pending candidates that already exist in approvedPulses before selecting
+  const existingUrls = new Set(approvedPulses.map(p => normalizePulseUrl(p.link_url || p.url || p.source_url)).filter(Boolean));
+  const existingTitles = new Set(approvedPulses.map(p => normalizePulseTitle(p.title)).filter(Boolean));
+  const freshPending = pendingPulses.filter(p => {
+    const uk = normalizePulseUrl(p.link_url || p.url || p.source_url);
+    const tk = normalizePulseTitle(p.title);
+    return !(uk && existingUrls.has(uk)) && !(tk && existingTitles.has(tk));
+  });
+
+  if (freshPending.length === 0) {
+    console.log("? All pending candidates duplicate already-approved pulses. Skipping auto-publish.");
+    return {
+      autoPublished: false,
+      reason: "only_duplicate_candidates"
+    };
+  }
+
+  // Select highest-impact non-duplicate candidate & strictly validate / enforce analogy format
+  const candidate = selectBestPendingCandidate(freshPending);
   console.log(`\n?? Selected candidate for auto-publishing: "${candidate.title}" (ID: ${candidate.id}, relevance score: ${scorePulseCandidate(candidate)})`);
 
   const analogyResult = validateAndEnforceAnalogy(candidate.title, candidate.content);
@@ -510,7 +615,8 @@ async function runAutoPublisher(options = {}) {
           const raw = fs.readFileSync(localPath, 'utf8');
           const localData = JSON.parse(raw);
           const updatedCandidate = { ...candidate, ...updatePayload };
-          const newArray = [updatedCandidate].concat(localData.filter(p => p.id !== candidate.id)).slice(0, DEFAULT_MAX_ACTIVE_PULSES);
+          const merged = [updatedCandidate].concat(localData.filter(p => p.id !== candidate.id));
+          const newArray = deduplicatePulses(merged).unique.slice(0, DEFAULT_MAX_ACTIVE_PULSES);
           fs.writeFileSync(localPath, JSON.stringify(newArray, null, 2));
           console.log("? Synchronized local data/cloud_pulse.json fallback cache.");
         }
@@ -539,6 +645,9 @@ if (require.main === module) {
 }
 
 module.exports = {
+  normalizePulseUrl,
+  normalizePulseTitle,
+  deduplicatePulses,
   evaluatePulseHousekeeping,
   executePulseHousekeeping,
   scorePulseCandidate,

@@ -2157,6 +2157,24 @@
       });
     }
 
+    function deduplicateClientPulses(list) {
+      if (!Array.isArray(list)) return [];
+      var seenUrls = Object.create(null);
+      var seenTitles = Object.create(null);
+      return list.filter(function (item) {
+        if (!item) return false;
+        var rawUrl = (item.link_url || item.url || item.source_url || "").trim();
+        var urlKey = rawUrl ? rawUrl.split(/[?#]/)[0].replace(/\/+$/, "").toLowerCase() : "";
+        var titleKey = (item.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+        if ((urlKey && seenUrls[urlKey]) || (titleKey && seenTitles[titleKey])) {
+          return false;
+        }
+        if (urlKey) seenUrls[urlKey] = true;
+        if (titleKey) seenTitles[titleKey] = true;
+        return true;
+      });
+    }
+
     function fetchPulses() {
       setupProviderChips();
       setupDomainChips();
@@ -2177,12 +2195,12 @@
       .then(function (res) { return res.json(); })
       .then(function (data) {
         if (Array.isArray(data) && data.length > 0) {
-          allLoadedPulses = data;
+          allLoadedPulses = deduplicateClientPulses(data);
           filterAndRenderPulses();
         } else if (supabase) {
           supabase.from("cloud_pulses").select("*").eq("status", "approved").order("created_at", { ascending: false }).limit(50).then(function(sRes) {
             if (sRes && Array.isArray(sRes.data) && sRes.data.length > 0) {
-              allLoadedPulses = sRes.data;
+              allLoadedPulses = deduplicateClientPulses(sRes.data);
               filterAndRenderPulses();
             } else {
               renderPulses([]);
@@ -2199,7 +2217,7 @@
         if (supabase) {
           supabase.from("cloud_pulses").select("*").eq("status", "approved").order("created_at", { ascending: false }).limit(50).then(function(sRes) {
             if (sRes && sRes.data && sRes.data.length > 0) {
-              allLoadedPulses = sRes.data;
+              allLoadedPulses = deduplicateClientPulses(sRes.data);
               filterAndRenderPulses();
             } else {
               renderPulses([]);
@@ -3007,6 +3025,18 @@
     .then(function(res) { return res.json(); })
     .then(function(data) {
       if (!Array.isArray(data) || data.length === 0) return;
+
+      var seenTickerUrls = Object.create(null);
+      var seenTickerTitles = Object.create(null);
+      data = data.filter(function(item) {
+        if (!item) return false;
+        var u = (item.link_url || item.url || "").trim().split(/[?#]/)[0].replace(/\/+$/, "").toLowerCase();
+        var t = (item.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+        if ((u && seenTickerUrls[u]) || (t && seenTickerTitles[t])) return false;
+        if (u) seenTickerUrls[u] = true;
+        if (t) seenTickerTitles[t] = true;
+        return true;
+      });
 
       var sorted = sortCohortByScore(data).slice(0, 10);
       var readMap = getReadPulseMap();

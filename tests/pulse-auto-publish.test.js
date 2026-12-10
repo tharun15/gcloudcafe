@@ -377,3 +377,56 @@ describe('Cloud Pulse Candidate Relevance Scoring', () => {
     expect(best.id).toBe('k8s-1');
   });
 });
+
+describe('Cloud Pulse Duplicate Detection & Pruning', () => {
+  const { deduplicatePulses } = require('../scripts/auto-publish-cloud-pulse.js');
+
+  it('prunes duplicate approved pulses by normalized title or normalized URL (ignoring UTM params)', () => {
+    const refTime = new Date('2026-12-10T12:00:00Z').getTime();
+    const approved = [
+      {
+        id: 'lustre-newest',
+        title: 'How GKE customers use Managed Lustre to keep accelerators busy',
+        link_url: 'https://cloud.google.com/blog/lustre/',
+        score: 2,
+        created_at: '2026-12-08T10:00:00Z'
+      },
+      {
+        id: 'lustre-dup-title',
+        title: 'How GKE customers use Managed Lustre to keep accelerators busy!',
+        link_url: 'https://cloud.google.com/blog/lustre?utm_source=rss',
+        score: 1,
+        created_at: '2026-12-06T10:00:00Z'
+      },
+      {
+        id: 'unique-k8s',
+        title: 'Kubernetes Schedules Kube-Proxy IPVS Backend Removal',
+        link_url: 'https://kubernetes.io/blog/ipvs-removal',
+        score: 1,
+        created_at: '2026-12-08T09:00:00Z'
+      }
+    ];
+    const pending = [
+      {
+        id: 'pend-dup-of-approved',
+        title: 'How GKE customers use Managed Lustre to keep accelerators busy',
+        link_url: 'https://cloud.google.com/blog/lustre',
+        created_at: '2026-12-09T10:00:00Z'
+      }
+    ];
+
+    const result = evaluatePulseHousekeeping(approved, pending, { now: refTime });
+    expect(result.retainedApproved.map(p => p.id)).toEqual(['lustre-newest', 'unique-k8s']);
+    expect(result.approvedToPrune.map(p => p.id)).toContain('lustre-dup-title');
+    expect(result.pendingToPrune.map(p => p.id)).toContain('pend-dup-of-approved');
+    expect(result.stats.duplicates).toBe(2);
+  });
+
+  it('deduplicates static data/cloud_pulse.json without losing unique stories', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/cloud_pulse.json'), 'utf8'));
+    const { duplicates } = deduplicatePulses(data);
+    expect(duplicates.length).toBe(0);
+  });
+});
