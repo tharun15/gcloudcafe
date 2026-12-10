@@ -499,6 +499,14 @@
         await mermaid.run({
           querySelector: '.mermaid:not([data-processed="true"])'
         });
+        document.querySelectorAll('.mermaid svg').forEach(function (svg) {
+          var vb = svg.viewBox && svg.viewBox.baseVal;
+          if (vb && vb.width > 0) {
+            svg.style.width = Math.ceil(vb.width) + 'px';
+            svg.style.maxWidth = '100%';
+            svg.style.height = 'auto';
+          }
+        });
         document.querySelectorAll('.mermaid-skeleton').forEach(el => el.remove());
       } catch (e) {
         console.error('Mermaid render error:', e);

@@ -3715,8 +3715,7 @@ table {
   visibility: visible !important;
 }
 .mermaid svg {
-  max-width: 100% !important;
-  width: auto !important;
+  max-width: 100%;
   height: auto !important;
   display: block;
   margin: 0 auto;
