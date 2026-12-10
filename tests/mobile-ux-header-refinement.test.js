@@ -107,4 +107,49 @@ describe('Mobile View & Header Refinement Suite', () => {
       expect(heroHtml).not.toContain('TRENDING DEEP DIVES');
     });
   });
+
+  describe('6. Blog Post Mobile Compatibility & Reflow Safeguards', () => {
+    const singleHtml = fs.readFileSync(path.join(rootDir, 'layouts/blog/single.html'), 'utf8');
+    const playlistHtml = fs.readFileSync(path.join(rootDir, 'layouts/partials/components/series-playlist.html'), 'utf8');
+    const archScripts = fs.readFileSync(path.join(rootDir, 'layouts/partials/arch-content-scripts.html'), 'utf8');
+    const archCodeHtml = fs.readFileSync(path.join(rootDir, 'layouts/shortcodes/arch-code.html'), 'utf8');
+    const customScss = fs.readFileSync(path.join(rootDir, 'assets/scss/custom.scss'), 'utf8');
+    const dynamicScss = fs.readFileSync(path.join(rootDir, 'assets/scss/dynamic-enhancements.scss'), 'utf8');
+
+    it('collapses mobile TOC and series playlist by default to bring paragraph 1 above the fold faster', () => {
+      expect(singleHtml).toContain('"Collapsed" true');
+      expect(playlistHtml).toContain('data-desktop-open="true"');
+      expect(playlistHtml).not.toContain('<details class="series-playlist-details group" open>');
+    });
+
+    it('prevents mid-phrase wrapping and false Complete Track badges on single-part series kickers', () => {
+      expect(singleHtml).toContain('gt $totalSeriesParts 1');
+      expect(singleHtml).toContain('rounded-xl sm:rounded-full');
+    });
+
+    it('wraps blog tables in accessible keyboard-scrollable regions without breaking words mid-letter', () => {
+      expect(archScripts).toContain('table-scroll-wrapper');
+      expect(archScripts).toContain("scroller.setAttribute('tabindex', '0')");
+      expect(archScripts).toContain("scroller.setAttribute('role', 'region')");
+      expect(customScss).toContain('.article-table-shell');
+      expect(customScss).toContain('word-break: normal !important;');
+    });
+
+    it('preserves legible pannable Mermaid diagrams on mobile and removes dead min-height after render', () => {
+      expect(archScripts).toContain('is-pannable');
+      expect(archScripts).toContain('is-rendered');
+      expect(customScss).toContain('.mermaid-wrapper.is-rendered');
+    });
+
+    it('hides the floating circular progress ring below 1024px so mobile text and diagrams stay unobstructed', () => {
+      expect(dynamicScss).toContain('@media (max-width: 1023px)');
+      expect(dynamicScss).toContain('#reading-ring-wrapper');
+      expect(dynamicScss).toContain('display: none !important;');
+    });
+
+    it('uses mobile-compact arch-code drawers and accessible light/dark code comment contrast', () => {
+      expect(archCodeHtml).toContain('<span class="sm:hidden">Save</span>');
+      expect(customScss).toContain('.arch-code-body pre span[style*="color:#75715e"]');
+    });
+  });
 });

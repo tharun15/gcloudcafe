@@ -58,18 +58,60 @@
         await mermaid.run({
           querySelector: '.mermaid:not([data-processed="true"])'
         });
-        document.querySelectorAll('.mermaid svg').forEach(function (svg) {
-          var vb = svg.viewBox && svg.viewBox.baseVal;
-          if (vb && vb.width > 0) {
-            svg.style.width = Math.ceil(vb.width) + 'px';
-            svg.style.maxWidth = '100%';
-            svg.style.height = 'auto';
-          }
+
+        function applyResponsiveMermaidSizing() {
+          document.querySelectorAll('.mermaid').forEach(function (container) {
+            var svg = container.querySelector('svg');
+            var wrapper = container.closest('.mermaid-wrapper');
+            var hint = wrapper ? wrapper.querySelector('.mermaid-scroll-hint') : null;
+            if (!svg) return;
+            var vb = svg.viewBox && svg.viewBox.baseVal;
+            if (wrapper) wrapper.classList.add('is-rendered');
+            if (vb && vb.width > 0) {
+              var natW = Math.ceil(vb.width);
+              var boxW = container.clientWidth || (wrapper ? wrapper.clientWidth - 24 : 320);
+              var isCompactViewport = window.innerWidth < 640;
+              if (isCompactViewport && natW > boxW * 1.15) {
+                var targetW = Math.max(boxW, Math.min(natW, Math.round(natW * 0.85)));
+                svg.style.width = targetW + 'px';
+                svg.style.minWidth = targetW + 'px';
+                svg.style.maxWidth = 'none';
+                svg.style.height = 'auto';
+                svg.style.margin = '0';
+                container.classList.add('is-pannable');
+                container.setAttribute('tabindex', '0');
+                if (hint) {
+                  hint.classList.remove('hidden');
+                  hint.classList.add('flex');
+                }
+              } else {
+                svg.style.width = natW + 'px';
+                svg.style.minWidth = '';
+                svg.style.maxWidth = '100%';
+                svg.style.height = 'auto';
+                svg.style.margin = '0 auto';
+                container.classList.remove('is-pannable');
+                container.removeAttribute('tabindex');
+                if (hint) {
+                  hint.classList.add('hidden');
+                  hint.classList.remove('flex');
+                }
+              }
+            }
+          });
+        }
+
+        applyResponsiveMermaidSizing();
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(applyResponsiveMermaidSizing, 150);
         });
         document.querySelectorAll('.mermaid-skeleton').forEach(el => el.remove());
       } catch (e) {
         console.error('Mermaid render error:', e);
         document.querySelectorAll('.mermaid-skeleton').forEach(el => el.remove());
+        document.querySelectorAll('.mermaid-wrapper').forEach(el => el.classList.add('is-rendered'));
         document.querySelectorAll('.mermaid').forEach(el => {
           el.style.opacity = '1';
           el.style.visibility = 'visible';
@@ -85,6 +127,72 @@
   })();
 </script>
 {{ end }}
+
+<script>
+  (function () {
+    function enhanceBlogMobileUX() {
+      // 1. Auto-expand Series Playlist on desktop while keeping mobile compact
+      if (window.innerWidth >= 768) {
+        document.querySelectorAll('details.series-playlist-details[data-desktop-open="true"]').forEach(function (d) {
+          d.open = true;
+        });
+      }
+
+      // 2. Wrap article tables in accessible keyboard-scrollable containers with swipe hint on narrow screens
+      var tables = document.querySelectorAll('.blog-article-content table');
+      tables.forEach(function (table, idx) {
+        if (table.closest('.table-scroll-wrapper')) return;
+        var outer = document.createElement('div');
+        outer.className = 'article-table-shell my-6 sm:my-7';
+
+        var scroller = document.createElement('div');
+        scroller.className = 'table-scroll-wrapper';
+        scroller.setAttribute('tabindex', '0');
+        scroller.setAttribute('role', 'region');
+        var captionEl = table.querySelector('caption');
+        var headingEl = table.previousElementSibling;
+        var label = captionEl
+          ? captionEl.textContent.trim()
+          : (headingEl && /^H[2-4]$/.test(headingEl.tagName)
+              ? headingEl.textContent.trim() + ' comparison table'
+              : 'Scrollable comparison table ' + (idx + 1));
+        scroller.setAttribute('aria-label', label);
+
+        var hint = document.createElement('div');
+        hint.className = 'table-scroll-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.innerHTML = '<i class="fa-solid fa-arrows-left-right text-[10px] text-sky-500"></i><span>Swipe table horizontally</span>';
+
+        table.parentNode.insertBefore(outer, table);
+        scroller.appendChild(table);
+        outer.appendChild(scroller);
+        outer.appendChild(hint);
+      });
+
+      function updateTableScrollHints() {
+        document.querySelectorAll('.article-table-shell').forEach(function (shell) {
+          var scroller = shell.querySelector('.table-scroll-wrapper');
+          if (!scroller) return;
+          var overflows = scroller.scrollWidth > scroller.clientWidth + 4;
+          shell.classList.toggle('is-scrollable', overflows);
+        });
+      }
+
+      updateTableScrollHints();
+      var tblTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(tblTimer);
+        tblTimer = setTimeout(updateTableScrollHints, 150);
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', enhanceBlogMobileUX);
+    } else {
+      enhanceBlogMobileUX();
+    }
+  })();
+</script>
 
 {{ if (findRE "arch-code" .RawContent) }}
 <script>

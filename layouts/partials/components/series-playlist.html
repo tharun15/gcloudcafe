@@ -16,8 +16,8 @@
     
     {{ $percent := math.Round (mul (div (float $currentPartIndex) (float $totalParts)) 100) }}
 
-    <div class="series-playlist-widget mb-10 border border-slate-200 dark:border-slate-800 rounded-xl sm:rounded-2xl p-6 bg-white dark:bg-[#0c1220] shadow-sm" aria-label="Series Playlist">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+    <div class="series-playlist-widget mb-8 sm:mb-10 border border-slate-200 dark:border-slate-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 bg-white dark:bg-[#0c1220] shadow-sm" aria-label="Series Playlist">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 mb-3.5 sm:mb-4 pb-3.5 sm:pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div class="flex items-center gap-2 mb-1.5">
             <span class="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded" style="background-color: #ede9fe; color: #6b21a8;">
@@ -33,7 +33,7 @@
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
-          <div class="w-32 sm:w-44">
+          <div class="w-full sm:w-44">
             <div class="flex justify-between font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
               <span>Progress</span>
               <span>{{ $percent }}%</span>
@@ -45,36 +45,45 @@
         </div>
       </div>
 
-      {{/* Playlist List Drawer */}}
-      <details class="series-playlist-details group" open>
-        <summary class="flex items-center justify-between font-mono text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 cursor-pointer select-none py-1">
-          <span><i class="fa-solid fa-list-ol mr-1.5 text-sky-600 dark:text-sky-400"></i> Track Playlist ({{ $totalParts }} Parts)</span>
-          <span class="transition-transform group-open:rotate-180"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+      {{/* Playlist List Drawer — collapsed by default on mobile to cut vertical chrome before paragraph 1; expanded on md+ via script */}}
+      <details class="series-playlist-details group" data-desktop-open="true">
+        <summary class="flex items-center justify-between gap-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 cursor-pointer select-none py-1.5">
+          <span><i class="fa-solid fa-list-ol mr-1.5 text-sky-600 dark:text-sky-400" aria-hidden="true"></i> Track Playlist ({{ $totalParts }} Parts)</span>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-normal normal-case text-slate-400">
+            <span class="group-open:hidden">Show</span>
+            <span class="hidden group-open:inline">Hide</span>
+            <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180" aria-hidden="true"></i>
+          </span>
         </summary>
         
         <div class="mt-3 space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
           {{ range $idx, $p := $sortedSeries }}
             {{ $partNum := add $idx 1 }}
             {{ $isCurrent := eq $p.Permalink $currentPage.Permalink }}
+            {{ $cleanItemTitle := $p.Title }}
+            {{ $cleanItemTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $cleanItemTitle }}
+            {{ $cleanItemTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $cleanItemTitle }}
+            {{ $cleanItemTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers):\s*` "" $cleanItemTitle }}
+            {{ if eq (trim $cleanItemTitle " ") "" }}{{ $cleanItemTitle = $p.Title }}{{ end }}
             
             <a href="{{ $p.RelPermalink }}" 
-               class="flex items-center justify-between p-3 rounded-lg text-xs transition-all no-underline {{ if $isCurrent }}bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shadow-xs border border-slate-900 dark:border-white{{ else }}bg-slate-50 dark:bg-slate-900/60 hover:border-slate-400 dark:hover:border-slate-700 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200{{ end }}">
-              <div class="flex items-center gap-3 min-w-0 pr-2">
+               class="flex items-center justify-between gap-2.5 p-3 rounded-lg text-xs transition-all no-underline {{ if $isCurrent }}bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shadow-sm border border-slate-900 dark:border-white{{ else }}bg-slate-50 dark:bg-slate-900/60 hover:border-slate-400 dark:hover:border-slate-700 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200{{ end }}">
+              <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <span class="w-5 h-5 rounded flex items-center justify-center font-mono text-[10px] font-bold shrink-0 {{ if $isCurrent }}bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-900{{ else }}bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300{{ end }}">
                   {{ $partNum }}
                 </span>
-                <span class="truncate font-medium {{ if $isCurrent }}text-white dark:text-slate-900 font-bold{{ else }}text-slate-800 dark:text-slate-200{{ end }}">
-                  {{ $p.Title }}
+                <span class="line-clamp-2 sm:truncate font-medium leading-snug {{ if $isCurrent }}text-white dark:text-slate-900 font-bold{{ else }}text-slate-800 dark:text-slate-200{{ end }}">
+                  {{ $cleanItemTitle }}
                 </span>
               </div>
 
-              <div class="shrink-0 flex items-center gap-1 font-mono text-[10px]">
+              <div class="shrink-0 flex items-center gap-1 font-mono text-[10px] whitespace-nowrap">
                 {{ if $isCurrent }}
                   <span class="px-2 py-0.5 rounded bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-900 font-bold">CURRENT</span>
                 {{ else if lt $partNum $currentPartIndex }}
-                  <span class="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1"><i class="fa-solid fa-check-circle"></i> READ</span>
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1"><i class="fa-solid fa-check-circle" aria-hidden="true"></i> READ</span>
                 {{ else }}
-                  <span class="text-slate-400"><i class="fa-regular fa-clock"></i> {{ $p.ReadingTime }} min</span>
+                  <span class="text-slate-400"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ $p.ReadingTime }}m</span>
                 {{ end }}
               </div>
             </a>

@@ -1,6 +1,6 @@
 {{ $isIt := eq site.Language.Lang "it" }}
-<aside class="blog-newsletter-card my-10 p-6 sm:p-8 rounded-3xl border border-primary/20 bg-linear-to-br from-primary/5 via-theme-light to-theme-light dark:from-primary/10 dark:via-darkmode-theme-light dark:to-darkmode-theme-light shadow-sm" aria-label="{{ if $isIt }}Iscrizione Newsletter{{ else }}Newsletter Subscription{{ end }}">
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<aside class="blog-newsletter-card my-8 sm:my-10 p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/5 via-theme-light to-theme-light dark:from-primary/10 dark:via-darkmode-theme-light dark:to-darkmode-theme-light shadow-sm" aria-label="{{ if $isIt }}Iscrizione Newsletter{{ else }}Newsletter Subscription{{ end }}">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
     <div class="max-w-xl">
       <h3 class="text-lg sm:text-xl font-bold text-dark dark:text-darkmode-dark tracking-tight mb-1">
         {{ if $isIt }}
@@ -31,7 +31,7 @@
           />
           <button
             type="submit"
-            class="btn-primary rounded-xl px-5 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer shadow-xs shrink-0">
+            class="btn-primary rounded-xl px-5 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer shadow-sm shrink-0">
             {{ if $isIt }}Iscriviti{{ else }}Subscribe{{ end }}
           </button>
         </div>
