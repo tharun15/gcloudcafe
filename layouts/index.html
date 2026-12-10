@@ -312,8 +312,8 @@
           </article>
         {{ end }}
 
-        <!-- Hybrid Airy 2-Column Editorial Grid (Borderless Cards + Sleek 2:1 Covers + Independent Heights) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 items-start pt-9 w-full" id="homepage-articles-feed">
+        <!-- Content-First 2-Column Editorial Grid (Compact Right Thumbnails + Rich Full-Width Summaries + Independent Heights) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-9 gap-y-8 items-start pt-8 w-full" id="homepage-articles-feed">
           {{ range $idx, $post := $gridPosts }}
             {{ $postCats := slice }}
             {{ range $post.Params.categories }}
@@ -338,7 +338,7 @@
               {{ $postCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $postCleanTitle }}
               {{ if eq (trim $postCleanTitle " ") "" }}{{ $postCleanTitle = $post.Title }}{{ end }}
             {{ end }}
-            {{ $teaser := $post.Params.description | default $post.Summary | plainify | truncate 130 }}
+            {{ $teaser := $post.Params.description | default $post.Summary | plainify | truncate 185 }}
 
             <div class="flex flex-col w-full min-w-0 {{ if ge $idx 6 }}opacity-0 translate-y-4 transition-all duration-500 ease-out{{ end }}"
                  data-article-card="true"
@@ -350,22 +350,9 @@
                  data-article-readingtime="{{ $post.ReadingTime }}"
                  data-categories="{{ delimit $postCats " " }}"
                  {{ if ge $idx 6 }}data-extra-article="true" style="display: none;"{{ end }}>
-              <article class="group w-full flex flex-col">
-                <!-- Sleek Compact 2:1 Cover Artwork (Zero Overlay Pills) -->
-                <a href="{{ $post.RelPermalink }}"
-                   class="pub-card-media relative block w-full aspect-[2/1] rounded-xl bg-slate-900 overflow-hidden border border-slate-200/60 dark:border-slate-800/80 mb-3.5 no-underline"
-                   aria-label="Read: {{ $postCleanTitle }}">
-                  {{ with $post.Params.image }}
-                    {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
-                  {{ else }}
-                    <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center font-mono text-xs text-sky-400">
-                      {{ $firstCat }}
-                    </div>
-                  {{ end }}
-                </a>
-
+              <article class="group w-full flex flex-col pb-7 border-b border-slate-200/70 dark:border-slate-800/75">
                 <!-- Quiet Topic + Read Time + Series Part Eyebrow & Bookmark -->
-                <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
                   <div class="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-[11.5px] font-mono text-slate-500 dark:text-slate-400 tabular-nums min-w-0">
                     <span class="font-semibold text-sky-700 dark:text-sky-400">{{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}</span>
                     <span class="text-slate-300 dark:text-slate-700">·</span>
@@ -390,21 +377,35 @@
                   </button>
                 </div>
 
-                <!-- Bold Editorial Headline -->
-                <h3 class="text-[17px] sm:text-[18.5px] font-bold text-slate-950 dark:text-white leading-[1.3] tracking-[-0.015em] line-clamp-2 mb-2 m-0" style="text-wrap: balance;">
-                  <a href="{{ $post.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                    {{ $postCleanTitle }}
-                  </a>
-                </h3>
+                <!-- Headline + Compact Right-Side Thumbnail (Reclaims Vertical Space for Engineering Content) -->
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <h3 class="flex-1 min-w-0 text-[16.5px] sm:text-[17.5px] font-bold text-slate-950 dark:text-white leading-[1.3] tracking-[-0.015em] line-clamp-3 m-0" style="text-wrap: balance;">
+                    <a href="{{ $post.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                      {{ $postCleanTitle }}
+                    </a>
+                  </h3>
 
-                <!-- Calm 2-Line Excerpt -->
-                <p class="text-[13.5px] sm:text-sm text-slate-600 dark:text-slate-400 leading-[1.6] line-clamp-2 mb-3.5 m-0">
+                  <a href="{{ $post.RelPermalink }}"
+                     class="pub-card-media relative block w-[96px] h-[62px] sm:w-[108px] sm:h-[68px] rounded-lg bg-slate-900 overflow-hidden border border-slate-200/60 dark:border-slate-800/80 shrink-0 mt-0.5 no-underline"
+                     aria-label="Read: {{ $postCleanTitle }}">
+                    {{ with $post.Params.image }}
+                      {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300" "Loading" "lazy") }}
+                    {{ else }}
+                      <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center font-mono text-[10px] text-sky-400">
+                        {{ $firstCat }}
+                      </div>
+                    {{ end }}
+                  </a>
+                </div>
+
+                <!-- Full-Width 3-Line Engineering Summary (Substance First) -->
+                <p class="text-[13.5px] text-slate-600 dark:text-slate-400 leading-[1.6] line-clamp-3 mb-3.5 m-0">
                   {{ $teaser }}
                 </p>
 
-                <!-- Quiet Hairline Footer: Expandable Inline Series Roadmap OR Standalone Link -->
+                <!-- Quiet Inline Series Roadmap OR Standalone Read Link -->
                 {{ if $seriesName }}
-                  <details class="pub-series-roadmap pt-3 border-t border-slate-100 dark:border-slate-800/80 overflow-hidden">
+                  <details class="pub-series-roadmap overflow-hidden">
                     <summary class="flex items-center justify-between gap-2 py-0.5 cursor-pointer select-none group/sr">
                       <span class="flex items-center gap-1.5 min-w-0">
                         <i class="fa-solid fa-layer-group text-[10px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
@@ -453,7 +454,7 @@
                     </div>
                   </details>
                 {{ else }}
-                  <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center">
+                  <div class="flex items-center">
                     <a href="{{ $post.RelPermalink }}"
                        class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 no-underline transition-colors">
                       <span>Read guide</span>
