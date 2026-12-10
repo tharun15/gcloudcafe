@@ -93,6 +93,13 @@
   }
 }
 
+/* Hide floating progress ring on mobile/tablet where top reading bar already indicates progress without overlapping prose */
+@media (max-width: 1023px) {
+  #reading-ring-wrapper {
+    display: none !important;
+  }
+}
+
 /* ── aria-live theme announcement ── */
 .a11y-announce {
   position: absolute;

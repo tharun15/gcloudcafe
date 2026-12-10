@@ -1,11 +1,15 @@
-<div class="mermaid-wrapper relative my-8 p-4 sm:p-6 bg-slate-50/80 dark:bg-[#091224] rounded-2xl border border-slate-200/80 dark:border-slate-800/90 overflow-x-auto text-center min-h-[160px]">
-  <div class="mermaid-skeleton absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-slate-400 dark:text-slate-500 bg-slate-100/60 dark:bg-slate-900/70 backdrop-blur-sm">
+<div class="mermaid-wrapper relative my-6 sm:my-8 p-3 sm:p-6 bg-slate-50/80 dark:bg-[#091224] rounded-2xl border border-slate-200/80 dark:border-slate-800/90 text-center">
+  <div class="mermaid-skeleton absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-slate-400 dark:text-slate-500 bg-slate-100/60 dark:bg-slate-900/70 backdrop-blur-sm rounded-2xl">
     <div class="flex items-center gap-2">
       <i class="fa-solid fa-diagram-project text-sky-500 animate-pulse" aria-hidden="true"></i>
       <span class="font-medium">Rendering architecture diagram...</span>
     </div>
   </div>
-  <div class="mermaid flex justify-center items-center w-full opacity-0">
+  <div class="mermaid w-full opacity-0" role="region" aria-label="Architecture diagram">
 {{ .Inner | safeHTML }}
+  </div>
+  <div class="mermaid-scroll-hint hidden items-center justify-center gap-1.5 pt-2.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 select-none" aria-hidden="true">
+    <i class="fa-solid fa-arrows-left-right text-[10px] text-sky-500"></i>
+    <span>Swipe diagram horizontally to explore</span>
   </div>
 </div>
