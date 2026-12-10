@@ -98,26 +98,6 @@
     "ageDays": 1.7356860416666666
   },
   {
-    "id": "5ef769b7-3cc9-4e50-936d-86d31d20bbe2",
-    "title": "How GKE customers use Managed Lustre to keep accelerators busy during AI training and inference",
-    "content": "🎯 What Changed: Google Cloud highlighted how integrating Managed Lustre with Google Kubernetes Engine delivers ultra-high-throughput parallel.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-12-07T06:19:22.80255+00:00",
-    "link_url": "https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-12-07T07:03:49.506+00:00",
-    "ageDays": 2.1702413078703704
-  },
-  {
     "id": "7c9d4a5b-c92f-4961-b0a2-89c3aeb77808",
     "title": "Aurora PostgreSQL Gets Database Branching",
     "content": "🎯 What Changed: Amazon Aurora PostgreSQL now supports database branching in preview, enabling isolated, copy-on-write database copies for developers and AI agents.\n💡 Engineering Impact: Teams can run parallel schema migrations and test changes against production data without blocking shared staging environments. Serverless compute scaling to zero and automated TTL cleanup optimize costs, while inherited IAM and encryption policies maintain strict enterprise security standards.",
@@ -136,26 +116,6 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-06T22:41:12.585+00:00",
     "ageDays": 2.8400996180555556
-  },
-  {
-    "id": "026a3b63-0c4b-49c1-a333-5eeeef96b1f5",
-    "title": "How GKE customers use Managed Lustre to keep accelerators busy during AI training and inference",
-    "content": "🎯 What Changed: Google Cloud has introduced native integration for Managed Lustre on Google Kubernetes Engine to accelerate data throughput.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-12-06T05:31:10.245585+00:00",
-    "link_url": "https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-12-06T12:59:53.618+00:00",
-    "ageDays": 3.203719976851852
   },
   {
     "id": "7a8c99ec-18b0-48aa-a020-26078054a066",
@@ -196,26 +156,6 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-06T01:32:20.516+00:00",
     "ageDays": 3.8465632291666667
-  },
-  {
-    "id": "a4e728a6-a68a-4fea-ba58-b85a573ecc03",
-    "title": "How GKE customers use Managed Lustre to keep accelerators busy during AI training and inference",
-    "content": "🎯 What Changed: Google Cloud has integrated Managed Service for Lustre with Google Kubernetes Engine to deliver high-throughput, low-.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-12-05T05:47:33.816642+00:00",
-    "link_url": "https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-12-05T06:47:03.742+00:00",
-    "ageDays": 4.192336053240741
   },
   {
     "id": "f4d7cc66-1c86-4073-ad81-25c8130d6615",
@@ -438,26 +378,6 @@
     "ageDays": 10.851367245370371
   },
   {
-    "id": "73e3a735-c813-4fb1-af87-9a6400694665",
-    "title": "How Sinch modernized its enterprise data warehouse from Snowflake to BigQuery to power AI",
-    "content": "🎯 What Changed: Global communications platform Sinch migrated its enterprise data warehouse from Snowflake to Google Cloud BigQuery to better.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-28T06:14:00.040228+00:00",
-    "link_url": "https://cloud.google.com/blog/products/data-analytics/how-sinch-migrated-from-snowflake-to-bigquery-to-power-ai/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-28T07:27:58.194+00:00",
-    "ageDays": 11.173976979166667
-  },
-  {
     "id": "12b6f8db-afb0-4951-b67b-f211130090b5",
     "title": "OpenShift AI + Odine MACE: Sovereign Telco Cloud Management",
     "content": "🎯 What Changed: Red Hat and Odine partnered to run Odine's MACE multiagent platform natively on Red Hat OpenShift, leveraging OpenShift AI for carrier-grade AI capabilities.\n💡 Engineering Impact: This integration offers telco service providers a unified, sovereign-by-design platform for managing cloud, AI, and digital infrastructure. It ensures MACE operates securely within the same trusted OpenShift environment as critical workloads, streamlining orchestration and governance.",
@@ -518,26 +438,6 @@
     "ageDays": 12.815048414351851
   },
   {
-    "id": "268efa5d-e299-441a-bb64-6606c508d297",
-    "title": "AWS Lambda now supports orchestrating MicroVMs with Lambda durable functions",
-    "content": "🎯 What Changed: AWS has released a developer preview extension that enables developers to orchestrate and manage the lifecycle of Lambda MicroVM.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#AWS",
-      "#CloudArchitecture",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-26T07:19:12.326343+00:00",
-    "link_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-26T13:39:17.486+00:00",
-    "ageDays": 13.128695891203703
-  },
-  {
     "id": "01ac2a55-1e8e-481c-a49b-ab5c2e6eec58",
     "title": "OpenShift: Bridging Digital Sovereignty & Operational Resilience",
     "content": "🎯 What Changed: A new Red Hat-sponsored study reveals a critical gap between digital sovereignty compliance efforts and actual operational resilience.\n💡 Engineering Impact: Architects must prioritize resilient, automated infrastructure to achieve true digital sovereignty, moving beyond basic data residency to comprehensive operational readiness.",
@@ -596,26 +496,6 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-25T00:27:35.049+00:00",
     "ageDays": 14.782184143518519
-  },
-  {
-    "id": "261abfbf-d2e8-42de-a78b-3201a236b9a9",
-    "title": "How Sinch modernized its enterprise data warehouse from Snowflake to BigQuery to power AI",
-    "content": "🎯 What Changed: Sinch modernized its global communications data architecture by migrating its enterprise data warehouse from Snowflake to Google Cloud Big.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#GoogleCloud",
-      "#GCP",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-24T08:06:52.788169+00:00",
-    "link_url": "https://cloud.google.com/blog/products/data-analytics/how-sinch-migrated-from-snowflake-to-bigquery-to-power-ai/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-24T14:39:49.235+00:00",
-    "ageDays": 15.09558869212963
   },
   {
     "id": "96fcea86-0802-45c0-a8fb-5ef1bea45a26",
