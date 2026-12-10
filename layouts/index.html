@@ -116,7 +116,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 mb-8">
           <div class="w-full sm:w-auto min-w-0">
             <span class="sr-only" id="topics-filter-label">Topics</span>
-            <div class="medium-topic-tabs flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar max-w-full -mb-px"
+            <div class="medium-topic-tabs flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar max-w-full -mb-px"
                  id="homepage-category-filters"
                  role="tablist"
                  aria-labelledby="topics-filter-label"
@@ -143,7 +143,7 @@
             </div>
           </div>
 
-          <div class="hidden sm:flex items-center gap-1.5 shrink-0 pl-4 pb-2.5 font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
+          <div class="hidden sm:flex items-center gap-1.5 shrink-0 pl-3 pb-2.5 font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
             <h2 id="articles-heading" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 m-0">
               {{ if $isItalian }}Ultimi{{ else }}Latest{{ end }}
             </h2>
@@ -311,8 +311,8 @@
           </article>
         {{ end }}
 
-        <!-- Spacious Medium-Style Vertical Editorial Article Feed (Generous Whitespace + Compact Thumbnails) -->
-        <div class="divide-y divide-slate-200/75 dark:divide-slate-800/80 w-full" id="homepage-articles-feed">
+        <!-- Hybrid Airy 2-Column Editorial Grid (Borderless Cards + Sleek 2:1 Covers + Independent Heights) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 items-start pt-9 w-full" id="homepage-articles-feed">
           {{ range $idx, $post := $gridPosts }}
             {{ $postCats := slice }}
             {{ range $post.Params.categories }}
@@ -337,9 +337,9 @@
               {{ $postCleanTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $postCleanTitle }}
               {{ if eq (trim $postCleanTitle " ") "" }}{{ $postCleanTitle = $post.Title }}{{ end }}
             {{ end }}
-            {{ $teaser := $post.Params.description | default $post.Summary | plainify | truncate 155 }}
+            {{ $teaser := $post.Params.description | default $post.Summary | plainify | truncate 130 }}
 
-            <div class="w-full {{ if ge $idx 6 }}opacity-0 translate-y-4 transition-all duration-500 ease-out{{ end }}"
+            <div class="flex flex-col w-full min-w-0 {{ if ge $idx 6 }}opacity-0 translate-y-4 transition-all duration-500 ease-out{{ end }}"
                  data-article-card="true"
                  data-feed-article="true"
                  data-article-title="{{ $postCleanTitle }}"
@@ -349,118 +349,117 @@
                  data-article-readingtime="{{ $post.ReadingTime }}"
                  data-categories="{{ delimit $postCats " " }}"
                  {{ if ge $idx 6 }}data-extra-article="true" style="display: none;"{{ end }}>
-              <article class="group py-7 sm:py-8">
-                <div class="flex items-start justify-between gap-5 sm:gap-8">
-                  <!-- Left Story Column -->
-                  <div class="flex-1 min-w-0">
-                    <!-- Quiet Topic + Read Time + Series Part Eyebrow -->
-                    <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2 tabular-nums">
-                      <span class="font-semibold text-sky-700 dark:text-sky-400">{{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}</span>
-                      <span class="text-slate-300 dark:text-slate-700">·</span>
-                      <span>{{ $post.Date.Format "Jan 02, 2006" }}</span>
-                      <span class="text-slate-300 dark:text-slate-700">·</span>
-                      <span>{{ $post.ReadingTime }} min read</span>
-                      {{ if and $seriesName (gt $totalSeriesParts 1) }}
-                        <span class="text-slate-300 dark:text-slate-700">·</span>
-                        <span class="text-slate-700 dark:text-slate-300 font-medium">Part {{ $seriesOrder }}/{{ $totalSeriesParts }}</span>
-                      {{ end }}
+              <article class="group w-full flex flex-col">
+                <!-- Sleek Compact 2:1 Cover Artwork (Zero Overlay Pills) -->
+                <a href="{{ $post.RelPermalink }}"
+                   class="pub-card-media relative block w-full aspect-[2/1] rounded-xl bg-slate-900 overflow-hidden border border-slate-200/60 dark:border-slate-800/80 mb-3.5 no-underline"
+                   aria-label="Read: {{ $postCleanTitle }}">
+                  {{ with $post.Params.image }}
+                    {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
+                  {{ else }}
+                    <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center font-mono text-xs text-sky-400">
+                      {{ $firstCat }}
                     </div>
+                  {{ end }}
+                </a>
 
-                    <!-- Bold Medium-Style Story Headline -->
-                    <h3 class="text-lg sm:text-[21px] font-bold text-slate-950 dark:text-white leading-[1.28] tracking-[-0.015em] line-clamp-2 mb-2 m-0" style="text-wrap: balance;">
-                      <a href="{{ $post.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                        {{ $postCleanTitle }}
-                      </a>
-                    </h3>
-
-                    <!-- Calm 2-Line Editorial Deck -->
-                    <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400 leading-[1.6] line-clamp-2 mb-3.5 m-0">
-                      {{ $teaser }}
-                    </p>
-
-                    <!-- Minimal Footer Row: Expandable Series Roadmap (if part of series) + Bookmark -->
-                    <div class="flex items-center justify-between gap-3">
-                      {{ if $seriesName }}
-                        <details class="pub-series-roadmap flex-1 min-w-0">
-                          <summary class="inline-flex items-center gap-2 py-0.5 cursor-pointer select-none group/sr max-w-full">
-                            <i class="fa-solid fa-layer-group text-[10px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
-                            <span class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/sr:text-sky-600 dark:group-hover/sr:text-sky-400 truncate transition-colors" title="{{ $seriesName }}">{{ $seriesName }}</span>
-                            <span class="hidden sm:inline-flex items-center gap-0.5 shrink-0" aria-hidden="true">
-                              {{ range $sIdx, $sp := first 7 $sortedSeriesPages }}
-                                {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
-                                <span class="h-1 rounded-full {{ if eq $spOrder $seriesOrder }}w-2.5 bg-sky-600 dark:bg-sky-400{{ else if lt $spOrder $seriesOrder }}w-1.5 bg-sky-300 dark:bg-sky-700{{ else }}w-1.5 bg-slate-200 dark:bg-slate-700{{ end }}"></span>
-                              {{ end }}
-                            </span>
-                            <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 pub-series-chevron transition-transform duration-200 shrink-0" aria-hidden="true"></i>
-                          </summary>
-                          <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 space-y-1 max-w-lg">
-                            <ol class="space-y-0.5 list-none p-0 m-0">
-                              {{ range $sIdx, $sp := $sortedSeriesPages }}
-                                {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
-                                {{ $isCurr := eq $sp.RelPermalink $post.RelPermalink }}
-                                {{ $spTitle := $sp.Title }}
-                                {{ $spTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $spTitle }}
-                                {{ $spTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $spTitle }}
-                                {{ $spTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $spTitle }}
-                                {{ if eq (trim $spTitle " ") "" }}{{ $spTitle = $sp.Title }}{{ end }}
-                                <li class="m-0">
-                                  <a href="{{ $sp.RelPermalink }}"
-                                     {{ if $isCurr }}aria-current="page"{{ end }}
-                                     class="flex items-center justify-between gap-2 px-2 py-1 rounded-md text-xs no-underline transition-colors {{ if $isCurr }}bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-200 font-semibold{{ else }}text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400{{ end }}">
-                                    <span class="flex items-center gap-1.5 min-w-0">
-                                      <span class="font-mono text-[10px] font-bold tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">{{ printf "%02d" $spOrder }}</span>
-                                      <span class="truncate">{{ $spTitle }}</span>
-                                    </span>
-                                    <span class="font-mono text-[10px] tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">
-                                      {{ if $isCurr }}●{{ else }}{{ $sp.ReadingTime }}m{{ end }}
-                                    </span>
-                                  </a>
-                                </li>
-                              {{ end }}
-                            </ol>
-                            <div class="pt-1 flex justify-end">
-                              <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}" class="font-mono text-[10.5px] font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
-                                Full series →
-                              </a>
-                            </div>
-                          </div>
-                        </details>
-                      {{ else }}
-                        <a href="{{ $post.RelPermalink }}"
-                           class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 no-underline transition-colors">
-                          <span>Read guide</span>
-                          <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
-                        </a>
-                      {{ end }}
-
-                      <button
-                        type="button"
-                        data-bookmark-btn
-                        data-article-url="{{ $post.RelPermalink }}"
-                        data-article-title="{{ $postCleanTitle }}"
-                        data-article-category="{{ $firstCat }}"
-                        data-article-readtime="{{ $post.ReadingTime }} min read"
-                        class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0 self-start"
-                        aria-label="Save {{ $postCleanTitle }} for later"
-                        title="{{ i18n `save_for_later` }}">
-                        <i class="fa-regular fa-bookmark text-xs" aria-hidden="true"></i>
-                      </button>
-                    </div>
+                <!-- Quiet Topic + Read Time + Series Part Eyebrow & Bookmark -->
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-[11.5px] font-mono text-slate-500 dark:text-slate-400 tabular-nums min-w-0">
+                    <span class="font-semibold text-sky-700 dark:text-sky-400">{{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}</span>
+                    <span class="text-slate-300 dark:text-slate-700">·</span>
+                    <span>{{ $post.ReadingTime }} min</span>
+                    {{ if and $seriesName (gt $totalSeriesParts 1) }}
+                      <span class="text-slate-300 dark:text-slate-700">·</span>
+                      <span class="text-slate-700 dark:text-slate-300 font-medium">Part {{ $seriesOrder }}/{{ $totalSeriesParts }}</span>
+                    {{ end }}
                   </div>
 
-                  <!-- Right Compact Editorial Thumbnail (Medium-Sized, Never Overpowering Prose) -->
-                  <a href="{{ $post.RelPermalink }}"
-                     class="pub-card-media relative block w-24 h-20 sm:w-36 sm:h-[96px] md:w-40 md:h-[104px] rounded-xl bg-slate-900 overflow-hidden border border-slate-200/70 dark:border-slate-800 shrink-0 mt-1 no-underline"
-                     aria-label="Read: {{ $postCleanTitle }}">
-                    {{ with $post.Params.image }}
-                      {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
-                    {{ else }}
-                      <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center font-mono text-xs text-sky-400">
-                        {{ $firstCat }}
-                      </div>
-                    {{ end }}
-                  </a>
+                  <button
+                    type="button"
+                    data-bookmark-btn
+                    data-article-url="{{ $post.RelPermalink }}"
+                    data-article-title="{{ $postCleanTitle }}"
+                    data-article-category="{{ $firstCat }}"
+                    data-article-readtime="{{ $post.ReadingTime }} min read"
+                    class="w-7 h-7 -mr-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                    aria-label="Save {{ $postCleanTitle }} for later"
+                    title="{{ i18n `save_for_later` }}">
+                    <i class="fa-regular fa-bookmark text-[11px]" aria-hidden="true"></i>
+                  </button>
                 </div>
+
+                <!-- Bold Editorial Headline -->
+                <h3 class="text-[17px] sm:text-[18.5px] font-bold text-slate-950 dark:text-white leading-[1.3] tracking-[-0.015em] line-clamp-2 mb-2 m-0" style="text-wrap: balance;">
+                  <a href="{{ $post.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                    {{ $postCleanTitle }}
+                  </a>
+                </h3>
+
+                <!-- Calm 2-Line Excerpt -->
+                <p class="text-[13.5px] sm:text-sm text-slate-600 dark:text-slate-400 leading-[1.6] line-clamp-2 mb-3.5 m-0">
+                  {{ $teaser }}
+                </p>
+
+                <!-- Quiet Hairline Footer: Expandable Inline Series Roadmap OR Standalone Link -->
+                {{ if $seriesName }}
+                  <details class="pub-series-roadmap pt-3 border-t border-slate-100 dark:border-slate-800/80 overflow-hidden">
+                    <summary class="flex items-center justify-between gap-2 py-0.5 cursor-pointer select-none group/sr">
+                      <span class="flex items-center gap-1.5 min-w-0">
+                        <i class="fa-solid fa-layer-group text-[10px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
+                        <span class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/sr:text-sky-600 dark:group-hover/sr:text-sky-400 truncate transition-colors" title="{{ $seriesName }}">{{ $seriesName }}</span>
+                      </span>
+                      <span class="flex items-center gap-1.5 shrink-0">
+                        <span class="flex items-center gap-0.5" aria-hidden="true">
+                          {{ range $sIdx, $sp := first 7 $sortedSeriesPages }}
+                            {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
+                            <span class="h-1 rounded-full {{ if eq $spOrder $seriesOrder }}w-2.5 bg-sky-600 dark:bg-sky-400{{ else if lt $spOrder $seriesOrder }}w-1.5 bg-sky-300 dark:bg-sky-700{{ else }}w-1.5 bg-slate-200 dark:bg-slate-700{{ end }}"></span>
+                          {{ end }}
+                        </span>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 pub-series-chevron transition-transform duration-200" aria-hidden="true"></i>
+                      </span>
+                    </summary>
+                    <div class="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1">
+                      <ol class="space-y-0.5 list-none p-0 m-0">
+                        {{ range $sIdx, $sp := $sortedSeriesPages }}
+                          {{ $spOrder := $sp.Params.series_order | default (add $sIdx 1) }}
+                          {{ $isCurr := eq $sp.RelPermalink $post.RelPermalink }}
+                          {{ $spTitle := $sp.Title }}
+                          {{ $spTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $spTitle }}
+                          {{ $spTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $spTitle }}
+                          {{ $spTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $spTitle }}
+                          {{ if eq (trim $spTitle " ") "" }}{{ $spTitle = $sp.Title }}{{ end }}
+                          <li class="m-0">
+                            <a href="{{ $sp.RelPermalink }}"
+                               {{ if $isCurr }}aria-current="page"{{ end }}
+                               class="flex items-center justify-between gap-2 px-2 py-1 rounded-md text-xs no-underline transition-colors {{ if $isCurr }}bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-200 font-semibold{{ else }}text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400{{ end }}">
+                              <span class="flex items-center gap-1.5 min-w-0">
+                                <span class="font-mono text-[10px] font-bold tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">{{ printf "%02d" $spOrder }}</span>
+                                <span class="truncate">{{ $spTitle }}</span>
+                              </span>
+                              <span class="font-mono text-[10px] tabular-nums shrink-0 {{ if $isCurr }}text-sky-600 dark:text-sky-400{{ else }}text-slate-400 dark:text-slate-500{{ end }}">
+                                {{ if $isCurr }}●{{ else }}{{ $sp.ReadingTime }}m{{ end }}
+                              </span>
+                            </a>
+                          </li>
+                        {{ end }}
+                      </ol>
+                      <div class="pt-1 flex justify-end">
+                        <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}" class="font-mono text-[10.5px] font-semibold text-sky-600 dark:text-sky-400 hover:underline no-underline">
+                          Full series →
+                        </a>
+                      </div>
+                    </div>
+                  </details>
+                {{ else }}
+                  <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center">
+                    <a href="{{ $post.RelPermalink }}"
+                       class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 no-underline transition-colors">
+                      <span>Read guide</span>
+                      <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                {{ end }}
               </article>
             </div>
           {{ end }}
@@ -480,7 +479,7 @@
 
         <!-- Load More Articles Button -->
         {{ if gt (len $gridPosts) 6 }}
-        <div class="pt-8 text-center" id="view-all-articles-container">
+        <div class="pt-10 text-center" id="view-all-articles-container">
           <a class="inline-flex items-center justify-center gap-2 px-6 py-2.5 btn-secondary rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0c1220] text-slate-800 dark:text-slate-200 hover:border-sky-400 dark:hover:border-sky-600 hover:text-sky-600 dark:hover:text-sky-400 text-xs sm:text-sm font-semibold transition-all no-underline cursor-pointer group"
              id="btn-load-more-articles"
              href="{{ `blog/` | relLangURL }}"

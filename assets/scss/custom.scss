@@ -4022,8 +4022,9 @@ table {
   border: none !important;
   border-bottom: 2px solid transparent !important;
   box-shadow: none !important;
-  padding: 0.45rem 0.6rem 0.7rem !important;
+  padding: 0.45rem 0.45rem 0.7rem !important;
   font-size: 0.8125rem !important;
+  white-space: nowrap !important;
   color: #64748b !important;
   transition: color 0.15s ease, border-color 0.15s ease !important;
 
@@ -4032,7 +4033,8 @@ table {
     background: transparent !important;
   }
 
-  &.is-active {
+  &.is-active,
+  &.category-tab-active {
     color: #0f172a !important;
     font-weight: 600 !important;
     border-bottom-color: #0284c7 !important;
@@ -4043,15 +4045,20 @@ table {
 
 :root.dark .medium-topic-tabs .pulse-filter-chip,
 .dark .medium-topic-tabs .pulse-filter-chip {
+  background: transparent !important;
   color: #94a3b8 !important;
 
   &:hover {
     color: #f8fafc !important;
+    background: transparent !important;
   }
 
-  &.is-active {
+  &.is-active,
+  &.category-tab-active {
     color: #f8fafc !important;
     border-bottom-color: #38bdf8 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 }
 
