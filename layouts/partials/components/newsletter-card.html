@@ -1,15 +1,15 @@
 {{ $isIt := eq site.Language.Lang "it" }}
-<aside class="blog-newsletter-card my-8 sm:my-10 p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/5 via-theme-light to-theme-light dark:from-primary/10 dark:via-darkmode-theme-light dark:to-darkmode-theme-light shadow-sm" aria-label="{{ if $isIt }}Iscrizione Newsletter{{ else }}Newsletter Subscription{{ end }}">
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
-    <div class="max-w-xl">
-      <h3 class="text-lg sm:text-xl font-bold text-dark dark:text-darkmode-dark tracking-tight mb-1">
+<aside class="blog-newsletter-card my-7 p-5 sm:p-6 rounded-2xl border border-slate-200/85 dark:border-slate-800/90 bg-slate-50/75 dark:bg-[#0c1220]" aria-label="{{ if $isIt }}Iscrizione Newsletter{{ else }}Newsletter Subscription{{ end }}">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+    <div class="max-w-md">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight mb-1 m-0">
         {{ if $isIt }}
           Iscriviti alla Newsletter
         {{ else }}
           Subscribe to the Newsletter
         {{ end }}
       </h3>
-      <p class="text-xs sm:text-sm text-text/90 dark:text-darkmode-text/90 leading-relaxed m-0">
+      <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed m-0">
         {{ if $isIt }}
           Nuove guide su Cloud, Kubernetes e Sicurezza, due volte al mese.
         {{ else }}
@@ -18,24 +18,24 @@
       </p>
     </div>
 
-    <div class="w-full md:w-auto md:min-w-[320px] shrink-0">
-      <form action="{{ `newsletter/` | relLangURL }}" method="get" data-supabase-subscribe class="flex flex-col gap-2">
+    <div class="w-full md:w-auto md:min-w-[310px] shrink-0">
+      <form action="{{ `newsletter/` | relLangURL }}" method="get" data-supabase-subscribe class="flex flex-col gap-1.5">
         <div class="flex flex-col sm:flex-row gap-2">
           <input
             type="email"
             name="email"
             required
             placeholder="{{ if $isIt }}tu@azienda.com{{ else }}you@company.com{{ end }}"
-            class="blog-newsletter-input text-sm py-2.5 px-3.5 flex-grow"
+            class="w-full rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm py-2 px-3.5 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 flex-grow"
             aria-label="{{ if $isIt }}Indirizzo email per la newsletter{{ else }}Email address for engineering newsletter{{ end }}"
           />
           <button
             type="submit"
-            class="btn-primary rounded-xl px-5 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer shadow-sm shrink-0">
+            class="btn-primary rounded-xl px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs tracking-wide transition-colors whitespace-nowrap cursor-pointer shrink-0">
             {{ if $isIt }}Iscriviti{{ else }}Subscribe{{ end }}
           </button>
         </div>
-        <p data-newsletter-status class="text-[11px] font-mono text-text/60 dark:text-darkmode-text/60">
+        <p data-newsletter-status class="text-[11px] font-mono text-slate-500 dark:text-slate-400 m-0">
           {{ if $isIt }}Zero spam · Cancellati in qualsiasi momento{{ else }}Zero spam · Unsubscribe anytime{{ end }}
         </p>
       </form>

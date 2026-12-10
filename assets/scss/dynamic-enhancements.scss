@@ -39,8 +39,9 @@
   }
 }
 
-/* ── Reading Ring (SVG progress indicator) ── */
+/* ── Reading Ring (disabled in favor of the cleaner top progress bar & TOC rail) ── */
 #reading-ring-wrapper {
+  display: none !important;
   position: fixed;
   bottom: 5.5rem;
   right: 2rem;
@@ -98,6 +99,11 @@
   #reading-ring-wrapper {
     display: none !important;
   }
+}
+
+/* Hide redundant header 0% read gauge (top #reading-progress-bar already tracks reading progress cleanly) */
+#reading-pct-meta {
+  display: none !important;
 }
 
 /* ── aria-live theme announcement ── */

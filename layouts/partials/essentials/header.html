@@ -18,8 +18,8 @@
       </a>
     </div>
 
-    <!-- Center Nav Links: Floating Island Dock -->
-    <nav aria-label="Main Navigation" class="hidden md:flex items-center p-1 rounded-full bg-slate-100/70 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60 backdrop-blur-xs shadow-inner-xs">
+    <!-- Center Nav Links: Clean Minimal Pill Dock -->
+    <nav aria-label="Main Navigation" class="hidden md:flex items-center p-1 rounded-full bg-slate-100/70 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/60 backdrop-blur-sm">
       {{ $currentPage := . }}
       {{ $pageClean := $currentPage.RelPermalink | strings.TrimRight "/" }}
       {{ $homeClean := site.Home.RelPermalink | strings.TrimRight "/" }}
@@ -35,8 +35,6 @@
         {{ else if and (ne .URL "#") (ne $menuClean "") }}
           {{ $active = or (eq $menuClean $pageClean) (hasPrefix (printf "%s/" $pageClean) (printf "%s/" $menuClean)) }}
         {{ end }}
-        {{ $isPulse := or (eq .Name "Pulse") (eq .Name "Cloud Pulse") }}
-        {{ $isBrew := or (eq .Name "Brew") (eq .Name "Cloud Brew") }}
 
         {{ if .HasChildren }}
           {{ $isChildActive := false }}
@@ -50,16 +48,16 @@
           <div class="relative group/menu py-0.5">
             <button
               type="button"
-              class="relative px-3.5 py-1.5 rounded-full text-[13px] sm:text-sm font-semibold tracking-tight transition-all duration-200 no-underline flex items-center gap-1.5 cursor-pointer
+              class="relative px-3.5 py-1.5 rounded-full text-[13px] sm:text-sm font-medium tracking-tight transition-all duration-200 no-underline flex items-center gap-1.5 cursor-pointer
                      {{ if or $active $isChildActive }}
-                       bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-bold shadow-xs border border-slate-200/50 dark:border-slate-700/50
+                       bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-semibold shadow-sm border border-slate-200/60 dark:border-slate-700/60
                      {{ else }}
                        text-slate-600 dark:text-slate-400 group-hover/menu:text-slate-950 dark:group-hover/menu:text-white group-hover/menu:bg-white/70 dark:group-hover/menu:bg-slate-800/70
                      {{ end }}"
               aria-expanded="false"
               aria-haspopup="true">
               <span>{{ .Name }}</span>
-              <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover/menu:text-slate-600 dark:group-hover/menu:text-slate-300 transition-transform duration-200 group-hover/menu:rotate-180"></i>
+              <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover/menu:text-slate-600 dark:group-hover/menu:text-slate-300 transition-transform duration-200 group-hover/menu:rotate-180" aria-hidden="true"></i>
             </button>
 
             <!-- Dropdown Container (Smooth Hover Bridge & Reveal) -->
@@ -72,15 +70,15 @@
                   <a href="{{ .URL | relLangURL }}"
                      class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all no-underline
                             {{ if $childActive }}
-                              bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 font-bold
+                              bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400 font-bold
                             {{ else }}
                               text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 hover:text-slate-950 dark:hover:text-white font-medium
                             {{ end }}">
-                    <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 {{ if $isAbout }}bg-blue-500/10 text-blue-600 dark:text-blue-400{{ else }}bg-red-500/10 text-red-600 dark:text-red-400{{ end }}">
+                    <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {{ if $isAbout }}
-                        <i class="fa-regular fa-building text-[11px]"></i>
+                        <i class="fa-regular fa-building text-[11px]" aria-hidden="true"></i>
                       {{ else }}
-                        <i class="fa-regular fa-envelope text-[11px]"></i>
+                        <i class="fa-regular fa-envelope text-[11px]" aria-hidden="true"></i>
                       {{ end }}
                     </div>
                     <div class="flex flex-col text-left">
@@ -100,20 +98,12 @@
           </div>
         {{ else }}
           <a href="{{ .URL | relLangURL }}"
-             class="relative px-3.5 py-1.5 rounded-full text-[13px] sm:text-sm font-semibold tracking-tight transition-all duration-200 no-underline flex items-center gap-1.5
+             class="relative px-3.5 py-1.5 rounded-full text-[13px] sm:text-sm font-medium tracking-tight transition-all duration-200 no-underline flex items-center gap-1.5
                     {{ if $active }}
-                      bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-bold shadow-xs border border-slate-200/50 dark:border-slate-700/50
+                      bg-white dark:bg-slate-800 text-slate-950 dark:text-white font-semibold shadow-sm border border-slate-200/60 dark:border-slate-700/60
                     {{ else }}
                       text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60
                     {{ end }}">
-            {{ if $isPulse }}
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-            {{ else if $isBrew }}
-              <i class="fa-solid fa-mug-hot text-[11px] text-amber-500 dark:text-amber-400"></i>
-            {{ end }}
             <span>{{ .Name }}</span>
           </a>
         {{ end }}
