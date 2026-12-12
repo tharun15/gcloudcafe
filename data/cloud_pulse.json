@@ -1,5 +1,24 @@
 [
   {
+    "id": "6c6688c2-dfba-432c-8231-840a1e8541fb",
+    "title": "New Google Cloud Updates: AI Routing and Apigee Enhancements",
+    "content": "🎯 What Changed: Google Cloud released major updates across Apigee, Gemini platform, and GKE infrastructure.\n💡 Engineering Impact: These updates enable dynamic LLM routing, streamlined Dataflow streaming updates, and advanced Apigee AI gateway governance to optimize performance and cut token costs.",
+    "tags": [
+      "#GoogleCloud",
+      "#GCP",
+      "#CloudNews"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-11T21:47:38.372602+00:00",
+    "link_url": "https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-12T05:28:05.425Z"
+  },
+  {
     "id": "cc55190d-d79b-4c1a-bb53-444fa949c0ad",
     "title": "Dell, Red Hat, and OpenAI Bring Codex to AI Factory",
     "content": "🎯 What Changed: Dell, Red Hat, and OpenAI partnered to deliver a reference architecture bringing Codex into governed Red Hat OpenShift Dev Spaces workspaces.\n💡 Engineering Impact: DevOps teams gain standardized, centrally managed workspaces on customer-managed Dell infrastructure. Developers leverage advanced coding agents securely through the Dell AI Data Platform, ensuring enterprise-grade governance, persistent storage, and strict policy enforcement without disrupting familiar workflows.",
