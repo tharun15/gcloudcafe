@@ -1,5 +1,24 @@
 [
   {
+    "id": "84fed985-04ca-4eb0-bac8-6411e0616c05",
+    "title": "AWS Network Load Balancer Adds QUIC Connection ID Encryption",
+    "content": "🎯 What Changed: AWS Network Load Balancer now supports encrypting QUIC Connection IDs to protect session privacy and hide backend routing data.\n💡 Engineering Impact: This prevents external traffic tracking and maintains session stickiness without extra cost. AWS manages automatic 7-day key rotations via Secrets Manager, integrating smoothly with your backend targets via APIs or the Kubernetes CSI driver.",
+    "tags": [
+      "#AWS",
+      "#CloudArchitecture",
+      "#CloudNews"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-12T20:30:33.953511+00:00",
+    "link_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-12T23:50:05.452Z"
+  },
+  {
     "id": "6c6688c2-dfba-432c-8231-840a1e8541fb",
     "title": "New Google Cloud Updates: AI Routing and Apigee Enhancements",
     "content": "🎯 What Changed: Google Cloud released major updates across Apigee, Gemini platform, and GKE infrastructure.\n💡 Engineering Impact: These updates enable dynamic LLM routing, streamlined Dataflow streaming updates, and advanced Apigee AI gateway governance to optimize performance and cut token costs.",
