@@ -84,18 +84,18 @@
     {{ end }}
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#051228]/95 via-[#071a38]/80 to-[#071a38]/20" aria-hidden="true"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs font-mono font-semibold text-sky-200 mb-3.5 tabular-nums">
-          <i class="fa-solid fa-graduation-cap text-[11px] text-sky-400" aria-hidden="true"></i>
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-[11px] font-mono font-semibold text-sky-200 mb-2 tabular-nums">
+          <i class="fa-solid fa-graduation-cap text-[10px] text-sky-400" aria-hidden="true"></i>
           <span>{{ $allCount }} Learning Tracks · {{ $totalPartsAcrossSite }} Parts · ~{{ $totalMinutesAcrossSite }} min</span>
         </div>
 
-        <h1 id="series-tracks-heading" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.025em] text-white leading-[1.12] mb-3 m-0">
+        <h1 id="series-tracks-heading" class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-[-0.025em] text-white leading-[1.15] mb-1.5 m-0">
           Engineering <span class="text-sky-400">Series</span>
         </h1>
 
-        <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-xl m-0">
+        <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-xl m-0">
           Go beyond individual articles. Follow structured learning journeys to master key cloud technologies and build real-world production skills.
         </p>
       </div>
@@ -105,11 +105,11 @@
   <!-- ========================================================================= -->
   <!-- 2. PROMINENT SEARCH, CATEGORY FILTERS & VISUAL 2-COLUMN TRACK GRID        -->
   <!-- ========================================================================= -->
-  <section id="series-explorer-section" class="pulse-hero-backdrop relative pt-7 sm:pt-9 pb-14 sm:pb-20 min-h-screen" aria-labelledby="series-tracks-heading">
+  <section id="series-explorer-section" class="pulse-hero-backdrop relative pt-5 sm:pt-6 pb-14 sm:pb-20 min-h-screen" aria-labelledby="series-tracks-heading">
     <div class="bytedepth-container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Prominent Unified Search & Domain Filter Bar -->
-      <div class="space-y-3 mb-7">
+      <div class="space-y-2.5 mb-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <!-- Prominent Search Input -->
           <div class="relative flex-1 lg:max-w-md">
@@ -272,7 +272,7 @@
             id="{{ $seriesSlug }}"
             data-series-slug="{{ $seriesSlug }}"
             data-total-parts="{{ $totalParts }}"
-            data-part-urls="{{ delimit $partUrls "|" }}"
+            {{ printf `data-part-urls="%s"` (delimit $partUrls "|") | safeHTMLAttr }}
             data-track-published-complete="{{ if $isTrackComplete }}true{{ else }}false{{ end }}"
             data-domains="{{ delimit $cardDomains " " }}"
             data-search="{{ $searchHaystack }}"
@@ -297,7 +297,7 @@
                   </span>
 
                   {{ if $coverImage }}
-                    {{ partial "image" (dict "Src" $coverImage "Context" $part1 "Alt" $seriesKey "Class" "w-full h-full object-cover group-hover/cover:scale-105 transition-transform duration-500" "Loading" "lazy") }}
+                    {{ partial "image" (dict "Src" $coverImage "Context" $part1 "Alt" $seriesKey "Size" "480x" "Class" "w-full h-full object-cover group-hover/cover:scale-105 transition-transform duration-500" "Loading" "lazy") }}
                   {{ else }}
                     <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center text-sky-400">
                       <i class="fa-solid fa-layer-group text-2xl" aria-hidden="true"></i>
@@ -528,7 +528,7 @@
 
       function renderCardProgress(card, completedMap) {
         var urlsAttr = card.getAttribute('data-part-urls') || '';
-        var urls = urlsAttr ? urlsAttr.split('|').filter(Boolean) : [];
+        var urls = urlsAttr ? urlsAttr.split(/\||%7c/i).filter(Boolean) : [];
         var total = urls.length || 1;
         var doneCount = 0;
         var nextUnreadUrl = urls[0] || '';

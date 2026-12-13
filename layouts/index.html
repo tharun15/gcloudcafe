@@ -113,48 +113,6 @@
       <section aria-labelledby="articles-heading" class="flex-1 min-w-0 lg:pr-10 xl:pr-14 lg:border-r lg:border-slate-200/70 dark:lg:border-slate-800/70 scroll-mt-24">
         <div class="w-full max-w-[920px]">
 
-        <!-- Medium-Style Horizontal Underline Topic Bar + Quiet Counter -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 mb-6 sm:mb-8">
-          <div class="relative w-full sm:w-auto min-w-0">
-            <span class="sr-only" id="topics-filter-label">Topics</span>
-            <div class="medium-topic-tabs flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar max-w-full -mb-px pr-6 sm:pr-0"
-                 id="homepage-category-filters"
-                 role="tablist"
-                 aria-labelledby="topics-filter-label"
-                 aria-label="Filter articles by category">
-              <a href="{{ `blog/` | relLangURL }}"
-                 data-category-filter="all"
-                 role="tab"
-                 aria-selected="true"
-                 class="pulse-filter-chip is-active category-tab-active">
-                <span>All</span>
-              </a>
-              {{ $primaryCats := slice "kubernetes" "security" "google-cloud" "devops" "openshift" "certifications" }}
-              {{ range $catSlug := $primaryCats }}
-                {{ with site.GetPage (printf "/categories/%s" $catSlug) }}
-                  <a href="{{ .RelPermalink }}"
-                     data-category-filter="{{ $catSlug }}"
-                     role="tab"
-                     aria-selected="false"
-                     class="pulse-filter-chip">
-                    <span>{{ if eq $catSlug "openshift" }}OpenShift{{ else }}{{ .Title }}{{ end }}</span>
-                  </a>
-                {{ end }}
-              {{ end }}
-            </div>
-          </div>
-
-          <div class="hidden sm:flex items-center gap-1.5 shrink-0 pl-3 pb-2.5 font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
-            <h2 id="articles-heading" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 m-0">
-              {{ if $isItalian }}Ultimi{{ else }}Latest{{ end }}
-            </h2>
-            <span aria-hidden="true">·</span>
-            <span id="articles-feed-count" aria-live="polite">
-              {{ len $gridPosts }} {{ if $isItalian }}guide{{ else }}guides{{ end }}
-            </span>
-          </div>
-        </div>
-
         <!-- Lead Flagship Deep Dive (Borderless Editorial Spotlight with Compact Right Artwork) -->
         {{ with $featured }}
           {{ $featCat := index (.Params.categories | default (slice "Architecture")) 0 }}
@@ -174,7 +132,7 @@
             {{ if eq (trim $featCleanTitle " ") "" }}{{ $featCleanTitle = .Title }}{{ end }}
           {{ end }}
           {{ $featTeaser := .Params.description | default .Summary | plainify | truncate 200 }}
-          <article class="group pb-7 sm:pb-9 border-b border-slate-200/80 dark:border-slate-800/80"
+          <article class="group pb-6 sm:pb-8"
                    data-feed-article="true"
                    data-article-title="{{ $featCleanTitle }}"
                    data-article-url="{{ .RelPermalink }}"
@@ -212,7 +170,7 @@
                 <div class="flex items-center justify-between gap-3">
                   <a href="{{ .RelPermalink }}"
                      class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-5 py-2.5 sm:px-4 sm:py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-[13px] sm:text-xs font-semibold no-underline transition-colors">
-                    <span>Read featured guide</span>
+                    <span>Read more</span>
                     <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
                   </a>
 
@@ -312,8 +270,50 @@
           </article>
         {{ end }}
 
+        <!-- Medium-Style Horizontal Underline Topic Bar (Directly above the filtered 2-column feed) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/70 border-b border-b-slate-200/80 dark:border-b-slate-800/80 mb-6 sm:mb-7">
+          <div class="relative w-full sm:w-auto min-w-0">
+            <span class="sr-only" id="topics-filter-label">Topics</span>
+            <div class="medium-topic-tabs flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar max-w-full -mb-px pr-6 sm:pr-0"
+                 id="homepage-category-filters"
+                 role="tablist"
+                 aria-labelledby="topics-filter-label"
+                 aria-label="Filter articles by category">
+              <a href="{{ `blog/` | relLangURL }}"
+                 data-category-filter="all"
+                 role="tab"
+                 aria-selected="true"
+                 class="pulse-filter-chip is-active category-tab-active">
+                <span>All</span>
+              </a>
+              {{ $primaryCats := slice "kubernetes" "security" "google-cloud" "devops" "openshift" "certifications" }}
+              {{ range $catSlug := $primaryCats }}
+                {{ with site.GetPage (printf "/categories/%s" $catSlug) }}
+                  <a href="{{ .RelPermalink }}"
+                     data-category-filter="{{ $catSlug }}"
+                     role="tab"
+                     aria-selected="false"
+                     class="pulse-filter-chip">
+                    <span>{{ if eq $catSlug "openshift" }}OpenShift{{ else }}{{ .Title }}{{ end }}</span>
+                  </a>
+                {{ end }}
+              {{ end }}
+            </div>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-1.5 shrink-0 pl-3 pb-2.5 font-mono text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
+            <h2 id="articles-heading" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 m-0">
+              {{ if $isItalian }}Ultimi{{ else }}Latest{{ end }}
+            </h2>
+            <span aria-hidden="true">·</span>
+            <span id="articles-feed-count" aria-live="polite">
+              {{ len $gridPosts }} {{ if $isItalian }}guide{{ else }}guides{{ end }}
+            </span>
+          </div>
+        </div>
+
         <!-- Content-First 2-Column Editorial Grid (Compact 240x WebP Thumbnails + Wide Comfortable Reading Width) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 sm:gap-y-8 items-start pt-6 sm:pt-8 w-full" id="homepage-articles-feed">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 sm:gap-y-8 items-start w-full" id="homepage-articles-feed">
           {{ range $idx, $post := $gridPosts }}
             {{ $postCats := slice }}
             {{ range $post.Params.categories }}
