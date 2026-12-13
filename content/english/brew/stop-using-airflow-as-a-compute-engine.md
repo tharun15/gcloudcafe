@@ -6,7 +6,17 @@ date: 2026-11-08T08:15:00-05:00
 author: "Tharun Vempati"
 topic: "Cloud & Data"
 topic_slug: "cloud"
-shot_time: "1 min shot"
+shot_time: "60 sec"
+myth: "Airflow workers hit OOMKilled? Scale up Cloud Composer node memory and worker replicas."
+reality: "Airflow is the air-traffic controller, never the cargo plane—keep tasks stateless and push all compute downstream."
+flow:
+  - "Composer / Workflows (Control)"
+  - "BigQuery & Dataform (SQL)"
+  - "Dataflow / Cloud Run (Heavy Jobs)"
+points:
+  - "Never pull multi-million-row Pandas DataFrames into a PythonOperator."
+  - "Push SQL transformations into BigQuery + Dataform's serverless shuffle engine."
+  - "Offload custom streaming or heavy non-SQL code to Dataflow or Cloud Run Jobs."
 takeaway: "Airflow is the air-traffic controller, never the cargo plane—keep orchestrator tasks stateless and push every byte of compute to BigQuery, Dataform, or Dataflow."
 hashtags:
   - "#GoogleCloud"
@@ -15,22 +25,11 @@ hashtags:
   - "#BigQuery"
   - "#CloudArchitecture"
 related_url: "/blog/gcp-data-engineering-pipeline-orchestration-composer-workflows/"
-related_title: "GCP Data Engineering: Pipeline Orchestration with Composer & Workflows"
+related_title: "Pipeline Orchestration with Cloud Composer & Workflows"
+related_series: "Data Engineering on Google Cloud"
 draft: false
 ---
 
-One of the most expensive anti-patterns I see in Google Cloud data platforms is teams scaling up Cloud Composer (Apache Airflow) worker nodes because their DAGs keep failing with `OOMKilled`.
+One of the costliest GCP anti-patterns is scaling Cloud Composer workers because DAGs keep crashing with `OOMKilled`—usually caused by a `PythonOperator` loading gigabytes into Pandas memory.
 
-When you inspect the DAG code, the culprit is almost always the same: a `PythonOperator` pulling 5 million rows into a Pandas DataFrame in memory, transforming it on the Airflow worker, and writing it back out.
-
-**Airflow is an air-traffic controller, not a cargo plane.**
-
-The control tower's job is to trigger flights, track dependencies, handle retries, and alert when a runway is blocked—not carry the luggage on its own back.
-
-In a healthy GCP data architecture:
-- **Cloud Composer / Cloud Workflows** sends lightweight API calls and waits on sensors.
-- **BigQuery + Dataform** handles SQL transformations inside Google's petabyte shuffle engine.
-- **Dataflow / Cloud Run Jobs** handles custom streaming or heavy non-SQL processing.
-
-The moment you remove data payloads from your orchestrator, your Composer cluster shrinks to a fraction of the cost—and your DAG reliability jumps overnight.
-
+**Airflow is an air-traffic controller, not a cargo plane.** The moment you strip data payloads out of your orchestrator and push compute to BigQuery, Dataform, and Dataflow, Composer bills shrink and DAG reliability jumps overnight.

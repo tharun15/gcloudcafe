@@ -1,20 +1,24 @@
 {{ define "main" }}
   {{ $topicSlug := .Params.topic_slug | default "cloud" }}
   {{ $topicLabel := .Params.topic | default "Cloud Architecture" }}
-  {{ $shotTime := .Params.shot_time | default "1 min shot" }}
+  {{ $shotTime := .Params.shot_time | default "60 sec" }}
+  {{ $myth := .Params.myth | default "" }}
+  {{ $reality := .Params.reality | default "" }}
+  {{ $flow := .Params.flow | default (slice) }}
+  {{ $points := .Params.points | default (slice) }}
   {{ $takeaway := .Params.takeaway | default "" }}
   {{ $hashtags := delimit (.Params.hashtags | default (slice "#CloudArchitecture" "#DevOps" "#GCloudCafe")) " " }}
   {{ $permalink := .Permalink }}
 
-  <section class="pulse-hero-backdrop pt-5 sm:pt-8 pb-20 min-h-screen">
+  <section class="pulse-hero-backdrop pt-5 sm:pt-8 pb-20 min-h-screen bg-slate-50/50 dark:bg-[#060913]">
     <div class="bytedepth-container max-w-3xl mx-auto px-4 sm:px-6">
 
       <!-- Top Back Navigation -->
       <div class="flex items-center justify-between gap-3 mb-5">
         <a
           href="{{ `/brew` | relLangURL }}"
-          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 transition-all no-underline shadow-2xs">
-          <i class="fa-solid fa-arrow-left text-[10px]"></i>
+          class="inline-flex items-center gap-2 min-h-[40px] sm:min-h-0 px-3.5 py-1.5 rounded-xl text-[0.875rem] sm:text-xs font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800 transition-all no-underline shadow-2xs">
+          <i class="fa-solid fa-arrow-left text-xs sm:text-[10px]" aria-hidden="true"></i>
           <span>All Cloud Brew Shots</span>
         </a>
       </div>
@@ -23,39 +27,39 @@
       <article
         id="brew-single-card"
         data-brew-single
-        class="bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+        class="bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-sm relative overflow-hidden">
 
-        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-sky-500"></div>
+        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-600" aria-hidden="true"></div>
 
         <!-- Topic & Reading Time Badges -->
         <div class="flex items-center justify-between gap-2 flex-wrap mb-4 pt-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70">
               {{ if eq $topicSlug "ai" }}
-                <i class="fa-solid fa-brain text-purple-500 text-[11px]"></i>
+                <i class="fa-solid fa-microchip text-[11px]" aria-hidden="true"></i>
               {{ else if eq $topicSlug "security" }}
-                <i class="fa-solid fa-shield-halved text-emerald-500 text-[11px]"></i>
+                <i class="fa-solid fa-shield-halved text-[11px]" aria-hidden="true"></i>
               {{ else if eq $topicSlug "kubernetes" }}
-                <i class="fa-solid fa-cubes text-sky-500 text-[11px]"></i>
+                <i class="fa-solid fa-cubes text-[11px]" aria-hidden="true"></i>
               {{ else }}
-                <i class="fa-solid fa-cloud text-amber-500 text-[11px]"></i>
+                <i class="fa-solid fa-cloud text-[11px]" aria-hidden="true"></i>
               {{ end }}
               <span>{{ $topicLabel }}</span>
             </span>
 
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
-              <i class="fa-solid fa-mug-hot text-[11px]"></i>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
+              <i class="fa-regular fa-clock text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
               <span>{{ $shotTime }}</span>
             </span>
           </div>
 
-          <time datetime="{{ .Date.Format "2006-01-02" }}" class="text-xs font-mono text-slate-400 dark:text-slate-500">
+          <time datetime="{{ .Date.Format "2006-01-02" }}" class="text-xs font-mono text-slate-500 dark:text-slate-400">
             {{ .Date.Format "January 2, 2006" }}
           </time>
         </div>
 
         <!-- Headline -->
-        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+        <h1 class="text-[1.625rem] sm:text-3xl font-extrabold tracking-[-0.025em] text-slate-950 dark:text-white mb-4 leading-[1.18]" style="text-wrap: balance;">
           {{ .Title }}
         </h1>
 
@@ -67,7 +71,7 @@
               alt="Tharun Vempati"
               width="38"
               height="38"
-              class="w-9.5 h-9.5 rounded-full object-cover ring-2 ring-amber-500/30"
+              class="w-9.5 h-9.5 rounded-full object-cover ring-2 ring-sky-500/25"
             />
             <div>
               <div class="text-sm font-bold text-slate-900 dark:text-white leading-tight">
@@ -83,25 +87,62 @@
             href="https://www.linkedin.com/in/tharunvempati"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a66c2] dark:text-sky-400 bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-500/30 no-underline hover:bg-sky-100/80 transition-colors">
-            <i class="fa-brands fa-linkedin text-sm"></i>
-            <span>Follow on LinkedIn</span>
+            class="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-xl text-xs font-bold text-[#0a66c2] dark:text-sky-400 bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-500/30 no-underline hover:bg-sky-100/80 transition-colors">
+            <i class="fa-brands fa-linkedin text-sm" aria-hidden="true"></i>
+            <span>Follow</span>
           </a>
         </div>
 
+        <!-- Structured 60-Second Contrast & Flow (Matches Swipe Deck) -->
+        {{ if and $myth $reality }}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <div class="rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200/75 dark:border-rose-900/60 p-3.5">
+              <div class="font-mono text-[11px] font-bold uppercase tracking-[0.07em] text-rose-700 dark:text-rose-400 mb-1">✕ Common Myth</div>
+              <p class="text-[0.9375rem] text-slate-800 dark:text-slate-200 leading-relaxed m-0">{{ $myth }}</p>
+            </div>
+            <div class="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/60 p-3.5">
+              <div class="font-mono text-[11px] font-bold uppercase tracking-[0.07em] text-emerald-700 dark:text-emerald-400 mb-1">✓ Production Reality</div>
+              <p class="text-[0.9375rem] font-medium text-slate-900 dark:text-white leading-relaxed m-0">{{ $reality }}</p>
+            </div>
+          </div>
+        {{ end }}
+
+        {{ if gt (len $flow) 0 }}
+          <div class="rounded-xl bg-slate-50/90 dark:bg-[#081020] border border-slate-200/80 dark:border-slate-800 p-3.5 mb-5">
+            <div class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400 mb-2">The Mental Model</div>
+            <div class="flex items-center flex-wrap gap-2">
+              {{ range $fIdx, $step := $flow }}
+                {{ if gt $fIdx 0 }}<span class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400" aria-hidden="true">→</span>{{ end }}
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg font-mono text-xs font-semibold {{ if eq $fIdx (sub (len $flow) 1) }}bg-sky-600 text-white{{ else }}bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700{{ end }}">{{ $step }}</span>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+
+        {{ if gt (len $points) 0 }}
+          <ol class="space-y-2.5 list-none p-0 mb-5">
+            {{ range $pIdx, $pt := $points }}
+              <li class="flex items-start gap-2.5 m-0">
+                <span class="font-mono text-xs font-bold text-sky-700 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800/60 rounded-md px-1.5 py-0.5 tabular-nums shrink-0 mt-0.5">{{ printf "%02d" (add $pIdx 1) }}</span>
+                <span class="text-[1rem] text-slate-800 dark:text-slate-200 leading-relaxed">{{ $pt }}</span>
+              </li>
+            {{ end }}
+          </ol>
+        {{ end }}
+
         <!-- Main Perspective Body -->
-        <div id="brew-single-prose" class="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-200 leading-relaxed space-y-3 mb-6 text-base">
+        <div id="brew-single-prose" class="prose prose-slate dark:prose-invert max-w-none text-slate-700 dark:text-slate-200 leading-[1.68] space-y-3 mb-6 text-[1rem] sm:text-base">
           {{ .Content }}
         </div>
 
         <!-- Key Takeaway Callout -->
         {{ if $takeaway }}
-          <div class="p-4 sm:p-5 rounded-xl bg-amber-50/90 dark:bg-amber-950/25 border border-amber-200/90 dark:border-amber-500/30 mb-6">
-            <div class="flex items-center gap-1.5 text-xs font-mono font-black uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1.5">
-              <i class="fa-solid fa-lightbulb text-amber-500"></i>
+          <div class="p-4 sm:p-5 rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/90 dark:border-sky-800/70 border-l-[3px] border-l-sky-600 dark:border-l-sky-400 mb-6">
+            <div class="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-[0.08em] text-sky-700 dark:text-sky-400 mb-1.5">
+              <i class="fa-solid fa-lightbulb text-amber-500" aria-hidden="true"></i>
               <span>The Takeaway</span>
             </div>
-            <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed mb-0">
+            <p class="text-[1rem] font-bold text-slate-950 dark:text-white leading-relaxed mb-0">
               {{ $takeaway }}
             </p>
           </div>

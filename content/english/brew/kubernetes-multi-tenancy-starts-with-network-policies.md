@@ -6,7 +6,18 @@ date: 2026-11-05T14:00:00-05:00
 author: "Tharun Vempati"
 topic: "Kubernetes & OpenShift"
 topic_slug: "kubernetes"
-shot_time: "1 min shot"
+shot_time: "60 sec"
+myth: "Running dev and prod workloads in separate Kubernetes namespaces isolates network traffic."
+reality: "Vanilla Kubernetes uses a flat pod network—any pod can open a TCP socket to another namespace unless blocked."
+flow:
+  - "Namespace (Naming Scope)"
+  - "Default-Deny NetworkPolicy"
+  - "ResourceQuota + Least-Privilege SA"
+  - "True Tenant Isolation"
+points:
+  - "Apply default-deny ingress & egress NetworkPolicies on Day 1 for every namespace."
+  - "Enforce ResourceQuota and LimitRange so noisy neighbors cannot starve shared nodes."
+  - "Set automountServiceAccountToken: false for pods that never call the Kubernetes API."
 takeaway: "A vanilla Kubernetes Namespace is just an organizational folder until you lock it down with default-deny NetworkPolicies, ResourceQuotas, and least-privilege ServiceAccounts."
 hashtags:
   - "#Kubernetes"
@@ -15,21 +26,11 @@ hashtags:
   - "#DevSecOps"
   - "#PlatformEngineering"
 related_url: "/blog/ex280-tips-part3/"
-related_title: "OpenShift & Kubernetes Networking and Security Deep Dive"
+related_title: "EX280 OpenShift Networking, Routes & Security Deep Dive"
+related_series: "EX280 – OpenShift Administrator Tips & Tricks"
 draft: false
 ---
 
-"Don't worry, that service runs in its own namespace."
+*"Don't worry, it runs in its own namespace."* In vanilla Kubernetes, that's one of the riskiest misconceptions in platform security.
 
-Every platform engineer has heard this phrase in an architecture review. And in vanilla Kubernetes, it is one of the most dangerous misconceptions in cloud-native security.
-
-By default, **Kubernetes uses a flat pod network**. Unless your CNI enforces network policies, a compromised pod in `namespace-marketing-dev` can open a direct TCP connection to a database or internal API in `namespace-payments-prod` using nothing more than its cluster IP or DNS name.
-
-A Namespace is just an API naming scope—not a firewall.
-
-If you want real tenant or environment boundaries inside a shared cluster, every namespace provisioning template needs three non-negotiable defaults on Day 1:
-
-1. **A default-deny ingress & egress `NetworkPolicy`** that blocks all cross-namespace traffic unless explicitly allow-listed.
-2. **`ResourceQuota` and `LimitRange`** so a runaway deployment in one namespace cannot starve node CPU/memory for neighbors.
-3. **Dedicated `ServiceAccount` bindings** with `automountServiceAccountToken: false` wherever pods don't talk to the Kubernetes API.
-
+By default, **Kubernetes runs a flat pod network**: a compromised dev pod can talk straight to a prod database via DNS unless your CNI enforces NetworkPolicies. Provision every namespace with default-deny policies, quotas, and dedicated ServiceAccounts from Day 1.
