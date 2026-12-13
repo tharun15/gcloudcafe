@@ -54,7 +54,8 @@
     <!-- footer -->
     {{ partial "essentials/footer.html" . }}
 
-    <!-- script (always cache it) -->
-    {{ partialCached "essentials/script.html" . }}
+    <!-- script (cache separately for public vs private admin pages so admin JS never ships to public visitors) -->
+    {{ $isAdminPage := in (slice "admin-articles" "community-admin" "pulse-admin") .Type }}
+    {{ partialCached "essentials/script.html" . $isAdminPage }}
   </body>
 </html>

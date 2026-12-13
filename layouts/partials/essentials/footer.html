@@ -6,7 +6,7 @@
       <div class="space-y-3">
         <a class="navbar-brand flex items-center gap-2.5 no-underline group" href="{{ site.Home.RelPermalink }}" aria-label="GCloudCafe — Cloud, DevOps, Architecture">
           <div class="relative flex items-center justify-center">
-            {{ partial "logo" }}
+            {{ partial "logo" (dict "Loading" "lazy") }}
           </div>
           <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors leading-none">
             GCloud<span class="text-primary font-black">Cafe</span>

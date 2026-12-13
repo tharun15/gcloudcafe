@@ -68,7 +68,7 @@
        href="{{ $page.RelPermalink }}"
        aria-label="Read: {{ $cleanTitle }}">
       {{ with $page.Params.image }}
-        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
+        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Size" "545x" "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
       {{ else }}
         <div class="flex items-center justify-center h-full bg-slate-900 p-2 text-center font-mono text-xs text-slate-400">
           {{ substr $firstCat 0 4 }}
@@ -252,7 +252,7 @@
        href="{{ $page.RelPermalink }}"
        aria-label="Read: {{ $cleanTitle }}">
       {{ with $page.Params.image }}
-        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
+        {{ partial "image" (dict "Src" . "Context" $page "Alt" $cleanTitle "Size" "545x" "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
       {{ else }}
         <div class="flex items-center justify-center h-full bg-slate-900 p-2 text-center font-mono text-xs text-slate-400">
           {{ substr $firstCat 0 4 }}

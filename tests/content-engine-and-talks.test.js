@@ -5,7 +5,7 @@ import path from 'path';
 describe('Content Engine & Conference Talk Speaker Hub Suite', () => {
   const rootDir = path.resolve(__dirname, '..');
   const adminLayoutPath = path.join(rootDir, 'layouts/community-admin/single.html');
-  const jsEnhancementsPath = path.join(rootDir, 'assets/js/blog-enhancements.js');
+  const jsEnhancementsPath = path.join(rootDir, 'assets/js/admin-portal.js');
 
   it('verifies community-admin template includes Content Engine and Talk Hub tabs', () => {
     const html = fs.readFileSync(adminLayoutPath, 'utf-8');

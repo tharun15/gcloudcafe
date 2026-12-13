@@ -48,6 +48,23 @@
   integrity="{{ $scripts.Data.Integrity }}"
   src="{{ $scripts.RelPermalink }}"></script>
 
+{{/* Private Admin Portal Script (Loaded ONLY on admin pages — saves ~308KB on every public page load) */}}
+{{ if in (slice "admin-articles" "community-admin" "pulse-admin") .Type }}
+  {{ with resources.Get "js/admin-portal.js" }}
+    {{ $adminScript := . }}
+    {{ if hugo.IsProduction }}
+      {{ $adminScript = $adminScript | minify | fingerprint }}
+    {{ else }}
+      {{ $adminScript = $adminScript | fingerprint }}
+    {{ end }}
+    <script
+      defer
+      crossorigin="anonymous"
+      integrity="{{ $adminScript.Data.Integrity }}"
+      src="{{ $adminScript.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
 <!-- Non-Critical Plugins & Idle Loaders (Zero Main-Thread Block) -->
 <script>
   (function () {

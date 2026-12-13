@@ -87,7 +87,7 @@
 {{ $isAdmin := in (slice "admin-articles" "community-admin" "pulse-admin") .Type }}
 {{ $isNoIndex := findRE "noindex" (or .Params.robots "") }}
 {{ if not (or $is404 $isAdmin $isNoIndex) }}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2923963189049867"
+<script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2923963189049867"
      crossorigin="anonymous"></script>
 {{ end }}
 
@@ -111,12 +111,20 @@
 
 <!-- LCP Hero Image Preload for Instant First Paint & 95+ Core Web Vitals -->
 {{ $lcpImage := false }}
+{{ $lcpSize := "760x webp" }}
 {{ if .IsHome }}
-  {{ $posts := sort (where site.RegularPages "Section" "blog") "Date" "desc" }}
+  {{ $posts := sort (where (where site.RegularPages "Section" "blog") "Draft" false) "Date" "desc" }}
   {{ $featured := false }}
   {{ range $posts }}
-    {{ if and (not $featured) .Params.featured }}
+    {{ if and (not $featured) .Params.hero }}
       {{ $featured = . }}
+    {{ end }}
+  {{ end }}
+  {{ if not $featured }}
+    {{ range $posts }}
+      {{ if and (not $featured) .Params.featured }}
+        {{ $featured = . }}
+      {{ end }}
     {{ end }}
   {{ end }}
   {{ if not $featured }}
@@ -127,6 +135,7 @@
   {{ with $featured }}
     {{ with .Params.image }}
       {{ $lcpImage = . }}
+      {{ $lcpSize = "480x webp" }}
     {{ end }}
   {{ end }}
 {{ else if .IsPage }}
@@ -138,8 +147,14 @@
 {{ with $lcpImage }}
   {{ $cleanImg := strings.TrimPrefix "/" . }}
   {{ with resources.Get $cleanImg }}
-    {{ $lcpWebp := .Resize "545x webp" }}
-    <link rel="preload" as="image" type="image/webp" href="{{ $lcpWebp.RelPermalink }}" fetchpriority="high" />
+    {{ if $.IsHome }}
+      {{ $lcpWebp := .Resize $lcpSize }}
+      <link rel="preload" as="image" type="image/webp" href="{{ $lcpWebp.RelPermalink }}" fetchpriority="high" />
+    {{ else }}
+      {{ $lcpSm := .Resize "545x webp" }}
+      {{ $lcpXl := .Resize "760x webp" }}
+      <link rel="preload" as="image" type="image/webp" imagesrcset="{{ $lcpSm.RelPermalink }} 545w, {{ $lcpXl.RelPermalink }} 760w" imagesizes="(max-width: 575px) 545px, 760px" fetchpriority="high" />
+    {{ end }}
   {{ end }}
 {{ end }}
 

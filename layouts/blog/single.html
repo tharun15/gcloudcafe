@@ -155,7 +155,7 @@
         {{ $image:= .Params.image }}
         {{ if $image }}
           <figure class="mx-auto max-w-[600px] overflow-hidden rounded-xl border border-slate-200/75 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900">
-            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "w-full h-auto max-h-[360px] object-contain block" "FetchPriority" "high" "Loading" "eager") }}
+            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "DisplayXL" "760x" "DisplayLG" "700x" "DisplayMD" "600x" "DisplaySM" "545x" "Class" "w-full h-auto max-h-[360px] object-contain block" "FetchPriority" "high" "Loading" "eager") }}
           </figure>
         {{ else }}
           <div class="blog-fallback-media min-h-[220px] sm:min-h-[260px] rounded-2xl">
