@@ -12,7 +12,7 @@ draft: false
 series: "Data Engineering on Google Cloud"
 series_order: 3
 series_description: "A practical architecture and hands-on guide to Google Cloud data engineering: Cloud Storage landing, BigLake external connections, partitioned and clustered BigQuery tables, dual-timestamp watermarks, materialized views, Time Travel recovery, authorized views, and streaming ingestion pipelines."
-series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
+series_image: "/images/series-images/data-engineering-gcp-cover.jpg"
 faqs:
   - question: "When should you use BigQuery Storage Write API over Pub/Sub BigQuery subscriptions?"
     answer: "Pub/Sub BigQuery subscriptions offer zero-code, serverless ingestion for landing raw event streams. The BigQuery Storage Write API is best when custom applications need persistent gRPC streaming with fine-grained batching or committed exactly-once stream semantics."

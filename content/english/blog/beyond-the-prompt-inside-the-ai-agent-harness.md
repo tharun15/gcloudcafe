@@ -13,7 +13,7 @@ draft: false
 series: "Harness Engineering for AI Agents"
 series_order: 1
 series_description: "A three-part journey: understand the harness behind a coding agent, learn to migrate between agent ecosystems, and design safe workflows involving multiple agents."
-series_image: "/images/series-images/harness-engineering-series.jpg"
+series_image: "/images/series-images/harness-engineering-cover.jpg"
 faqs:
   - question: "What is an AI agent harness?"
     answer: "The harness is the software around a model that manages its interaction with tools, files, context, permissions, execution, and feedback."

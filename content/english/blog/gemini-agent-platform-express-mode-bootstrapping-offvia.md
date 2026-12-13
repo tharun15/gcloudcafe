@@ -13,6 +13,8 @@ hero: false
 draft: false
 series: "Building AI Agents on Google Cloud"
 series_order: 1
+series_image: "/images/series-images/ai-agents-gcp-cover.jpg"
+series_description: "An architectural track for production AI agents on Google Cloud: Vertex AI Express Mode bootstrapping, Google ADK & MCP multi-agent swarms, and CI/CD evaluation runbooks."
 faqs:
   - question: "What is Vertex AI Express Mode?"
     answer: "Express Mode is a rapid-onboarding Google Cloud sandbox that uses API-key authentication and prototype quotas so teams can validate prompts, schemas, and agent workflows immediately before provisioning enterprise IAM, VPC, and billing hierarchies."

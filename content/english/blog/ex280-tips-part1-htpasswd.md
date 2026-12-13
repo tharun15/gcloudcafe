@@ -9,6 +9,8 @@ tags: ["Red Hat", "OpenShift", "EX280", "Tips", "HTPasswd", "Authentication"]
 author: tharun-vempati
 series: "EX280 – OpenShift Administrator Tips & Tricks"
 series_order: 1
+series_image: "/images/series-images/ex280-openshift-tips-cover.jpg"
+series_description: "Hands-on CLI workflows for Red Hat EX280 mastery: HTPasswd & RBAC auth, network policies & routes, persistent storage, deployments, and developer self-service."
 draft: false
 faqs:
   - question: "How do you configure HTPasswd identity provider in Red Hat OpenShift?"

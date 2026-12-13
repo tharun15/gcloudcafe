@@ -12,7 +12,7 @@ draft: false
 series: "Data Engineering on Google Cloud"
 series_order: 5
 series_description: "A practical architecture and hands-on guide to Google Cloud data engineering: Cloud Storage landing, BigLake external connections, partitioned and clustered BigQuery tables, streaming ingestion pipelines, and Medallion transformations with Dataform and dbt."
-series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
+series_image: "/images/series-images/data-engineering-gcp-cover.jpg"
 faqs:
   - question: "What is Google Cloud Dataform and how does it compare to dbt on GCP?"
     answer: "Dataform is Google Cloud's native, serverless SQLX transformation service managed inside GCP with native IAM. dbt is an open-source transformation framework with multi-cloud adapter support and a larger community ecosystem. Both compile dependency DAGs whose SQL executes inside BigQuery."

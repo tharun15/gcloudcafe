@@ -9,6 +9,8 @@ tags: ["Red Hat", "OpenShift", "EX280", "Certification", "Remote Exam"]
 author: tharun-vempati
 series: "Passing the OpenShift Administrator Exam"
 series_order: 1
+series_image: "/images/series-images/openshift-exam-guide-cover.jpg"
+series_description: "A complete blueprint for passing Red Hat EX280 on the first attempt—from remote exam workstation setup and time strategy to core OpenShift administration topics."
 draft: false
 faqs:
   - question: "What system requirements are needed for the remote Red Hat EX280 exam?"

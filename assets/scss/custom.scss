@@ -2000,11 +2000,14 @@ table {
 }
 
 /* Reimagined Cloud Brew: Explore Grid + Full-Screen Vertical Discovery Mode */
-#cloud-brew-section.pulse-hero-backdrop {
+#cloud-brew-section.pulse-hero-backdrop,
+#cloud-pulse-section.pulse-hero-backdrop {
   background: transparent !important;
 }
 #cloud-brew-section.pulse-hero-backdrop::before,
-#cloud-brew-section.pulse-hero-backdrop::after {
+#cloud-brew-section.pulse-hero-backdrop::after,
+#cloud-pulse-section.pulse-hero-backdrop::before,
+#cloud-pulse-section.pulse-hero-backdrop::after {
   display: none !important;
 }
 
@@ -2111,9 +2114,9 @@ table {
 @media (min-width: 768px) {
   .brew-tiktok-stage {
     display: block;
-    height: calc(100dvh - 13.5rem);
-    min-height: 560px;
-    max-height: 765px;
+    height: calc(100dvh - 14.5rem);
+    min-height: 580px;
+    max-height: 755px;
     overflow-x: hidden;
     overflow-y: auto;
     scroll-snap-type: y mandatory;

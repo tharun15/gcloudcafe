@@ -2365,23 +2365,23 @@
         var shareText = formatPulseLinkedInPost(p.title, cleanContentText, p.tags, p.link_url);
         var linkedinShareUrl = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(shareText);
 
-        var linkedinBtnHtml = '<a href="' + linkedinShareUrl + '" data-pulse-share-title="' + escapeHtml(p.title) + '" data-pulse-share-text="' + escapeHtml(shareText) + '" data-pulse-share-url="' + escapeHtml(originalUrl) + '" target="_blank" rel="noopener noreferrer" class="pulse-share-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#0a66c2]/10 hover:bg-[#0a66c2] text-[#0a66c2] hover:text-white transition-all no-underline shrink-0" title="Share pulse on LinkedIn">' +
+        var linkedinBtnHtml = '<a href="' + linkedinShareUrl + '" data-pulse-share-title="' + escapeHtml(p.title) + '" data-pulse-share-text="' + escapeHtml(shareText) + '" data-pulse-share-url="' + escapeHtml(originalUrl) + '" target="_blank" rel="noopener noreferrer" class="pulse-share-btn inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-xl text-xs font-bold bg-[#0a66c2]/10 hover:bg-[#0a66c2] text-[#0a66c2] hover:text-white transition-all no-underline shrink-0" title="Share pulse on LinkedIn">' +
           '<i class="fa-brands fa-linkedin text-sm"></i> Share' +
         '</a>';
 
-        var inspectBtnHtml = '<button type="button" data-pulse-inspect="' + escapeHtml(p.id) + '" class="pulse-inspect-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold font-mono bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all border-0 cursor-pointer shrink-0" title="Inspect full update & share">' +
+        var inspectBtnHtml = '<button type="button" data-pulse-inspect="' + escapeHtml(p.id) + '" class="pulse-inspect-btn inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-xl text-xs font-bold font-mono bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all border-0 cursor-pointer shrink-0" title="Inspect full update & share">' +
           '<i class="fa-solid fa-expand text-[10px]"></i> Inspect' +
         '</button>';
 
         var cardTransitionName = 'pulse-card-' + escapeHtml(String(p.id).replace(/[^a-zA-Z0-9_-]/g, ''));
-        html += '<div id="pulse-' + escapeHtml(p.id) + '" data-pulse-id="' + escapeHtml(p.id) + '" style="view-transition-name: ' + cardTransitionName + ';" class="cloud-pulse-card scroll-mt-28 bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between transition-all group">' +
+        html += '<div id="pulse-' + escapeHtml(p.id) + '" data-pulse-id="' + escapeHtml(p.id) + '" style="view-transition-name: ' + cardTransitionName + ';" class="cloud-pulse-card scroll-mt-28 bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_28px_-12px_rgba(15,23,42,0.12)] flex flex-col justify-between transition-all group">' +
           '<div>' +
             '<div class="flex items-center justify-between gap-2 mb-3">' +
               rankBadge +
-              '<span class="font-mono text-xs text-slate-500 dark:text-slate-400">' + formatDate(p.created_at) + '</span>' +
+              '<span class="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">' + formatDate(p.created_at) + '</span>' +
             '</div>' +
-            '<h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3 leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors cursor-pointer" data-pulse-inspect="' + escapeHtml(p.id) + '">' + titleHtml + '</h4>' +
-            '<div class="mb-4 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">' + 
+            '<h4 class="text-[1.125rem] sm:text-[1.0625rem] font-extrabold tracking-[-0.015em] text-slate-950 dark:text-white mb-3 leading-[1.3] group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors cursor-pointer" style="text-wrap: balance;" data-pulse-inspect="' + escapeHtml(p.id) + '">' + titleHtml + '</h4>' +
+            '<div class="mb-4 space-y-2 text-[0.9375rem] sm:text-[0.875rem] text-slate-600 dark:text-slate-300 leading-[1.6] font-normal">' + 
               formatPulseContentToHtml(cleanContentText) + 
             '</div>' +
             eventLinkHtml +
