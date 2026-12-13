@@ -12,7 +12,7 @@ draft: false
 series: "Data Engineering on Google Cloud"
 series_order: 7
 series_description: "A practical architecture and hands-on guide to Google Cloud data engineering: Cloud Storage landing, BigLake external connections, partitioned and clustered BigQuery tables, streaming ingestion pipelines, Medallion transformations, and Dataform SQLX pipelines."
-series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
+series_image: "/images/series-images/data-engineering-gcp-cover.jpg"
 faqs:
   - question: "What is the difference between Managed Service for Apache Airflow (Cloud Composer) and Cloud Workflows?"
     answer: "Cloud Composer (Managed Apache Airflow) is built for complex batch DAGs, backfills, sensor dependencies, and cross-system ETL. Cloud Workflows is a lightweight, serverless YAML state machine ideal for event-driven API orchestration with near-zero idle cost."

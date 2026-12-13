@@ -12,7 +12,7 @@ draft: false
 series: "Data Engineering on Google Cloud"
 series_order: 1
 series_description: "A practical architecture and hands-on guide to Google Cloud data engineering: Cloud Storage landing, BigLake external connections, partitioned and clustered BigQuery tables, streaming ingestion pipelines, and Medallion transformations with Dataform and dbt."
-series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
+series_image: "/images/series-images/data-engineering-gcp-cover.jpg"
 faqs:
   - question: "What are the four Cloud Storage classes in Google Cloud and when should you use each?"
     answer: "Standard Storage is designed for frequently accessed data with zero retrieval fees. Nearline Storage is for data accessed once a month. Coldline Storage is for data accessed once a quarter. Archive Storage is for long-term disaster recovery accessed less than once a year."

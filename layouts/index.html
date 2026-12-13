@@ -41,8 +41,15 @@
     {{ $firstPart := index $sortedParts 0 }}
     {{ $coverImage := "" }}
     {{ range $sortedParts }}
-      {{ if and (not $coverImage) .Params.image }}
-        {{ $coverImage = .Params.image }}
+      {{ if and (not $coverImage) .Params.series_image }}
+        {{ $coverImage = .Params.series_image }}
+      {{ end }}
+    {{ end }}
+    {{ if not $coverImage }}
+      {{ range $sortedParts }}
+        {{ if and (not $coverImage) .Params.image }}
+          {{ $coverImage = .Params.image }}
+        {{ end }}
       {{ end }}
     {{ end }}
     {{ $trackCards = $trackCards | append (dict
@@ -461,7 +468,7 @@
           {{ $trackSlug := $track.Slug }}
           {{ $firstPost := $track.First }}
           {{ $isComplete := ge $track.Count 2 }}
-          {{ $trackDesc := $firstPost.Params.description | default $firstPost.Summary | plainify | truncate 130 }}
+          {{ $trackDesc := $firstPost.Params.series_description | default ($firstPost.Params.description | default $firstPost.Summary | plainify) | truncate 135 }}
           {{ $slideNum := add $tIdx 1 }}
           <article role="group"
                    aria-roledescription="slide"

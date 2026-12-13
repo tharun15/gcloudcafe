@@ -12,7 +12,7 @@ draft: false
 series: "Data Engineering on Google Cloud"
 series_order: 2
 series_description: "A practical architecture and hands-on guide to Google Cloud data engineering: Cloud Storage landing, BigLake external connections, partitioned and clustered BigQuery tables, dual-timestamp watermarks, materialized views, Time Travel recovery, and authorized views."
-series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
+series_image: "/images/series-images/data-engineering-gcp-cover.jpg"
 faqs:
   - question: "How do you load CSV or JSON data from Cloud Storage into BigQuery using the CLI?"
     answer: "Run bq load --source_format=NEWLINE_DELIMITED_JSON --autodetect mydataset.mytable gs://mybucket/data/*.json. BigQuery provisions background compute to ingest and columnarize the files into Capacitor format."

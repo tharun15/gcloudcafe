@@ -12,7 +12,7 @@ draft: false
 series: "Data Engineering on Google Cloud"
 series_order: 4
 series_description: "A practical architecture and hands-on guide to Google Cloud data engineering: Cloud Storage landing, BigLake external connections, partitioned and clustered BigQuery tables, dual-timestamp watermarks, materialized views, Time Travel recovery, authorized views, and streaming ingestion pipelines."
-series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
+series_image: "/images/series-images/data-engineering-gcp-cover.jpg"
 faqs:
   - question: "How does a Dead-Letter Queue (DLQ) work in streaming data ingestion?"
     answer: "When an incoming message fails schema validation or JSON parsing, instead of crashing workers or dropping data, the pipeline tags it with error metadata and routes it to a separate quarantine table or DLQ topic for audit and replay."

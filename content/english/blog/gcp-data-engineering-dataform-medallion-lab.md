@@ -12,7 +12,7 @@ draft: false
 series: "Data Engineering on Google Cloud"
 series_order: 6
 series_description: "A practical architecture and hands-on guide to Google Cloud data engineering: Cloud Storage landing, BigLake external connections, partitioned and clustered BigQuery tables, streaming ingestion pipelines, Medallion transformations, and Dataform SQLX pipelines."
-series_image: "/images/series-images/gcp-data-engineering-series-poster.jpg"
+series_image: "/images/series-images/data-engineering-gcp-cover.jpg"
 faqs:
   - question: "How do you write data quality assertions in Google Cloud Dataform?"
     answer: "Declare built-in assertions (uniqueKey, nonNull, rowConditions) inside a SQLX config block, or create a dedicated type: 'assertion' SQLX file that queries invalid rows. Any returned row fails the assertion and blocks dependent downstream models."
