@@ -12,20 +12,20 @@
     <div class="container article-layout-container">
       <!-- Breadcrumbs -->
       <nav aria-label="breadcrumb" class="mb-4 sm:mb-5 pt-1 sm:pt-2 mx-auto max-w-[780px]">
-        <div class="flex items-center gap-1.5 sm:gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 flex-wrap">
-          <a href="{{ site.Home.RelPermalink }}" class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors inline-flex items-center gap-1.5 py-0.5 text-xs sm:text-[13px]">
-            <i class="fa-solid fa-house text-[11px] text-slate-400 dark:text-slate-500" aria-hidden="true"></i>
+        <div class="flex items-center gap-1.5 sm:gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 flex-wrap">
+          <a href="{{ site.Home.RelPermalink }}" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors inline-flex items-center gap-1.5 py-1 sm:py-0.5 text-[0.875rem] sm:text-[0.8125rem]">
+            <i class="fa-solid fa-house text-xs sm:text-[11px] text-slate-400 dark:text-slate-500" aria-hidden="true"></i>
             <span>Home</span>
           </a>
-          <span class="text-slate-300 dark:text-slate-700 text-xs">/</span>
-          <a href="{{ `blog/` | relLangURL }}" class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors py-0.5 text-xs sm:text-[13px]">{{ i18n "breadcrumb_articles" }}</a>
+          <span class="text-slate-300 dark:text-slate-700 text-xs" aria-hidden="true">/</span>
+          <a href="{{ `blog/` | relLangURL }}" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors py-1 sm:py-0.5 text-[0.875rem] sm:text-[0.8125rem]">{{ i18n "breadcrumb_articles" }}</a>
           {{ with .Params.series }}
-            <span class="text-slate-300 dark:text-slate-700 text-xs">/</span>
-            <a href="{{ `series/` | relLangURL }}" class="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors py-0.5 text-xs sm:text-[13px]">Series</a>
+            <span class="text-slate-300 dark:text-slate-700 text-xs" aria-hidden="true">/</span>
+            <a href="{{ `series/` | relLangURL }}" class="text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors py-1 sm:py-0.5 text-[0.875rem] sm:text-[0.8125rem]">Series</a>
           {{ else }}
             {{ if .Params.categories }}
-              <span class="text-slate-300 dark:text-slate-700 text-xs">/</span>
-              <a href="{{ `categories/` | relLangURL }}{{ index .Params.categories 0 | urlize | lower }}/" class="text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors py-0.5 text-xs sm:text-[13px]" aria-current="page">
+              <span class="text-slate-300 dark:text-slate-700 text-xs" aria-hidden="true">/</span>
+              <a href="{{ `categories/` | relLangURL }}{{ index .Params.categories 0 | urlize | lower }}/" class="text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors py-1 sm:py-0.5 text-[0.875rem] sm:text-[0.8125rem]" aria-current="page">
                 {{ index .Params.categories 0 | humanize }}
               </a>
             {{ end }}
@@ -62,10 +62,10 @@
           <div class="mb-3.5 flex items-center gap-2.5 flex-wrap">
             {{ if $seriesName }}
               <a href="{{ `series/` | relLangURL }}#{{ $seriesName | urlize }}"
-                 class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1 rounded-xl sm:rounded-full bg-sky-50/80 dark:bg-sky-950/40 hover:bg-sky-100/80 dark:hover:bg-sky-950/70 border border-sky-200/70 dark:border-sky-800/60 text-slate-700 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 font-mono text-xs transition-colors group/serieslink no-underline max-w-full"
+                 class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-full bg-sky-50/80 dark:bg-sky-950/40 hover:bg-sky-100/80 dark:hover:bg-sky-950/70 border border-sky-200/70 dark:border-sky-800/60 text-slate-800 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300 font-mono text-[0.8125rem] sm:text-xs transition-colors group/serieslink no-underline max-w-full"
                  title="View entire series">
                 <span class="inline-flex items-center gap-1.5 min-w-0">
-                  <i class="fa-solid fa-layer-group text-[11px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
+                  <i class="fa-solid fa-layer-group text-xs sm:text-[11px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
                   <span class="font-semibold leading-snug">{{ $seriesName }}</span>
                 </span>
                 <span class="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
@@ -76,40 +76,40 @@
             {{ end }}
             {{ if $primaryCat }}
               <a href="{{ `categories/` | relLangURL }}{{ $primaryCat | urlize | lower }}/"
-                 class="font-mono text-[11.5px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
+                 class="font-mono text-xs sm:text-[0.75rem] font-semibold uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
                 {{ $primaryCat | humanize }}
               </a>
             {{ end }}
           </div>
         {{ end }}
 
-        <h1 class="mb-3 sm:mb-4 text-[1.625rem] sm:text-3xl md:text-[2.35rem] font-extrabold tracking-tight leading-[1.18]" style="text-wrap: balance;">
+        <h1 class="mb-3.5 sm:mb-4 text-[1.75rem] sm:text-3xl md:text-[2.35rem] font-extrabold tracking-tight leading-[1.18]" style="text-wrap: balance;">
           {{ $cleanTitle }}
         </h1>
 
-        <p class="mb-5 sm:mb-6 max-w-3xl text-base sm:text-[17.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+        <p class="mb-5 sm:mb-6 max-w-3xl text-[1.0625rem] sm:text-[1.125rem] leading-[1.6] text-slate-600 dark:text-slate-300" style="text-wrap: pretty;">
           {{ .Params.description | default .Summary | plainify }}
         </p>
 
-        <div class="blog-meta-list-container mb-6 sm:mb-7 border-t border-b border-slate-200/80 dark:border-slate-800/80 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <ul class="blog-meta-list flex flex-wrap items-center gap-x-4 gap-y-1.5 list-none p-0 m-0">
-            <li class="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 font-medium">
+        <div class="blog-meta-list-container mb-6 sm:mb-7 border-t border-b border-slate-200/80 dark:border-slate-800/80 py-3.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <ul class="blog-meta-list flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1.5 list-none p-0 m-0">
+            <li class="inline-flex items-center gap-1.5 text-[0.875rem] sm:text-xs text-slate-700 dark:text-slate-300 font-medium">
               <a class="blog-focus-ring font-semibold text-slate-900 dark:text-white hover:text-sky-600 dark:hover:text-sky-400 no-underline" href="{{ `authors/` | relLangURL }}{{ $authorSlug | urlize }}/">
                 {{ $authorName }}
               </a>
             </li>
             <li class="text-slate-300 dark:text-slate-700 select-none" aria-hidden="true">·</li>
-            <li class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 font-normal">
+            <li class="inline-flex items-center gap-1.5 text-[0.8125rem] sm:text-xs font-mono text-slate-600 dark:text-slate-300 font-normal">
               {{ time.Format ":date_long" .PublishDate }}
             </li>
             {{ if and .Lastmod (ne .Lastmod .PublishDate) }}
             <li class="text-slate-300 dark:text-slate-700 select-none" aria-hidden="true">·</li>
-            <li class="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-mono font-normal">
+            <li class="inline-flex items-center gap-1 text-[0.8125rem] sm:text-xs text-emerald-700 dark:text-emerald-400 font-mono font-normal">
               <span>Updated {{ time.Format ":date_medium" .Lastmod }}</span>
             </li>
             {{ end }}
             <li class="text-slate-300 dark:text-slate-700 select-none" aria-hidden="true">·</li>
-            <li class="inline-flex items-center gap-1 text-xs font-mono text-slate-500 dark:text-slate-400 font-normal">
+            <li class="inline-flex items-center gap-1 text-[0.8125rem] sm:text-xs font-mono text-slate-600 dark:text-slate-300 font-normal">
               {{ .ReadingTime }} {{ i18n "min_read" }}
             </li>
           </ul>
@@ -123,7 +123,7 @@
               data-article-title="{{ .Title }}"
               data-article-category="{{ if .Params.categories }}{{ index .Params.categories 0 }}{{ else }}Cloud{{ end }}"
               data-article-readtime="{{ .ReadingTime }} {{ i18n "min_read" }}"
-              class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-0 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 sm:px-2.5 text-[0.8125rem] sm:text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
               aria-label='{{ i18n "save_for_later" | default "Save for later" }}'
               title="{{ i18n "save_for_later" }}">
               <i class="fa-regular fa-bookmark text-xs" aria-hidden="true"></i>
@@ -134,7 +134,7 @@
               href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | safeURL }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-[#0a66c2] dark:hover:text-sky-400 px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer no-underline"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-0 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-[#0a66c2] dark:hover:text-sky-400 px-3 py-1.5 sm:px-2.5 text-[0.8125rem] sm:text-xs font-medium transition-colors whitespace-nowrap cursor-pointer no-underline"
               aria-label="{{ i18n `share_on_linkedin` }}"
               title="{{ i18n `share_on_linkedin` }}">
               <i class="fa-brands fa-linkedin text-xs" aria-hidden="true"></i>
@@ -144,7 +144,7 @@
             <button
               type="button"
               data-copy-permalink="{{ .Permalink }}"
-              class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-0 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 sm:px-2.5 text-[0.8125rem] sm:text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
               aria-label="{{ i18n `copy_link` }}">
               <i class="fa-regular fa-copy text-xs" aria-hidden="true"></i>
               <span>{{ i18n "copy_link" }}</span>
@@ -154,8 +154,8 @@
 
         {{ $image:= .Params.image }}
         {{ if $image }}
-          <figure class="mx-auto max-w-[600px] overflow-hidden rounded-xl border border-slate-200/75 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900">
-            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "DisplayXL" "760x" "DisplayLG" "700x" "DisplayMD" "600x" "DisplaySM" "545x" "Class" "w-full h-auto max-h-[360px] object-contain block" "FetchPriority" "high" "Loading" "eager") }}
+          <figure class="mx-auto max-w-[600px] overflow-hidden rounded-xl border border-slate-200/75 dark:border-slate-800/80 bg-slate-950/5 dark:bg-slate-900">
+            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "DisplayXL" "760x" "DisplayLG" "700x" "DisplayMD" "600x" "DisplaySM" "545x" "Class" "w-full aspect-[16/8.5] sm:aspect-auto h-auto max-h-[200px] sm:max-h-[360px] object-cover sm:object-contain block" "FetchPriority" "high" "Loading" "eager") }}
           </figure>
         {{ else }}
           <div class="blog-fallback-media min-h-[220px] sm:min-h-[260px] rounded-2xl">
@@ -207,10 +207,10 @@
           {{ $tags := .Params.tags }}
           {{ if $tags }}
             <div class="pt-6 pb-7 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-2">
-              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">{{ i18n "tags_label" }}</span>
+              <span class="font-mono text-xs sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">{{ i18n "tags_label" }}</span>
               {{ range $tags }}
                 <a
-                  class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 no-underline transition-colors"
+                  class="inline-flex items-center min-h-[38px] sm:min-h-0 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-md text-[0.8125rem] sm:text-xs font-mono text-slate-700 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/70 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 no-underline transition-colors"
                   href="{{ `tags/` | relLangURL }}{{ . | urlize | lower }}/">
                   #{{ . | humanize }}
                 </a>

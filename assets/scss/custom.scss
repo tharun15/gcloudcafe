@@ -1395,7 +1395,11 @@ body.header-hidden .hub-nav-ribbon {
    MOBILE VIEWPORT CONTAINMENT & MODERN TYPOGRAPHY ENGINE
    ========================================================================== */
 
+/* Override Hugoplate base.scss `text-base-sm` (12.8px / -20% mobile root shrink).
+   Keeping root at 100% (16px default) eliminates ant-sized rem text on mobile
+   and honors user browser/OS font-size preferences (WCAG 1.4.4 / MWG typography). */
 html {
+  font-size: 100% !important;
   scroll-padding-top: 5.5rem;
 }
 
@@ -3112,52 +3116,78 @@ table {
 
 @media (max-width: 639px) {
   .blog-article-content {
-    font-size: 1rem !important; /* 16px optimal mobile measure (~48-55 chars/line) */
+    font-size: 1.09375rem !important; /* 17.5px Medium / Substack mobile reading standard */
     line-height: 1.72 !important;
+    letter-spacing: -0.002em !important;
+    overflow-wrap: break-word;
 
     p,
     div p,
     [class*="text-"] p,
     li {
-      font-size: 1rem !important;
+      font-size: 1.09375rem !important;
       line-height: 1.72 !important;
+      text-wrap: pretty;
     }
 
     p,
     div p,
     [class*="text-"] p {
-      margin-bottom: 1.15rem !important;
+      margin-bottom: 1.35rem !important;
+    }
+
+    li {
+      margin-bottom: 0.6rem !important;
     }
 
     h1 {
-      font-size: 1.55rem !important;
-      margin-top: 2rem !important;
+      font-size: 1.75rem !important;
+      line-height: 1.2 !important;
+      margin-top: 2.15rem !important;
+      text-wrap: balance;
     }
 
     h2 {
-      font-size: 1.35rem !important;
-      margin-top: 2rem !important;
-      margin-bottom: 0.7rem !important;
+      font-size: 1.45rem !important;
+      line-height: 1.26 !important;
+      margin-top: 2.25rem !important;
+      margin-bottom: 0.8rem !important;
+      text-wrap: balance;
     }
 
     h3 {
-      font-size: 1.15rem !important;
-      margin-top: 1.6rem !important;
-      margin-bottom: 0.5rem !important;
+      font-size: 1.225rem !important;
+      line-height: 1.32 !important;
+      margin-top: 1.75rem !important;
+      margin-bottom: 0.55rem !important;
+      text-wrap: balance;
     }
 
     h4 {
-      font-size: 1.05rem !important;
-      margin-top: 1.35rem !important;
+      font-size: 1.1rem !important;
+      line-height: 1.38 !important;
+      margin-top: 1.45rem !important;
     }
 
     blockquote {
-      padding: 0.95rem 1.1rem !important;
-      margin: 1.35rem 0 !important;
+      padding: 1rem 1.15rem !important;
+      margin: 1.5rem 0 !important;
 
       p {
-        font-size: 0.95rem !important;
+        font-size: 1.03125rem !important;
+        line-height: 1.68 !important;
       }
+    }
+
+    figcaption {
+      font-size: 0.84375rem !important;
+      line-height: 1.5 !important;
+    }
+
+    /* Keep inline post images balanced on mobile so prose remains dominant */
+    img:not(.icon):not(.gcp-icon):not(.inline-icon):not(.author-avatar):not([class*='avatar']) {
+      margin: 1.35rem auto !important;
+      border-radius: 12px !important;
     }
   }
 }

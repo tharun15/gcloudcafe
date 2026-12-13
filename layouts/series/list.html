@@ -86,16 +86,16 @@
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 lg:py-7">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-[11px] font-mono font-semibold text-sky-200 mb-2 tabular-nums">
-          <i class="fa-solid fa-graduation-cap text-[10px] text-sky-400" aria-hidden="true"></i>
+        <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-2.5 sm:py-0.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-[11px] font-mono font-semibold text-sky-200 mb-2 tabular-nums">
+          <i class="fa-solid fa-graduation-cap text-xs sm:text-[10px] text-sky-400" aria-hidden="true"></i>
           <span>{{ $allCount }} Learning Tracks · {{ $totalPartsAcrossSite }} Parts · ~{{ $totalMinutesAcrossSite }} min</span>
         </div>
 
-        <h1 id="series-tracks-heading" class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-[-0.025em] text-white leading-[1.15] mb-1.5 m-0">
+        <h1 id="series-tracks-heading" class="text-[1.75rem] sm:text-3xl lg:text-[32px] font-extrabold tracking-[-0.025em] text-white leading-[1.15] mb-2 sm:mb-1.5 m-0" style="text-wrap: balance;">
           Engineering <span class="text-sky-400">Series</span>
         </h1>
 
-        <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-xl m-0">
+        <p class="text-[0.9375rem] sm:text-sm text-slate-200/95 leading-[1.58] max-w-xl m-0" style="text-wrap: pretty;">
           Go beyond individual articles. Follow structured learning journeys to master key cloud technologies and build real-world production skills.
         </p>
       </div>
@@ -109,24 +109,24 @@
     <div class="bytedepth-container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Prominent Unified Search & Domain Filter Bar -->
-      <div class="space-y-2.5 mb-5">
+      <div class="space-y-3 sm:space-y-2.5 mb-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-          <!-- Prominent Search Input -->
+          <!-- Prominent Search Input (16px on mobile prevents iOS Safari auto-zoom) -->
           <div class="relative flex-1 lg:max-w-md">
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
-              <i class="fa-solid fa-magnifying-glass text-xs" aria-hidden="true"></i>
+              <i class="fa-solid fa-magnifying-glass text-sm sm:text-xs" aria-hidden="true"></i>
             </span>
             <input
               type="text"
               id="series-search-input"
-              placeholder="Search series, topics, or parts..."
+              placeholder="Search series, topics, or parts…"
               autocomplete="off"
-              class="w-full pl-10 pr-9 py-2.5 text-sm rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 transition-all"
+              class="w-full min-h-[44px] sm:min-h-0 pl-10 pr-10 py-2.5 text-base sm:text-sm rounded-full bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 transition-all"
             />
             <button
               id="series-search-clear"
               type="button"
-              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer text-xs border-0 bg-transparent"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer text-sm sm:text-xs border-0 bg-transparent"
               aria-label="Clear search">
               <i class="fa-solid fa-xmark"></i>
             </button>
@@ -138,40 +138,40 @@
                aria-label="Filter series by technical domain">
             <button type="button"
                     data-series-filter="all"
-                    class="series-filter-btn is-active category-tab-active inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    class="series-filter-btn is-active category-tab-active inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-0 px-4 py-2 rounded-full text-[0.875rem] sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="true"
                     role="tab">
               <span>All Series ({{ $allCount }})</span>
             </button>
             <button type="button"
                     data-series-filter="google-cloud"
-                    class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    class="series-filter-btn inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-0 px-4 py-2 rounded-full text-[0.875rem] sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="false"
                     role="tab">
-              <i class="fa-brands fa-google text-[11px]" aria-hidden="true"></i>
+              <i class="fa-brands fa-google text-xs sm:text-[11px]" aria-hidden="true"></i>
               <span>Google Cloud ({{ $gcpCount }})</span>
             </button>
             <button type="button"
                     data-series-filter="security"
-                    class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    class="series-filter-btn inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-0 px-4 py-2 rounded-full text-[0.875rem] sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="false"
                     role="tab">
-              <i class="fa-solid fa-shield-halved text-[11px]" aria-hidden="true"></i>
+              <i class="fa-solid fa-shield-halved text-xs sm:text-[11px]" aria-hidden="true"></i>
               <span>Security &amp; PKI ({{ $secCount }})</span>
             </button>
             <button type="button"
                     data-series-filter="devops"
-                    class="series-filter-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    class="series-filter-btn inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-0 px-4 py-2 rounded-full text-[0.875rem] sm:text-[13px] font-semibold bg-white dark:bg-[#0c1220] text-slate-700 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 hover:border-sky-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     aria-selected="false"
                     role="tab">
-              <i class="fa-solid fa-cubes text-[11px]" aria-hidden="true"></i>
+              <i class="fa-solid fa-cubes text-xs sm:text-[11px]" aria-hidden="true"></i>
               <span>Containers &amp; DevOps ({{ $devopsCount }})</span>
             </button>
           </div>
         </div>
 
         <!-- Secondary Status & Expand All Strip -->
-        <div class="flex items-center justify-between gap-3 pt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div class="flex items-center justify-between gap-3 pt-1 text-[0.8125rem] sm:text-xs font-mono text-slate-600 dark:text-slate-300">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
             <span id="series-result-count">Showing all {{ $allCount }} series</span>
@@ -181,8 +181,8 @@
             type="button"
             id="series-expand-all-btn"
             data-expanded="false"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-[#0c1220] hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-700 hover:text-sky-700 dark:text-slate-300 dark:hover:text-sky-300 border border-slate-200/90 dark:border-slate-800 transition-all cursor-pointer shrink-0">
-            <i class="fa-solid fa-angles-down text-[10px]" aria-hidden="true"></i>
+            class="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 px-3.5 py-1.5 sm:px-3 sm:py-1 rounded-lg text-[0.8125rem] sm:text-xs font-mono font-semibold bg-white dark:bg-[#0c1220] hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-700 hover:text-sky-700 dark:text-slate-200 dark:hover:text-sky-300 border border-slate-200/90 dark:border-slate-800 transition-all cursor-pointer shrink-0">
+            <i class="fa-solid fa-angles-down text-xs sm:text-[10px]" aria-hidden="true"></i>
             <span>Expand All Parts</span>
           </button>
         </div>
@@ -278,15 +278,15 @@
             data-search="{{ $searchHaystack }}"
             class="pub-track-card scroll-mt-24 series-card flex flex-col self-start w-full rounded-2xl bg-white dark:bg-[#0c1220] border border-slate-200/90 dark:border-slate-800/90 overflow-hidden shadow-sm hover:border-sky-300 dark:hover:border-sky-700 group">
 
-            <!-- 1. SERIES OVERVIEW FIRST (Larger Thumbnail Left + Hierarchy & Progress Right) -->
+            <!-- 1. SERIES OVERVIEW FIRST (Compact Strip on Mobile, 16:10 Thumbnail Left on Desktop) -->
             <div class="p-4 sm:p-5">
               <div class="flex flex-col sm:flex-row items-stretch gap-4 sm:gap-5">
-                <!-- Larger Visual 16:10 Thumbnail with Floating Status Pill -->
+                <!-- Balanced Thumbnail: Compact 2.35:1 Strip on Mobile so Content Commands the Card, 16:10 on Desktop -->
                 <a href="{{ $part1.RelPermalink }}"
-                   class="pub-card-media relative block w-full sm:w-52 md:w-56 aspect-[16/10] sm:self-center rounded-xl overflow-hidden bg-slate-950 shrink-0 border border-slate-200/80 dark:border-slate-800 no-underline group/cover">
+                   class="pub-card-media relative block w-full aspect-[2.35/1] max-h-[124px] sm:max-h-none sm:w-52 md:w-56 sm:aspect-[16/10] sm:self-center rounded-xl overflow-hidden bg-slate-950 shrink-0 border border-slate-200/80 dark:border-slate-800 no-underline group/cover">
                   <!-- Dynamic Learning Status Pill (Updates via localStorage progress) -->
                   <span data-series-status-pill
-                        class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm {{ if $isTrackComplete }}bg-emerald-600 text-white{{ else }}bg-amber-500 text-slate-950{{ end }}">
+                        class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs sm:text-[11px] font-semibold shadow-sm {{ if $isTrackComplete }}bg-emerald-600 text-white{{ else }}bg-amber-500 text-slate-950{{ end }}">
                     {{ if $isTrackComplete }}
                       <i class="fa-solid fa-circle-check text-[10px]" aria-hidden="true"></i>
                       <span>Full Track</span>
@@ -310,49 +310,49 @@
                   <div>
                     <!-- Topic Eyebrow + Optional Badges -->
                     <div class="flex items-center flex-wrap gap-2 mb-1.5">
-                      <span class="font-mono text-[11px] font-bold uppercase tracking-wider {{ $topicTextCls }}">
+                      <span class="font-mono text-xs sm:text-[11px] font-bold uppercase tracking-[0.06em] {{ $topicTextCls }}">
                         {{ $topicLabel }}
                       </span>
                       {{ if gt $labCount 0 }}
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10.5px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70">
-                          <i class="fa-solid fa-terminal text-[9px]" aria-hidden="true"></i>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-xs sm:text-[10.5px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70">
+                          <i class="fa-solid fa-terminal text-[10px] sm:text-[9px]" aria-hidden="true"></i>
                           {{ $labCount }} Lab{{ if gt $labCount 1 }}s{{ end }}
                         </span>
                       {{ end }}
                       {{ if eq $seriesKey $featuredSeriesKey }}
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10.5px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70">
-                          <i class="fa-solid fa-star text-[9px]" aria-hidden="true"></i>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-xs sm:text-[10.5px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70">
+                          <i class="fa-solid fa-star text-[10px] sm:text-[9px]" aria-hidden="true"></i>
                           Featured
                         </span>
                       {{ end }}
                     </div>
 
                     <!-- Series Headline -->
-                    <h2 class="text-lg sm:text-[19px] font-extrabold tracking-tight text-slate-950 dark:text-white leading-snug mb-1.5 m-0">
+                    <h2 class="text-[1.25rem] sm:text-[1.1875rem] font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.28] mb-2 sm:mb-1.5 m-0" style="text-wrap: balance;">
                       <a href="{{ $part1.RelPermalink }}" class="no-underline text-current hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
                         {{ $seriesKey }}
                       </a>
                     </h2>
 
                     <!-- Concise Overview Description -->
-                    <p class="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-3 m-0">
+                    <p class="text-[0.9375rem] sm:text-[0.875rem] text-slate-600 dark:text-slate-300 leading-[1.6] line-clamp-3 sm:line-clamp-2 mb-3.5 sm:mb-3 m-0" style="text-wrap: pretty;">
                       {{ $seriesDesc }}
                     </p>
                   </div>
 
                   <!-- Telemetry Row (Parts · Reading Time · Level) -->
-                  <div class="space-y-2.5">
-                    <div class="flex items-center flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-slate-600 dark:text-slate-400 tabular-nums">
+                  <div class="space-y-3 sm:space-y-2.5">
+                    <div class="flex items-center flex-wrap gap-x-3.5 gap-y-1 text-[0.8125rem] sm:text-xs font-mono text-slate-600 dark:text-slate-300 tabular-nums">
                       <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-file-lines text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+                        <i class="fa-regular fa-file-lines text-xs sm:text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
                         <span>{{ $totalParts }} Part{{ if gt $totalParts 1 }}s{{ end }}</span>
                       </span>
                       <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-clock text-[11px] text-slate-400" aria-hidden="true"></i>
+                        <i class="fa-regular fa-clock text-xs sm:text-[11px] text-slate-500 dark:text-slate-400" aria-hidden="true"></i>
                         <span>~{{ $totalMin }} min</span>
                       </span>
                       <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-signal text-[10px] text-amber-500" aria-hidden="true"></i>
+                        <i class="fa-solid fa-signal text-xs sm:text-[10px] text-amber-500" aria-hidden="true"></i>
                         <span>{{ $levelLabel }}</span>
                       </span>
                     </div>
@@ -360,9 +360,9 @@
                     <!-- Learning Progress Bar + Action Button -->
                     <div class="flex items-center justify-between gap-3 pt-1">
                       <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between text-[11px] font-mono mb-1 tabular-nums">
-                          <span data-series-progress-label class="text-slate-500 dark:text-slate-400 font-medium">Not started</span>
-                          <span data-series-progress-pct class="font-bold text-slate-700 dark:text-slate-300">0%</span>
+                        <div class="flex items-center justify-between text-xs sm:text-[11px] font-mono mb-1 tabular-nums">
+                          <span data-series-progress-label class="text-slate-600 dark:text-slate-300 font-medium">Not started</span>
+                          <span data-series-progress-pct class="font-bold text-slate-800 dark:text-slate-200">0%</span>
                         </div>
                         <div class="h-1.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
                           <div data-series-progress-bar
@@ -373,7 +373,7 @@
 
                       <a href="{{ $part1.RelPermalink }}"
                          data-series-cta
-                         class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-sky-600 dark:hover:bg-sky-500 text-sky-700 hover:text-white dark:text-sky-300 dark:hover:text-slate-950 border border-sky-300 dark:border-sky-700 hover:border-sky-600 text-xs font-semibold transition-all duration-200 no-underline">
+                         class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-4 py-2 sm:px-3.5 sm:py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-sky-600 dark:hover:bg-sky-500 text-sky-700 hover:text-white dark:text-sky-300 dark:hover:text-slate-950 border border-sky-300 dark:border-sky-700 hover:border-sky-600 text-[0.875rem] sm:text-xs font-semibold transition-all duration-200 no-underline">
                         <span data-series-cta-label>Start Track</span>
                         <span aria-hidden="true">→</span>
                       </a>
@@ -385,19 +385,19 @@
 
             <!-- 2. EXPANDABLE PART-BY-PART SYLLABUS DRAWER (Preserves Full Curriculum Detail) -->
             <details class="series-card-drawer border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/75 dark:bg-[#090e17]/70">
-              <summary class="flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 cursor-pointer select-none hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-colors">
-                <span class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  <i class="fa-solid fa-list-ol text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+              <summary class="flex items-center justify-between gap-2 min-h-[46px] sm:min-h-0 px-4 sm:px-5 py-3 sm:py-2.5 cursor-pointer select-none hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-colors">
+                <span class="inline-flex items-center gap-2 text-[0.875rem] sm:text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <i class="fa-solid fa-list-ol text-xs sm:text-[11px] text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
                   <span>Syllabus &amp; Lessons</span>
-                  <span class="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">({{ $totalParts }} {{ if eq $totalParts 1 }}part{{ else }}parts{{ end }})</span>
+                  <span class="font-mono text-[0.8125rem] sm:text-[11px] font-medium text-slate-600 dark:text-slate-400 tabular-nums">({{ $totalParts }} {{ if eq $totalParts 1 }}part{{ else }}parts{{ end }})</span>
                 </span>
-                <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400">
+                <span class="inline-flex items-center gap-1.5 text-[0.8125rem] sm:text-xs font-mono font-semibold text-sky-600 dark:text-sky-400">
                   <span>Inspect parts</span>
-                  <i class="fa-solid fa-chevron-down text-[10px] series-drawer-chevron transition-transform duration-200" aria-hidden="true"></i>
+                  <i class="fa-solid fa-chevron-down text-xs sm:text-[10px] series-drawer-chevron transition-transform duration-200" aria-hidden="true"></i>
                 </span>
               </summary>
 
-              <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 space-y-1.5" data-series-inline-list>
+              <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 space-y-2 sm:space-y-1.5" data-series-inline-list>
                 {{ range $idx, $p := $sorted }}
                   {{ $partNum := add $idx 1 }}
                   {{ $lessonTitle := $p.Title }}
@@ -406,18 +406,18 @@
                   {{ $lessonTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|Passing the Red Hat OpenShift Administrator|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $lessonTitle }}
                   {{ if eq (trim $lessonTitle " ") "" }}{{ $lessonTitle = $p.Title }}{{ end }}
                   {{ $isLab := or (in (lower $p.Title) "lab") (in (lower $p.Title) "hands-on") }}
-                  <div class="flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl bg-white dark:bg-[#0c1220] border border-slate-200/70 dark:border-slate-800/80 hover:border-sky-300 dark:hover:border-sky-700 transition-colors">
+                  <div class="flex items-center justify-between gap-2.5 min-h-[46px] sm:min-h-0 px-3 py-2.5 sm:px-2.5 sm:py-2 rounded-xl bg-white dark:bg-[#0c1220] border border-slate-200/70 dark:border-slate-800/80 hover:border-sky-300 dark:hover:border-sky-700 transition-colors">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
                       <button type="button"
                               data-part-toggle
                               data-part-url="{{ $p.RelPermalink }}"
                               aria-pressed="false"
                               title="Mark part {{ printf `%02d` $partNum }} as completed"
-                              class="w-6 h-6 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center font-mono text-[10.5px] font-bold text-slate-600 dark:text-slate-300 hover:border-emerald-500 hover:text-emerald-600 transition-colors shrink-0 cursor-pointer tabular-nums">
+                              class="w-8 h-8 sm:w-6 sm:h-6 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center font-mono text-xs sm:text-[10.5px] font-bold text-slate-700 dark:text-slate-200 hover:border-emerald-500 hover:text-emerald-600 transition-colors shrink-0 cursor-pointer tabular-nums">
                         <span data-part-num>{{ printf "%02d" $partNum }}</span>
                       </button>
                       <a href="{{ $p.RelPermalink }}"
-                         class="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 truncate no-underline transition-colors">
+                         class="text-[0.9375rem] sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 truncate no-underline transition-colors">
                         {{ $lessonTitle }}
                       </a>
                     </div>
