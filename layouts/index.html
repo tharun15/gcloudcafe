@@ -78,6 +78,30 @@
     {{ end }}
   {{ end }}
 
+  {{/* 5. Resolve Cloud Brew Deck for Quiet Homepage 60-Second Discovery Bridge */}}
+  {{ $brewPosts := sort (where (where site.RegularPages "Section" "brew") "Draft" false) "Date" "desc" }}
+  {{ $brewCount := len $brewPosts }}
+  {{ $latestBrew := false }}
+  {{ if gt $brewCount 0 }}
+    {{ $latestBrew = index $brewPosts 0 }}
+  {{ end }}
+
+  {{/* Build Safe JSON Index of All Learning Tracks for Netflix-Style Continue Learning Bar */}}
+  {{ $tracksProgressPayload := slice }}
+  {{ range $track := $trackCards }}
+    {{ $partEntries := slice }}
+    {{ range $pIdx, $p := $track.Parts }}
+      {{ $pNum := $p.Params.series_order | default (add $pIdx 1) }}
+      {{ $pTitle := $p.Title }}
+      {{ $pTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $pTitle }}
+      {{ $pTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $pTitle }}
+      {{ $pTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|Passing the Red Hat OpenShift Administrator|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $pTitle }}
+      {{ if eq (trim $pTitle " ") "" }}{{ $pTitle = $p.Title }}{{ end }}
+      {{ $partEntries = $partEntries | append (dict "url" $p.RelPermalink "title" $pTitle "num" $pNum "min" $p.ReadingTime) }}
+    {{ end }}
+    {{ $tracksProgressPayload = $tracksProgressPayload | append (dict "name" $track.Name "slug" $track.Slug "count" $track.Count "parts" $partEntries) }}
+  {{ end }}
+
   <!-- Main Publication Content Canvas (Pure Clean White / Deep Dark with Unified Left Axis & Generous Readability) -->
   <div class="bg-white dark:bg-[#080d19]">
   <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 pb-16 sm:pt-8 sm:pb-20" id="primary-content-column">
@@ -94,6 +118,129 @@
       <!-- PRIMARY READING STAGE (Flush left with masthead & Learning Tracks to maximize reading space & alignment) -->
       <section aria-labelledby="articles-heading" class="flex-1 min-w-0 lg:pr-10 xl:pr-14 lg:border-r lg:border-slate-200/70 dark:lg:border-slate-800/70 scroll-mt-24">
         <div class="w-full max-w-[920px]">
+
+        <!-- Conditional Netflix-Style "Continue Learning" Bar (Revealed ONLY for returning readers with localStorage progress) -->
+        <aside id="home-continue-learning-bar"
+               aria-label="Continue your learning track"
+               class="hidden mb-6 rounded-xl bg-slate-50/90 dark:bg-[#0c1426] border border-slate-200/85 dark:border-slate-800 px-4 py-3 sm:px-4.5 sm:py-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 mb-1">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-sky-700 dark:text-sky-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-500" aria-hidden="true"></span>
+                  <span>Continue Learning</span>
+                </span>
+                <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
+                <span id="home-continue-series-name" class="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white truncate"></span>
+                <span id="home-continue-progress-text" class="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums shrink-0"></span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-24 sm:w-28 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden shrink-0" aria-hidden="true">
+                  <div id="home-continue-progress-fill" class="h-full rounded-full bg-sky-600 dark:bg-sky-400 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <p id="home-continue-next-title" class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 truncate m-0"></p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <a id="home-continue-cta"
+                 href="{{ `series/` | relLangURL }}"
+                 class="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-4 py-1.5 rounded-full bg-slate-900 hover:bg-sky-600 dark:bg-sky-500/20 dark:hover:bg-sky-500 text-white dark:text-sky-200 dark:hover:text-slate-950 border border-slate-900 dark:border-sky-400/40 text-xs font-semibold no-underline transition-colors whitespace-nowrap">
+                <span id="home-continue-cta-label">Resume</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button type="button"
+                      id="home-continue-dismiss"
+                      aria-label="Dismiss continue learning banner"
+                      class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors cursor-pointer bg-transparent border-0">
+                <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </aside>
+        <script type="application/json" id="home-tracks-progress-data">{{ $tracksProgressPayload | jsonify | safeJS }}</script>
+        <script>
+          (function () {
+            function initHomeContinueLearning() {
+              var bar = document.getElementById('home-continue-learning-bar');
+              var dataEl = document.getElementById('home-tracks-progress-data');
+              if (!bar || !dataEl || bar.dataset.bound === '1') return;
+              bar.dataset.bound = '1';
+
+              try {
+                if (sessionStorage.getItem('gcloudcafe_continue_dismissed_v1') === '1') return;
+              } catch (e) {}
+
+              var completed = {};
+              try {
+                completed = JSON.parse(localStorage.getItem('gcloudcafe_series_progress_v1') || '{}') || {};
+              } catch (e) {}
+
+              var keys = Object.keys(completed);
+              if (!keys.length) return;
+
+              var tracks = [];
+              try {
+                tracks = JSON.parse(dataEl.textContent || '[]') || [];
+              } catch (e) {}
+
+              var best = null;
+              tracks.forEach(function (t) {
+                if (!t.parts || !t.parts.length) return;
+                var done = 0;
+                var latestTs = 0;
+                var nextPart = null;
+                for (var i = 0; i < t.parts.length; i++) {
+                  var p = t.parts[i];
+                  var ts = completed[p.url];
+                  if (ts) {
+                    done++;
+                    if (typeof ts === 'number' && ts > latestTs) latestTs = ts;
+                  } else if (!nextPart) {
+                    nextPart = p;
+                  }
+                }
+                if (done > 0 && nextPart) {
+                  if (!best || latestTs > best.latestTs) {
+                    best = { track: t, done: done, total: t.parts.length, nextPart: nextPart, latestTs: latestTs };
+                  }
+                }
+              });
+
+              if (!best) return;
+
+              var pct = Math.round((best.done / best.total) * 100);
+              var nameEl = document.getElementById('home-continue-series-name');
+              var progEl = document.getElementById('home-continue-progress-text');
+              var fillEl = document.getElementById('home-continue-progress-fill');
+              var nextEl = document.getElementById('home-continue-next-title');
+              var ctaEl = document.getElementById('home-continue-cta');
+              var ctaLbl = document.getElementById('home-continue-cta-label');
+              var dismissBtn = document.getElementById('home-continue-dismiss');
+
+              if (nameEl) nameEl.textContent = best.track.name;
+              if (progEl) progEl.textContent = best.done + '/' + best.total + ' read (' + pct + '%)';
+              if (fillEl) fillEl.style.width = pct + '%';
+              if (nextEl) nextEl.textContent = 'Up next: Part ' + best.nextPart.num + ' — ' + best.nextPart.title;
+              if (ctaEl) ctaEl.setAttribute('href', best.nextPart.url);
+              if (ctaLbl) ctaLbl.textContent = 'Resume Part ' + best.nextPart.num;
+
+              bar.classList.remove('hidden');
+
+              if (dismissBtn) {
+                dismissBtn.addEventListener('click', function () {
+                  bar.classList.add('hidden');
+                  try { sessionStorage.setItem('gcloudcafe_continue_dismissed_v1', '1'); } catch (e) {}
+                });
+              }
+            }
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', initHomeContinueLearning);
+            } else {
+              initHomeContinueLearning();
+            }
+          })();
+        </script>
 
         <!-- Lead Flagship Deep Dive (Borderless Editorial Spotlight with Compact Right Artwork) -->
         {{ with $featured }}
@@ -1029,7 +1176,46 @@
         </section>
         {{ end }}
 
-        <!-- Widget 2: Understated Secondary Community Digest -->
+        <!-- Widget 2: Understated 60-Second Cloud Brew Discovery Bridge -->
+        {{ with $latestBrew }}
+          {{ $brewSlug := .File.ContentBaseName }}
+          <section aria-labelledby="sidebar-brew-heading" class="pt-6 border-t border-slate-100 dark:border-slate-800/70">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2 lg:gap-1.5">
+                <i class="fa-solid fa-mug-hot text-sky-600 dark:text-sky-400 text-sm lg:text-[11px]" aria-hidden="true"></i>
+                <h2 id="sidebar-brew-heading" class="font-mono text-[0.8125rem] lg:text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-slate-700 lg:text-slate-500 dark:text-slate-300 lg:dark:text-slate-400 m-0">
+                  60-Second Brew
+                </h2>
+              </div>
+              <a href="{{ `brew/` | relLangURL }}" class="inline-flex items-center min-h-[44px] lg:min-h-0 text-[0.875rem] lg:text-[0.75rem] font-semibold lg:font-medium text-sky-600 lg:text-slate-400 dark:text-sky-400 lg:dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
+                All {{ $brewCount }} →
+              </a>
+            </div>
+
+            <a href="{{ `brew/` | relLangURL }}#{{ $brewSlug }}"
+               class="group block rounded-xl bg-slate-50/85 dark:bg-[#0c1426] border border-slate-200/80 dark:border-slate-800/85 hover:border-sky-300 dark:hover:border-sky-700 p-4 lg:p-3.5 transition-all no-underline">
+              <div class="flex items-center gap-1.5 font-mono text-[0.75rem] lg:text-[0.6875rem] text-slate-500 dark:text-slate-400 mb-1.5 tabular-nums">
+                <span class="font-semibold text-sky-700 dark:text-sky-400">{{ .Params.topic | default "Cloud Brew" }}</span>
+                <span aria-hidden="true">·</span>
+                <span>{{ .Params.shot_time | default "60 sec" }}</span>
+              </div>
+              <h3 class="text-[1rem] lg:text-[0.84375rem] font-bold text-slate-950 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-[1.35] line-clamp-2 mb-1.5 m-0 transition-colors">
+                {{ .Title }}
+              </h3>
+              {{ with .Params.takeaway }}
+                <p class="text-[0.875rem] lg:text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-2.5 m-0">
+                  {{ . }}
+                </p>
+              {{ end }}
+              <span class="inline-flex items-center gap-1 font-mono text-xs lg:text-[11px] font-semibold text-sky-700 dark:text-sky-400">
+                <span>Read in 60s</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </section>
+        {{ end }}
+
+        <!-- Widget 3: Understated Secondary Community Digest -->
         <section aria-labelledby="newsletter-heading" class="pt-6 border-t border-slate-100 dark:border-slate-800/70">
           <h2 id="newsletter-heading" class="text-[1.0625rem] lg:text-[0.84375rem] font-bold lg:font-semibold text-slate-900 lg:text-slate-800 dark:text-slate-100 lg:dark:text-slate-200 tracking-tight mb-1.5 lg:mb-1 m-0">
             Join the GCloudCafe Community
