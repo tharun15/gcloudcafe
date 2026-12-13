@@ -1,4 +1,4 @@
-@import "fontawesome.scss";
+/* FontAwesome 6 is loaded non-blocking via layouts/partials/essentials/style.html */
 /* ==========================================================================
    GCLOUD CAFE PROFESSIONAL DESIGN SYSTEM & CUSTOM STYLES
    ========================================================================== */
@@ -4059,6 +4059,21 @@ table {
     border-bottom-color: #38bdf8 !important;
     background: transparent !important;
     box-shadow: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .medium-topic-tabs {
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  .medium-topic-tabs .pulse-filter-chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.65rem 0.6rem !important;
+    font-size: 0.875rem !important;
   }
 }
 

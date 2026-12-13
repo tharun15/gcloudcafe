@@ -68,19 +68,19 @@
     {{ end }}
   {{ end }}
 
-  <!-- Main Publication Content Canvas (Pure Clean White / Deep Dark with Balanced Medium-Style Proportions) -->
+  <!-- Main Publication Content Canvas (Pure Clean White / Deep Dark with Unified Left Axis & Generous Readability) -->
   <div class="bg-white dark:bg-[#080d19]">
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 pt-7 pb-16 sm:pt-9 sm:pb-20" id="primary-content-column">
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 pb-16 sm:pt-8 sm:pb-20" id="primary-content-column">
 
     <!-- ========================================================================= -->
-    <!-- 1. QUIET EDITORIAL MASTHEAD + BALANCED READING STAGE & SECONDARY RAIL     -->
+    <!-- 1. QUIET EDITORIAL MASTHEAD + LEFT-ALIGNED READING STAGE & SECONDARY RAIL -->
     <!-- ========================================================================= -->
     <div>
-      <!-- Full-Width Quiet Editorial Context Bar (Anchors the Page Cleanly Left-to-Right) -->
-      <header aria-label="GCloudCafe Engineering Publication" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4 mb-8 border-b border-slate-200/75 dark:border-slate-800/80">
+      <!-- Full-Width Quiet Editorial Context Bar (Shared Left Axis with Feed & Learning Tracks) -->
+      <header aria-label="GCloudCafe Engineering Publication" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pb-3.5 sm:pb-4 mb-5 sm:mb-7 border-b border-slate-200/75 dark:border-slate-800/80">
         <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1 min-w-0">
           <span class="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
-          <h1 class="text-xs sm:text-[13.5px] font-bold text-slate-900 dark:text-white tracking-tight m-0">
+          <h1 class="text-[13px] sm:text-[13.5px] font-bold text-slate-900 dark:text-white tracking-tight m-0">
             Cloud, Kubernetes &amp; AI Architecture
           </h1>
           <span class="hidden md:inline text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
@@ -89,35 +89,35 @@
           </span>
         </div>
 
-        <div class="flex items-center gap-5 text-xs shrink-0">
+        <div class="flex items-center gap-4 sm:gap-5 text-xs shrink-0">
           {{ if gt (len $trackCards) 0 }}
             <a href="#learning-tracks"
-               class="inline-flex items-center gap-1.5 font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 no-underline transition-colors">
+               class="inline-flex items-center gap-1.5 py-1.5 sm:py-0 font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 no-underline transition-colors">
               <i class="fa-solid fa-graduation-cap text-[10px]" aria-hidden="true"></i>
               <span>{{ len $trackCards }} Learning Tracks</span>
               <span aria-hidden="true">↓</span>
             </a>
           {{ end }}
           <a href="{{ `blog/` | relLangURL }}"
-             class="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white no-underline transition-colors">
+             class="inline-flex items-center gap-1 py-1.5 sm:py-0 font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white no-underline transition-colors">
             <span>All articles</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
       </header>
 
-      <!-- Medium-Style Split: Centered 780px Reading Stage inside Primary Pane | Thin Hairline | Slim Pushed-Right Secondary Rail -->
-      <div class="flex flex-col lg:flex-row lg:items-start gap-12 lg:gap-0">
+      <!-- Clean Two-Zone Editorial Split: Left-Aligned Wide Reading Stage | Thin Hairline | Slim Secondary Rail -->
+      <div class="flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-0">
 
-      <!-- PRIMARY READING STAGE (Centers the 780px articles feed symmetrically with generous breathing air before the right rail) -->
-      <section aria-labelledby="articles-heading" class="flex-1 min-w-0 lg:pr-10 xl:pr-12 lg:border-r lg:border-slate-200/70 dark:lg:border-slate-800/70 scroll-mt-24">
-        <div class="w-full max-w-[780px] mx-auto">
+      <!-- PRIMARY READING STAGE (Flush left with masthead & Learning Tracks to maximize reading space & alignment) -->
+      <section aria-labelledby="articles-heading" class="flex-1 min-w-0 lg:pr-10 xl:pr-14 lg:border-r lg:border-slate-200/70 dark:lg:border-slate-800/70 scroll-mt-24">
+        <div class="w-full max-w-[920px]">
 
         <!-- Medium-Style Horizontal Underline Topic Bar + Quiet Counter -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 mb-8">
-          <div class="w-full sm:w-auto min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800/80 mb-6 sm:mb-8">
+          <div class="relative w-full sm:w-auto min-w-0">
             <span class="sr-only" id="topics-filter-label">Topics</span>
-            <div class="medium-topic-tabs flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar max-w-full -mb-px"
+            <div class="medium-topic-tabs flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar max-w-full -mb-px pr-6 sm:pr-0"
                  id="homepage-category-filters"
                  role="tablist"
                  aria-labelledby="topics-filter-label"
@@ -174,17 +174,17 @@
             {{ if eq (trim $featCleanTitle " ") "" }}{{ $featCleanTitle = .Title }}{{ end }}
           {{ end }}
           {{ $featTeaser := .Params.description | default .Summary | plainify | truncate 200 }}
-          <article class="group pb-9 border-b border-slate-200/80 dark:border-slate-800/80"
+          <article class="group pb-7 sm:pb-9 border-b border-slate-200/80 dark:border-slate-800/80"
                    data-feed-article="true"
                    data-article-title="{{ $featCleanTitle }}"
                    data-article-url="{{ .RelPermalink }}"
                    data-article-series="{{ $featSeries | default `` }}"
                    data-article-series-order="{{ .Params.series_order | default 0 }}"
                    data-article-readingtime="{{ .ReadingTime }}">
-            <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-6 sm:gap-8">
+            <div class="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-4 sm:gap-8">
               <!-- Left Editorial Narrative -->
               <div class="flex-1 min-w-0">
-                <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2.5 tabular-nums">
+                <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2 sm:mb-2.5 tabular-nums">
                   <span class="inline-flex items-center gap-1.5 font-semibold text-sky-700 dark:text-sky-400">
                     <span class="w-1.5 h-1.5 rounded-full bg-sky-500" aria-hidden="true"></span>
                     <span>Latest</span>
@@ -199,19 +199,19 @@
                   {{ end }}
                 </div>
 
-                <h3 id="featured-post-title" class="text-2xl sm:text-[26px] lg:text-[28px] font-extrabold text-slate-950 dark:text-white leading-[1.2] tracking-[-0.025em] mb-3 m-0" style="text-wrap: balance;">
+                <h3 id="featured-post-title" class="text-[22px] sm:text-[26px] lg:text-[29px] font-extrabold text-slate-950 dark:text-white leading-[1.22] tracking-[-0.025em] mb-2.5 sm:mb-3 m-0" style="text-wrap: balance;">
                   <a href="{{ .RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                     {{ $featCleanTitle }}
                   </a>
                 </h3>
 
-                <p class="text-sm sm:text-[15.5px] text-slate-600 dark:text-slate-400 leading-[1.65] line-clamp-3 mb-5 m-0">
+                <p class="text-[14.5px] sm:text-[15.5px] text-slate-600 dark:text-slate-400 leading-[1.6] sm:leading-[1.65] line-clamp-3 mb-4 sm:mb-5 m-0">
                   {{ $featTeaser }}
                 </p>
 
                 <div class="flex items-center justify-between gap-3">
                   <a href="{{ .RelPermalink }}"
-                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold no-underline transition-colors">
+                     class="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-5 py-2.5 sm:px-4 sm:py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-[13px] sm:text-xs font-semibold no-underline transition-colors">
                     <span>Read featured guide</span>
                     <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
                   </a>
@@ -223,28 +223,28 @@
                     data-article-title="{{ $featCleanTitle }}"
                     data-article-category="{{ $featCat }}"
                     data-article-readtime="{{ .ReadingTime }} min read"
-                    class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    class="w-10 h-10 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     aria-label="Save {{ $featCleanTitle }} for later"
                     title="{{ i18n `save_for_later` }}">
-                    <i class="fa-regular fa-bookmark text-xs" aria-hidden="true"></i>
+                    <i class="fa-regular fa-bookmark text-sm sm:text-xs" aria-hidden="true"></i>
                   </button>
                 </div>
               </div>
 
-              <!-- Right Compact Proportioned Thumbnail (Never Oversized) -->
+              <!-- Right Compact Proportioned Thumbnail (Compact 2:1 on Mobile, 16:10 on Desktop, Optimized 480x WebP LCP) -->
               <a href="{{ .RelPermalink }}"
-                 class="pub-card-media relative block w-full sm:w-52 md:w-56 aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200/70 dark:border-slate-800 no-underline shrink-0 sm:mt-1"
+                 class="pub-card-media relative block w-full aspect-[2/1] max-h-[172px] sm:max-h-none sm:w-56 md:w-60 sm:aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200/70 dark:border-slate-800 no-underline shrink-0 sm:mt-1"
                  aria-label="Read: {{ $featCleanTitle }}">
                 {{ with .Params.image }}
-                  {{ partial "image" (dict "Src" . "Context" $featured "Alt" $featCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "eager") }}
+                  {{ partial "image" (dict "Src" . "Context" $featured "Alt" $featCleanTitle "Size" "480x" "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "eager" "FetchPriority" "high") }}
                 {{ end }}
               </a>
             </div>
 
             {{/* Embedded Series Organization Strip (Clean Quiet Hairline Drawer) */}}
             {{ if $featSeries }}
-              <details class="pub-series-roadmap mt-6 pt-3.5 border-t border-slate-100 dark:border-slate-800/70 overflow-hidden">
-                <summary class="flex items-center justify-between gap-3 py-0.5 cursor-pointer select-none group/sr transition-colors">
+              <details class="pub-series-roadmap mt-5 sm:mt-6 pt-3 sm:pt-3.5 border-t border-slate-100 dark:border-slate-800/70 overflow-hidden">
+                <summary class="flex items-center justify-between gap-3 min-h-[40px] sm:min-h-0 py-1 sm:py-0.5 cursor-pointer select-none group/sr transition-colors">
                   <div class="flex items-center gap-2 min-w-0">
                     <i class="fa-solid fa-layer-group text-[11px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
                     <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 shrink-0">Series</span>
@@ -312,8 +312,8 @@
           </article>
         {{ end }}
 
-        <!-- Content-First 2-Column Editorial Grid (Compact Right Thumbnails + Rich Full-Width Summaries + Independent Heights) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-9 gap-y-8 items-start pt-8 w-full" id="homepage-articles-feed">
+        <!-- Content-First 2-Column Editorial Grid (Compact 240x WebP Thumbnails + Wide Comfortable Reading Width) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 sm:gap-y-8 items-start pt-6 sm:pt-8 w-full" id="homepage-articles-feed">
           {{ range $idx, $post := $gridPosts }}
             {{ $postCats := slice }}
             {{ range $post.Params.categories }}
@@ -350,9 +350,9 @@
                  data-article-readingtime="{{ $post.ReadingTime }}"
                  data-categories="{{ delimit $postCats " " }}"
                  {{ if ge $idx 6 }}data-extra-article="true" style="display: none;"{{ end }}>
-              <article class="group w-full flex flex-col pb-7 border-b border-slate-200/70 dark:border-slate-800/75">
+              <article class="group w-full flex flex-col pb-6 sm:pb-7 border-b border-slate-200/70 dark:border-slate-800/75">
                 <!-- Quiet Topic + Read Time + Series Part Eyebrow & Bookmark -->
-                <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center justify-between gap-2 mb-2 sm:mb-2.5">
                   <div class="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-[11.5px] font-mono text-slate-500 dark:text-slate-400 tabular-nums min-w-0">
                     <span class="font-semibold text-sky-700 dark:text-sky-400">{{ if eq (lower $firstCat) "openshift" }}OpenShift{{ else if eq (lower $firstCat) "devops" }}DevOps{{ else }}{{ $firstCat | humanize | title }}{{ end }}</span>
                     <span class="text-slate-300 dark:text-slate-700">·</span>
@@ -370,15 +370,15 @@
                     data-article-title="{{ $postCleanTitle }}"
                     data-article-category="{{ $firstCat }}"
                     data-article-readtime="{{ $post.ReadingTime }} min read"
-                    class="w-7 h-7 -mr-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                    class="w-10 h-10 -mr-2 sm:w-7 sm:h-7 sm:-mr-1.5 rounded-lg flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                     aria-label="Save {{ $postCleanTitle }} for later"
                     title="{{ i18n `save_for_later` }}">
-                    <i class="fa-regular fa-bookmark text-[11px]" aria-hidden="true"></i>
+                    <i class="fa-regular fa-bookmark text-xs sm:text-[11px]" aria-hidden="true"></i>
                   </button>
                 </div>
 
                 <!-- Headline + Compact Right-Side Thumbnail (Reclaims Vertical Space for Engineering Content) -->
-                <div class="flex items-start justify-between gap-4 mb-3">
+                <div class="flex items-start justify-between gap-3.5 sm:gap-4 mb-2.5 sm:mb-3">
                   <h3 class="flex-1 min-w-0 text-[16.5px] sm:text-[17.5px] font-bold text-slate-950 dark:text-white leading-[1.3] tracking-[-0.015em] line-clamp-3 m-0" style="text-wrap: balance;">
                     <a href="{{ $post.RelPermalink }}" class="no-underline text-current group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                       {{ $postCleanTitle }}
@@ -386,10 +386,10 @@
                   </h3>
 
                   <a href="{{ $post.RelPermalink }}"
-                     class="pub-card-media relative block w-[96px] h-[62px] sm:w-[108px] sm:h-[68px] rounded-lg bg-slate-900 overflow-hidden border border-slate-200/60 dark:border-slate-800/80 shrink-0 mt-0.5 no-underline"
+                     class="pub-card-media relative block w-[96px] h-[62px] sm:w-[104px] sm:h-[66px] rounded-lg bg-slate-900 overflow-hidden border border-slate-200/60 dark:border-slate-800/80 shrink-0 mt-0.5 no-underline"
                      aria-label="Read: {{ $postCleanTitle }}">
                     {{ with $post.Params.image }}
-                      {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Class" "w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300" "Loading" "lazy") }}
+                      {{ partial "image" (dict "Src" . "Context" $post "Alt" $postCleanTitle "Size" "240x" "Class" "w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300" "Loading" "lazy") }}
                     {{ else }}
                       <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center font-mono text-[10px] text-sky-400">
                         {{ $firstCat }}
@@ -399,14 +399,14 @@
                 </div>
 
                 <!-- Full-Width 3-Line Engineering Summary (Substance First) -->
-                <p class="text-[13.5px] text-slate-600 dark:text-slate-400 leading-[1.6] line-clamp-3 mb-3.5 m-0">
+                <p class="text-[14px] sm:text-[13.5px] text-slate-600 dark:text-slate-400 leading-[1.6] line-clamp-3 mb-3 sm:mb-3.5 m-0">
                   {{ $teaser }}
                 </p>
 
                 <!-- Quiet Inline Series Roadmap OR Standalone Read Link -->
                 {{ if $seriesName }}
                   <details class="pub-series-roadmap overflow-hidden">
-                    <summary class="flex items-center justify-between gap-2 py-0.5 cursor-pointer select-none group/sr">
+                    <summary class="flex items-center justify-between gap-2 min-h-[40px] sm:min-h-0 py-1 sm:py-0.5 cursor-pointer select-none group/sr">
                       <span class="flex items-center gap-1.5 min-w-0">
                         <i class="fa-solid fa-layer-group text-[10px] text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
                         <span class="text-xs font-medium text-slate-600 dark:text-slate-300 group-hover/sr:text-sky-600 dark:group-hover/sr:text-sky-400 truncate transition-colors" title="{{ $seriesName }}">{{ $seriesName }}</span>
@@ -505,7 +505,7 @@
       </section>
 
       <!-- RIGHT SECONDARY RAIL (Slim rail pushed cleanly to right edge with quiet secondary hierarchy) -->
-      <aside class="w-full lg:w-[272px] xl:w-[288px] lg:pl-8 xl:pl-10 lg:sticky lg:top-24 space-y-8 shrink-0" aria-label="Cloud Pulse and Community">
+      <aside class="w-full pt-8 lg:pt-0 border-t lg:border-t-0 border-slate-200/80 dark:border-slate-800/80 lg:w-[272px] xl:w-[288px] lg:pl-8 xl:pl-10 lg:sticky lg:top-24 space-y-8 shrink-0" aria-label="Cloud Pulse and Community">
 
         <!-- Widget 1: Quiet Secondary Cloud Pulse Feed -->
         <section aria-labelledby="sidebar-pulse-heading">
@@ -620,11 +620,11 @@
               name="email"
               required
               placeholder="{{ i18n `newsletter_placeholder` }}"
-              class="w-full px-3 py-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/70 text-xs text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-400"
+              class="w-full px-3.5 py-2.5 lg:px-3 lg:py-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/70 text-base lg:text-xs text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-400"
               aria-label="Email address for GCloudCafe engineering newsletter" />
             <button
               type="submit"
-              class="w-full px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 border border-transparent dark:border-slate-700/80 text-white font-medium text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+              class="w-full min-h-[44px] lg:min-h-0 px-3.5 py-2.5 lg:py-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 border border-transparent dark:border-slate-700/80 text-white font-medium text-sm lg:text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5">
               <span>{{ i18n "newsletter_submit" }}</span>
               <span aria-hidden="true">→</span>
             </button>
@@ -713,7 +713,7 @@
                class="pub-card-media relative block w-full aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-100 dark:border-slate-800/80 no-underline"
                aria-label="Start {{ $trackName }}">
               {{ with $track.Image }}
-                {{ partial "image" (dict "Src" . "Context" $firstPost "Alt" $trackName "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
+                {{ partial "image" (dict "Src" . "Context" $firstPost "Alt" $trackName "Size" "545x" "Class" "w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" "Loading" "lazy") }}
               {{ else }}
                 <div class="w-full h-full bg-gradient-to-br from-slate-900 to-sky-950 flex items-center justify-center text-sky-400">
                   <i class="fa-solid fa-layer-group text-2xl" aria-hidden="true"></i>

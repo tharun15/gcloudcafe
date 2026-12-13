@@ -3,12 +3,16 @@
 {{ $logo_width := replace site.Params.logo_width "px" "" | default "54" }}
 {{ $logo_height := replace site.Params.logo_height "px" "" | default "54" }}
 {{ $logo_text := site.Params.logo_text | default site.Title }}
+{{ $loading := "" }}
+{{ if reflect.IsMap . }}
+  {{ $loading = .Loading | default "" }}
+{{ end }}
 
 <!-- Light Mode Logo -->
 <picture class="inline-block {{ if $logo_darkmode }}dark:hidden{{ end }}">
   <source srcset="{{ `images/logo.webp` | absURL }}" type="image/webp">
   <img
-    fetchpriority="high"
+    {{ with $loading }}loading="{{ . }}"{{ end }}
     decoding="async"
     src="{{ `images/logo.png` | absURL }}"
     alt="{{ $logo_text }}"
@@ -22,7 +26,7 @@
 <picture class="hidden dark:inline-block">
   <source srcset="{{ `images/logo-darkmode.webp` | absURL }}" type="image/webp">
   <img
-    fetchpriority="high"
+    {{ with $loading }}loading="{{ . }}"{{ end }}
     decoding="async"
     src="{{ `images/logo-darkmode.png` | absURL }}"
     alt="{{ $logo_text }}"

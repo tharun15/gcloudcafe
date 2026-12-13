@@ -58,6 +58,26 @@
     rel="stylesheet" />
 {{ end }}
 
+{{/* Self-hosted FontAwesome 6 (Non-blocking so critical layout & text paint first without waiting for 91KB of icon CSS) */}}
+{{ with resources.Get "scss/fontawesome.scss" }}
+  {{ $fa := . | toCSS }}
+  {{ if hugo.IsProduction }}
+    {{ $fa = $fa | minify | fingerprint }}
+  {{ else }}
+    {{ $fa = $fa | fingerprint }}
+  {{ end }}
+  <link rel="preload" as="style" href="{{ $fa.RelPermalink }}" />
+  <link
+    rel="stylesheet"
+    href="{{ $fa.RelPermalink }}"
+    {{ if hugo.IsProduction }}integrity="{{ $fa.Data.Integrity }}"{{ end }}
+    media="print"
+    onload="this.media='all'; this.onload=null;" />
+  <noscript>
+    <link rel="stylesheet" href="{{ $fa.RelPermalink }}" />
+  </noscript>
+{{ end }}
+
 {{/* Lazy Stylesheet (if any) */}}
 {{ if gt (len $stylesLazy) 0 }}
   {{ $stylesLazy = $stylesLazy | resources.Concat "css/style-lazy.css" }}
