@@ -57,14 +57,24 @@
   {{ end }}
   {{ $trackCards = sort $trackCards "Count" "desc" }}
 
-  {{/* 4. Gather 4 Latest Approved Cloud Pulse Updates for the Sidebar */}}
-  {{ $pulseItems := slice }}
-  {{ with site.Data.cloud_pulse }}
-    {{ $approvedPulses := where . "status" "eq" "approved" }}
-    {{ if gt (len $approvedPulses) 0 }}
-      {{ $pulseItems = first 4 (sort $approvedPulses "created_at" "desc") }}
-    {{ else }}
-      {{ $pulseItems = first 4 (sort . "created_at" "desc") }}
+  {{/* 4. Curate 4 Diverse Deep-Dive Picks Strictly Outside the Featured + Default 6 Homepage Articles */}}
+  {{ $hiddenPool := after 6 $gridPosts }}
+  {{ $sidebarPicks := slice }}
+  {{ $seenSeries := slice }}
+  {{ range $hiddenPool }}
+    {{ if lt (len $sidebarPicks) 4 }}
+      {{ $sKey := .Params.series | default .RelPermalink }}
+      {{ if not (in $seenSeries $sKey) }}
+        {{ $sidebarPicks = $sidebarPicks | append . }}
+        {{ $seenSeries = $seenSeries | append $sKey }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if lt (len $sidebarPicks) 4 }}
+    {{ range $hiddenPool }}
+      {{ if and (lt (len $sidebarPicks) 4) (not (in $sidebarPicks .)) }}
+        {{ $sidebarPicks = $sidebarPicks | append . }}
+      {{ end }}
     {{ end }}
   {{ end }}
 
@@ -965,103 +975,56 @@
       </section>
 
       <!-- RIGHT SECONDARY RAIL (Slim rail pushed cleanly to right edge with quiet secondary hierarchy) -->
-      <aside class="w-full pt-8 lg:pt-0 border-t lg:border-t-0 border-slate-200/80 dark:border-slate-800/80 lg:w-[272px] xl:w-[288px] lg:pl-8 xl:pl-10 lg:sticky lg:top-24 space-y-8 shrink-0" aria-label="Cloud Pulse and Community">
+      <aside class="w-full pt-8 lg:pt-0 border-t lg:border-t-0 border-slate-200/80 dark:border-slate-800/80 lg:w-[272px] xl:w-[288px] lg:pl-8 xl:pl-10 lg:sticky lg:top-24 space-y-8 shrink-0" aria-label="Worth Reading and Community">
 
-        <!-- Widget 1: Quiet Secondary Cloud Pulse Feed -->
-        <section aria-labelledby="sidebar-pulse-heading">
+        <!-- Widget 1: Curated Evergreen Picks (Strictly outside featured & default 6 homepage posts) -->
+        {{ if gt (len $sidebarPicks) 0 }}
+        <section aria-labelledby="sidebar-picks-heading">
           <div class="pt-1 pb-3 mb-1 border-b border-slate-200/75 dark:border-slate-800/75 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <i class="fa-solid fa-tower-broadcast text-slate-400 dark:text-slate-500 text-[10px]" aria-hidden="true"></i>
-              <h2 id="sidebar-pulse-heading" class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400 m-0">
-                Cloud Pulse
+              <i class="fa-regular fa-compass text-slate-400 dark:text-slate-500 text-[11px]" aria-hidden="true"></i>
+              <h2 id="sidebar-picks-heading" class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400 m-0">
+                Worth Reading
               </h2>
             </div>
-            <a href="{{ `pulse/` | relLangURL }}" class="text-[11px] font-medium text-slate-400 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
+            <a href="{{ `blog/` | relLangURL }}" class="text-[11px] font-medium text-slate-400 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-400 no-underline transition-colors">
               View all →
             </a>
           </div>
 
-          <div class="divide-y divide-slate-100/90 dark:divide-slate-800/60">
-            {{ range $pulseItems }}
-              {{ $tagsStr := lower (printf "%s %s" (delimit (.tags | default (slice)) " ") (.title | default "")) }}
-              {{ $provider := "cloud" }}
-              {{ if or (in $tagsStr "openshift") (in $tagsStr "red hat") (in $tagsStr "redhat") (in $tagsStr "rosa") }}
-                {{ $provider = "openshift" }}
-              {{ else if or (in $tagsStr "gcp") (in $tagsStr "google cloud") (in $tagsStr "googlecloud") (in $tagsStr "gke") (in $tagsStr "bigquery") (in $tagsStr "vertex") }}
-                {{ $provider = "gcp" }}
-              {{ else if or (in $tagsStr "kubernetes") (in $tagsStr "k8s") (in $tagsStr "cncf") (in $tagsStr "kube-proxy") }}
-                {{ $provider = "k8s" }}
-              {{ else if or (in $tagsStr "aws") (in $tagsStr "amazon") (in $tagsStr "aurora") (in $tagsStr "eks") }}
-                {{ $provider = "aws" }}
-              {{ else if or (in $tagsStr "azure") (in $tagsStr "microsoft") }}
-                {{ $provider = "azure" }}
-              {{ else if or (in $tagsStr "ai ") (in $tagsStr "#ai") (in $tagsStr "llm") (in $tagsStr "agent") }}
-                {{ $provider = "ai" }}
-              {{ else if or (in $tagsStr "security") (in $tagsStr "tls") }}
-                {{ $provider = "security" }}
+          <ol class="divide-y divide-slate-100/90 dark:divide-slate-800/60 list-none p-0 m-0">
+            {{ range $pIdx, $pick := $sidebarPicks }}
+              {{ $pickCat := index ($pick.Params.categories | default (slice "Cloud")) 0 }}
+              {{ $pickSeries := $pick.Params.series }}
+              {{ $pickTitle := $pick.Title }}
+              {{ if $pickSeries }}
+                {{ $pickTitle = replaceRE `^.*?(?:\([Pp]art\s*\d+\)|–\s*[Pp]art\s*\d+)[:\-–—]\s*` "" $pickTitle }}
+                {{ $pickTitle = replaceRE `\s*\([Pp]art\s*\d+\)$` "" $pickTitle }}
+                {{ $pickTitle = replaceRE `^(?:Data Engineering on GCP|mTLS for DevOps Engineers|TLS for DevOps Engineers|Passing the Red Hat OpenShift Administrator|EX280 – OpenShift Administrator Tips & Tricks|EX280 Tips & Tricks)\s*[:\-–—]\s*` "" $pickTitle }}
+                {{ if eq (trim $pickTitle " ") "" }}{{ $pickTitle = $pick.Title }}{{ end }}
               {{ end }}
-              <a href="{{ `pulse/` | relLangURL }}#pulse-{{ .id }}"
-                 class="group flex items-start gap-2.5 py-3 transition-colors no-underline">
-                {{ if eq $provider "openshift" }}
-                  <span class="w-7 h-7 rounded-lg bg-red-50/70 dark:bg-red-950/40 border border-red-200/50 dark:border-red-900/50 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M7.35 8.15C8.55 6.45 10.55 5.45 12.75 5.65C14.75 5.85 16.45 7.05 17.35 8.8L19.85 7.9C18.45 4.95 15.4 2.95 11.95 3C7.95 3.05 4.55 5.75 3.45 9.55L6.5 10.65C6.65 9.75 6.95 8.9 7.35 8.15Z" fill="#EE0000"/>
-                      <path d="M16.65 15.85C15.45 17.55 13.45 18.55 11.25 18.35C9.25 18.15 7.55 16.95 6.65 15.2L4.15 16.1C5.55 19.05 8.6 21.05 12.05 21C16.05 20.95 19.45 18.25 20.55 14.45L17.5 13.35C17.35 14.25 17.05 15.1 16.65 15.85Z" fill="#EE0000"/>
-                      <path d="M5.7 12.35L2.9 11.35C2.85 12.2 2.95 13.05 3.15 13.85L6.0 12.8C5.85 12.65 5.75 12.5 5.7 12.35Z" fill="#CC0000"/>
-                      <path d="M18.3 11.65L21.1 12.65C21.15 11.8 21.05 10.95 20.85 10.15L18.0 11.2C18.15 11.35 18.25 11.5 18.3 11.65Z" fill="#CC0000"/>
-                    </svg>
+              <li class="m-0">
+                <a href="{{ $pick.RelPermalink }}"
+                   class="group flex items-start gap-3 py-3.5 transition-colors no-underline">
+                  <span class="font-mono text-xs font-bold text-slate-300 dark:text-slate-600 group-hover:text-sky-500 dark:group-hover:text-sky-400 tabular-nums shrink-0 mt-0.5 transition-colors" aria-hidden="true">
+                    {{ printf "%02d" (add $pIdx 1) }}
                   </span>
-                {{ else if eq $provider "gcp" }}
-                  <span class="w-7 h-7 rounded-lg bg-slate-50/90 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M15.65 8.85L17.9 6.6L18.1 5.65C16.55 4.25 14.5 3.4 12.25 3.4C8.4 3.4 5.15 5.95 4.1 9.45C4.35 9.3 4.9 9.45 4.9 9.45L9.4 8.7C9.4 8.7 9.65 8.3 9.75 8.35C10.4 7.65 11.25 7.2 12.25 7.2C13.6 7.2 14.8 7.85 15.65 8.85Z" fill="#EA4335"/>
-                      <path d="M20.3 9.45C19.85 7.9 19.05 6.6 18.1 5.65L15.4 8.35C16.25 9.05 16.8 10.1 16.8 11.3V11.75C17.85 11.75 18.7 12.6 18.7 13.65C18.7 14.7 17.85 15.55 16.8 15.55H12.95L12.55 15.95V18.25L12.95 18.65H16.8C19.55 18.65 21.8 16.4 21.8 13.65C21.8 11.95 21.2 10.45 20.3 9.45Z" fill="#4285F4"/>
-                      <path d="M7.75 18.65H12.95V15.55H7.75C7.35 15.55 7.0 15.45 6.7 15.3L5.95 15.55L4.4 17.1L4.2 17.8C5.2 18.35 6.4 18.65 7.75 18.65Z" fill="#34A853"/>
-                      <path d="M7.75 8.65C4.95 8.65 2.7 10.9 2.7 13.65C2.7 15.3 3.5 16.75 4.7 17.65L7.0 15.35C6.35 15.05 5.9 14.4 5.9 13.65C5.9 12.6 6.75 11.75 7.75 11.75C8.5 11.75 9.15 12.2 9.45 12.85L11.75 10.55C10.85 9.4 9.4 8.65 7.75 8.65Z" fill="#FBBC05"/>
-                    </svg>
-                  </span>
-                {{ else if eq $provider "k8s" }}
-                  <span class="w-7 h-7 rounded-lg bg-[#326CE5]/10 dark:bg-[#326CE5]/15 border border-[#326CE5]/15 dark:border-[#326CE5]/30 flex items-center justify-center text-[#326CE5] dark:text-[#60a5fa] shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <i class="fa-solid fa-dharmachakra text-xs"></i>
-                  </span>
-                {{ else if eq $provider "aws" }}
-                  <span class="w-7 h-7 rounded-lg bg-amber-50/75 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/50 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <i class="fa-brands fa-aws text-xs"></i>
-                  </span>
-                {{ else if eq $provider "azure" }}
-                  <span class="w-7 h-7 rounded-lg bg-sky-50/75 dark:bg-sky-950/50 border border-sky-200/50 dark:border-sky-800/50 flex items-center justify-center shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M13.05 4.2L6.6 18.8H3L9.8 5.95L13.05 4.2Z" fill="#0078D4"/>
-                      <path d="M14.1 6.1L10.35 14.3L15.15 17.6L8.25 18.8H21L14.1 6.1Z" fill="#50E6FF"/>
-                    </svg>
-                  </span>
-                {{ else if eq $provider "ai" }}
-                  <span class="w-7 h-7 rounded-lg bg-cyan-50/75 dark:bg-cyan-950/50 border border-cyan-200/50 dark:border-cyan-800/50 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <i class="fa-solid fa-microchip text-[11px]"></i>
-                  </span>
-                {{ else if eq $provider "security" }}
-                  <span class="w-7 h-7 rounded-lg bg-emerald-50/75 dark:bg-emerald-950/50 border border-emerald-200/50 dark:border-emerald-800/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <i class="fa-solid fa-shield-halved text-[11px]"></i>
-                  </span>
-                {{ else }}
-                  <span class="w-7 h-7 rounded-lg bg-sky-50/75 dark:bg-sky-950/50 border border-sky-200/50 dark:border-sky-800/50 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0 mt-0.5 opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">
-                    <i class="fa-solid fa-cloud text-[11px]"></i>
-                  </span>
-                {{ end }}
-                <div class="min-w-0 flex-1">
-                  {{ with .created_at }}
-                    <span class="block font-mono text-[10.5px] text-slate-400 dark:text-slate-500 tabular-nums mb-0.5">
-                      {{ (time .).Format "Jan 02, 2006" }}
-                    </span>
-                  {{ end }}
-                  <h3 class="text-[12.5px] font-medium text-slate-700 dark:text-slate-300 group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-[1.4] line-clamp-2 m-0 transition-colors">
-                    {{ .title }}
-                  </h3>
-                </div>
-              </a>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 font-mono text-[10.5px] text-slate-400 dark:text-slate-500 tabular-nums mb-1">
+                      <span class="font-semibold text-sky-700/85 dark:text-sky-400/90 truncate">{{ if eq (lower $pickCat) "openshift" }}OpenShift{{ else if eq (lower $pickCat) "devops" }}DevOps{{ else }}{{ $pickCat | humanize | title }}{{ end }}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="shrink-0">{{ $pick.ReadingTime }} min</span>
+                    </div>
+                    <h3 class="text-[13px] font-medium text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-[1.4] line-clamp-2 m-0 transition-colors">
+                      {{ $pickTitle }}
+                    </h3>
+                  </div>
+                </a>
+              </li>
             {{ end }}
-          </div>
+          </ol>
         </section>
+        {{ end }}
 
         <!-- Widget 2: Understated Secondary Community Digest -->
         <section aria-labelledby="newsletter-heading" class="pt-6 border-t border-slate-100 dark:border-slate-800/70">
