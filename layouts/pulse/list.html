@@ -1,115 +1,159 @@
 {{ define "main" }}
-  <!-- Main Newsroom Dashboard Section (Unified High-Impact Telemetry Canvas) -->
-  <section id="cloud-pulse-section" class="pulse-hero-backdrop pt-4 sm:pt-6 pb-16">
-    <div class="bytedepth-container">
+  {{ $pulseCount := len (site.Data.cloud_pulse | default (slice)) }}
 
-      <!-- Header -->
-      <div class="mb-4">
-        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white m-0">
-          Cloud Pulse
-        </h1>
+  <!-- ========================================================================= -->
+  <!-- 1. UNIFIED ARCHITECTURAL EDITORIAL HEADER (Matches Series & Cloud Brew)   -->
+  <!-- ========================================================================= -->
+  <header class="relative overflow-hidden bg-white dark:bg-[#070b14] border-b border-slate-200/80 dark:border-slate-800/80">
+    <!-- Subtle Blueprint Dot-Grid Atmosphere -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.45] dark:opacity-[0.22]"
+         style="background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.35) 1px, transparent 0); background-size: 24px 24px;"
+         aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/90 to-sky-50/50 dark:from-[#070b14] dark:via-[#070b14]/90 dark:to-sky-950/25" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 lg:py-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-xs sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-400 mb-2">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span>Cloud Technology Newsroom</span>
+          </div>
+
+          <h1 class="text-[1.75rem] sm:text-3xl lg:text-[2.125rem] font-extrabold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.15] mb-2 m-0" style="text-wrap: balance;">
+            Cloud <span class="text-sky-600 dark:text-sky-400">Pulse</span>
+          </h1>
+
+          <p class="text-[0.9375rem] sm:text-[0.96875rem] text-slate-600 dark:text-slate-300 leading-[1.6] max-w-xl m-0" style="text-wrap: pretty;">
+            Curated release notes and platform shifts across Google Cloud, AWS, Azure, Kubernetes, and Red Hat — distilled into what changed and why it matters.
+          </p>
+        </div>
+
+        <!-- Clean Architectural Telemetry Strip -->
+        <dl class="flex items-center flex-wrap gap-x-5 gap-y-2 sm:gap-x-6 px-4 py-2.5 rounded-xl bg-slate-50/90 dark:bg-[#0c1220]/90 border border-slate-200/80 dark:border-slate-800/80 shrink-0 m-0 tabular-nums">
+          <div class="flex items-baseline gap-1.5">
+            <dt class="order-2 text-xs text-slate-500 dark:text-slate-400 font-medium">Updates</dt>
+            <dd class="order-1 font-mono text-base sm:text-lg font-extrabold text-slate-950 dark:text-white m-0">{{ $pulseCount }}</dd>
+          </div>
+          <span class="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true"></span>
+          <div class="flex items-baseline gap-1.5">
+            <dt class="order-2 text-xs text-slate-500 dark:text-slate-400 font-medium">Clouds</dt>
+            <dd class="order-1 font-mono text-base sm:text-lg font-extrabold text-slate-950 dark:text-white m-0">4</dd>
+          </div>
+          <span class="h-4 w-px bg-slate-200 dark:bg-slate-800" aria-hidden="true"></span>
+          <div class="flex items-center gap-2">
+            <a href="{{ `brew/` | relLangURL }}" class="font-mono text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline no-underline">
+              60s Brew →
+            </a>
+          </div>
+        </dl>
       </div>
+    </div>
+  </header>
 
-      <!-- Integrated Glassmorphic Command & Filter Deck -->
-      <div class="p-3 sm:p-4 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 shadow-sm space-y-3 mb-5">
+  <!-- Main Newsroom Dashboard Section (Unified High-Impact Telemetry Canvas) -->
+  <section id="cloud-pulse-section" class="pulse-hero-backdrop pt-6 sm:pt-7 pb-16 bg-slate-50/50 dark:bg-[#060913]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Unified Editorial Command & Filter Deck -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0c1220] border border-slate-200/85 dark:border-slate-800/90 shadow-[0_1px_2px_rgba(15,23,42,0.04)] space-y-3.5 mb-6 overflow-hidden">
         
         <!-- Row 1: Unified Search & Sort Controls -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           
-          {{/* Instant Search Bar */}}
-          <div class="relative flex-1 max-w-md">
+          {{/* Instant Search Bar (16px on mobile prevents iOS Safari auto-zoom) */}}
+          <div class="relative flex-1 max-w-md min-w-0">
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
-              <i class="fa-solid fa-magnifying-glass text-xs"></i>
+              <i class="fa-solid fa-magnifying-glass text-sm sm:text-xs" aria-hidden="true"></i>
             </span>
             <input 
               type="text" 
               id="pulse-search-input" 
-              placeholder="Search cloud updates..." 
+              placeholder="Search cloud updates…" 
               autocomplete="off"
-              class="w-full pl-9 pr-9 py-2 text-xs font-mono rounded-xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-hidden focus:ring-1 focus:ring-sky-500 focus:border-sky-500 transition-all shadow-2xs"
+              class="w-full min-h-[44px] sm:min-h-[40px] pl-10 pr-10 py-2 text-base sm:text-sm rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/90 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
             />
             <button 
               id="pulse-search-clear" 
               type="button" 
-              class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer text-xs border-0 bg-transparent"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer text-sm sm:text-xs border-0 bg-transparent"
               aria-label="Clear search">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
 
           {{/* Quick Stats & Sort Controls */}}
-          <div class="flex items-center justify-between sm:justify-end gap-3 text-xs font-mono">
-            <div class="flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-300 text-xs shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <div class="flex items-center justify-between sm:justify-end flex-wrap gap-2 sm:gap-3 text-xs font-mono min-w-0">
+            <div class="flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300 text-xs shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
               <span id="pulse-result-count">Showing all updates</span>
             </div>
 
-            <div id="pulse-sort-controls" class="flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shrink-0">
-              <button type="button" data-pulse-sort="recent" class="pulse-sort-btn px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs font-bold" title="Sort by latest published date">
-                <i class="fa-regular fa-clock text-[10px]"></i> Recent
+            <div id="pulse-sort-controls" class="inline-flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 shrink-0">
+              <button type="button" data-pulse-sort="recent" class="pulse-sort-btn min-h-[34px] sm:min-h-0 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs font-bold whitespace-nowrap" title="Sort by latest published date">
+                <i class="fa-regular fa-clock text-[10px]" aria-hidden="true"></i> Recent
               </button>
-              <button type="button" data-pulse-sort="trending" class="pulse-sort-btn px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" title="Sort by community votes and freshness">
-                <i class="fa-solid fa-fire text-amber-500 text-[10px]"></i> Trending
+              <button type="button" data-pulse-sort="trending" class="pulse-sort-btn min-h-[34px] sm:min-h-0 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap" title="Sort by community votes and freshness">
+                <i class="fa-solid fa-fire text-amber-500 text-[10px]" aria-hidden="true"></i> Trending
               </button>
             </div>
           </div>
         </div>
 
         <!-- Subtle Divider between Search and Filters -->
-        <div class="h-px bg-slate-200/70 dark:bg-slate-800/70"></div>
+        <div class="h-px bg-slate-100 dark:bg-slate-800/80"></div>
 
         <!-- Row 2: Streamlined Dual-Rail Filter Deck -->
         <div class="space-y-2.5">
           <!-- Cloud Providers Rail -->
           <div class="flex items-center gap-2.5 flex-wrap" id="pulse-provider-chips">
-            <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 font-bold shrink-0 px-0.5">
-              <i class="fa-solid fa-cloud text-slate-400 dark:text-slate-500 text-[10px]"></i> Cloud:
+            <span class="inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold shrink-0 px-0.5">
+              <i class="fa-solid fa-cloud text-slate-400 dark:text-slate-500 text-[10px]" aria-hidden="true"></i> Cloud:
             </span>
-            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full">
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/75 dark:border-slate-800 overflow-x-auto no-scrollbar max-w-full">
               <button data-pulse-provider="all" class="pulse-filter-chip is-active">
                 All
               </button>
               <button data-pulse-provider="gcp" class="pulse-filter-chip">
-                <i class="fa-brands fa-google text-[10px]"></i> GCP
+                <i class="fa-brands fa-google text-[10px]" aria-hidden="true"></i> GCP
               </button>
               <button data-pulse-provider="aws" class="pulse-filter-chip">
-                <i class="fa-brands fa-aws text-[10px]"></i> AWS
+                <i class="fa-brands fa-aws text-[10px]" aria-hidden="true"></i> AWS
               </button>
               <button data-pulse-provider="azure" class="pulse-filter-chip">
-                <i class="fa-brands fa-microsoft text-[10px]"></i> Azure
+                <i class="fa-brands fa-microsoft text-[10px]" aria-hidden="true"></i> Azure
               </button>
               <button data-pulse-provider="openshift" class="pulse-filter-chip">
-                <i class="fa-brands fa-redhat text-[10px]"></i> Red Hat
+                <i class="fa-brands fa-redhat text-[10px]" aria-hidden="true"></i> Red Hat
               </button>
             </div>
           </div>
 
-          <!-- Subtle Divider between Cloud and Topic -->
-          <div class="h-px bg-slate-200/50 dark:bg-slate-800/50"></div>
-
           <!-- Engineering Domain Topics Rail -->
           <div class="flex items-center gap-2.5 flex-wrap" id="pulse-domain-chips">
-            <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 font-bold shrink-0 px-0.5">
-              <i class="fa-solid fa-layer-group text-slate-400 dark:text-slate-500 text-[10px]"></i> Topic:
+            <span class="inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold shrink-0 px-0.5">
+              <i class="fa-solid fa-layer-group text-slate-400 dark:text-slate-500 text-[10px]" aria-hidden="true"></i> Topic:
             </span>
-            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full">
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/75 dark:border-slate-800 overflow-x-auto no-scrollbar max-w-full">
               <button data-pulse-domain="all" class="pulse-filter-chip is-active">
                 All Topics
               </button>
               <button data-pulse-domain="kubernetes" class="pulse-filter-chip">
-                <i class="fa-brands fa-docker text-[10px]"></i> Kubernetes
+                <i class="fa-brands fa-docker text-[10px]" aria-hidden="true"></i> Kubernetes
               </button>
               <button data-pulse-domain="devops" class="pulse-filter-chip">
-                <i class="fa-solid fa-code-branch text-[10px]"></i> DevOps
+                <i class="fa-solid fa-code-branch text-[10px]" aria-hidden="true"></i> DevOps
               </button>
               <button data-pulse-domain="security" class="pulse-filter-chip">
-                <i class="fa-solid fa-shield-halved text-[10px]"></i> Security
+                <i class="fa-solid fa-shield-halved text-[10px]" aria-hidden="true"></i> Security
               </button>
               <button data-pulse-domain="ai" class="pulse-filter-chip">
-                <i class="fa-solid fa-brain text-[10px]"></i> AI &amp; LLMs
+                <i class="fa-solid fa-brain text-[10px]" aria-hidden="true"></i> AI &amp; LLMs
               </button>
               <button data-pulse-domain="databases" class="pulse-filter-chip">
-                <i class="fa-solid fa-database text-[10px]"></i> Databases
+                <i class="fa-solid fa-database text-[10px]" aria-hidden="true"></i> Databases
               </button>
             </div>
           </div>
@@ -187,8 +231,31 @@
         </div>
       </div>
 
+      <!-- Platform Journey Bridge: Turn News into Deep Mastery -->
+      <section aria-label="Continue learning across GCloudCafe" class="mt-14 rounded-2xl border border-slate-200/85 dark:border-slate-800 bg-white dark:bg-[#0c1220] p-6 sm:p-7 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="max-w-xl">
+            <span class="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-sky-700 dark:text-sky-400 mb-1">Go Deeper</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white tracking-tight mb-1 m-0">
+              Turn Cloud Updates Into Architecture Mastery
+            </h2>
+            <p class="text-[0.9375rem] sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed m-0">
+              Grasp core mental models in 60 seconds with Cloud Brew, or follow structured multi-part tracks in Engineering Series.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="{{ `brew/` | relLangURL }}" class="inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-[38px] px-4 py-2 rounded-full bg-slate-900 hover:bg-sky-600 dark:bg-sky-500/20 dark:hover:bg-sky-500 text-white dark:text-sky-200 dark:hover:text-slate-950 border border-slate-900 dark:border-sky-400/40 text-xs font-semibold no-underline transition-colors">
+              <span>60s Cloud Brew →</span>
+            </a>
+            <a href="{{ `series/` | relLangURL }}" class="inline-flex items-center gap-1.5 min-h-[42px] sm:min-h-[38px] px-4 py-2 rounded-full bg-white dark:bg-slate-900 hover:border-sky-400 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold no-underline transition-colors">
+              <span>Engineering Series →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- Legal Attribution Notice -->
-      <div class="mt-12 text-center">
+      <div class="mt-10 text-center">
         <p class="font-mono text-xs text-slate-500 dark:text-slate-400 m-0">
           Release notes curated from official vendor channels (Google Cloud, AWS, CNCF, Red Hat).
         </p>

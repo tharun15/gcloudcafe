@@ -2000,11 +2000,14 @@ table {
 }
 
 /* Reimagined Cloud Brew: Explore Grid + Full-Screen Vertical Discovery Mode */
-#cloud-brew-section.pulse-hero-backdrop {
+#cloud-brew-section.pulse-hero-backdrop,
+#cloud-pulse-section.pulse-hero-backdrop {
   background: transparent !important;
 }
 #cloud-brew-section.pulse-hero-backdrop::before,
-#cloud-brew-section.pulse-hero-backdrop::after {
+#cloud-brew-section.pulse-hero-backdrop::after,
+#cloud-pulse-section.pulse-hero-backdrop::before,
+#cloud-pulse-section.pulse-hero-backdrop::after {
   display: none !important;
 }
 
