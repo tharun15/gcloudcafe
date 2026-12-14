@@ -3,9 +3,11 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {{ range .Data.Pages }}
     {{ $isNoIndex := findRE "noindex" (or .Params.robots "") }}
+    {{ $isTaxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") }}
+    {{ $isBrewSingle := and (eq .Section "brew") .IsPage }}
     {{ $isAdmin := in (slice "admin-articles" "community-admin" "pulse-admin") .Type }}
     {{ $is404 := or (eq .Kind "404") (eq .Type "404") }}
-    {{ if not (or $isNoIndex $isAdmin $is404) }}
+    {{ if not (or $isNoIndex $isTaxonomy $isBrewSingle $isAdmin $is404) }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{ if not .Lastmod.IsZero }}
