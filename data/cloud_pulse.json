@@ -1,5 +1,24 @@
 [
   {
+    "id": "72653a2a-0a57-4807-b8bc-04dec25a8e73",
+    "title": "Azure Storage Innovations: Fueling AI and Cloud-Native Workloads",
+    "content": "🎯 What Changed: Microsoft announced advanced Azure Storage innovations at Ignite 2026, including the Blob Storage Turbo tier, Blob over RDMA for GPUs, and durable agent memory.\n💡 Engineering Impact: These features drastically accelerate AI data pipelines and reduce GPU latency. Meanwhile, next-generation Azure Elastic SAN and expanded Azure Files scale provide robust, high-performance infrastructure for demanding cloud-native and mission-critical applications.",
+    "tags": [
+      "#Azure",
+      "#CloudArchitecture",
+      "#CloudNews"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-13T19:46:57.501574+00:00",
+    "link_url": "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-14T06:11:25.533Z"
+  },
+  {
     "id": "10915575-fb18-4524-80b3-c6f2754b0a49",
     "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
     "content": "🎯 What Changed: AWS has announced the general availability of OpenAI's flagship GPT-6.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
