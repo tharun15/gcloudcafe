@@ -10,8 +10,11 @@
         <h1 id="about-hero-title" class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight mb-3">
           About GCloudCafe
         </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-4">
+          <strong>GCloudCafe</strong> is an independent engineering publication and structured learning platform for cloud architects, DevOps engineers, and SREs. We publish architecture-first deep dives, multi-part study tracks, and lab-tested runbooks across Kubernetes, Red Hat OpenShift, Google Cloud, zero-trust TLS security, and production AI systems.
+        </p>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed font-normal mb-6">
-          Practical guides and lab-tested architectures for Kubernetes, OpenShift, Google Cloud, TLS security, and AI systems.
+          Unlike generic tutorial aggregators, every guide on GCloudCafe focuses on how systems actually behave under load—covering control-plane mechanics, security boundaries, failure recovery, and reproducible CLI workflows verified in real cloud clusters.
         </p>
         <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
           <a href="{{ `blog/` | relLangURL }}" 
@@ -117,6 +120,53 @@
     </div>
   </section>
 
+  <!-- Editorial Standards & Lab-Verification Policy (E-E-A-T Transparency) -->
+  <section class="py-10 border-t border-slate-200 dark:border-slate-800" aria-labelledby="editorial-standards-heading">
+    <div class="bytedepth-container">
+      <div class="max-w-3xl mb-6">
+        <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-1.5">
+          How We Publish
+        </span>
+        <h2 id="editorial-standards-heading" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mb-2">
+          Editorial Standards &amp; Lab Verification
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed m-0">
+          Trustworthy engineering documentation requires transparency. Every guide published on GCloudCafe adheres to clear technical review and attribution standards.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1220] rounded-xl p-5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">1. Architecture-First Mental Models</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed m-0">
+            We explain trust chains, control-plane loops, storage layouts, and failure boundaries before showing commands or YAML manifests—helping engineers debug production incidents instead of copy-pasting brittle snippets.
+          </p>
+        </div>
+
+        <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1220] rounded-xl p-5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">2. Hands-On Environment Validation</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed m-0">
+            Hands-on labs covering BigQuery, Dataform, Vertex AI, cert-manager, OpenSSL, and OpenShift RBAC are tested directly against live cloud sandboxes and clusters, with downloadable artifacts and explicit verification steps.
+          </p>
+        </div>
+
+        <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1220] rounded-xl p-5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">3. Independent, NDA-Compliant Exam Guides</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed m-0">
+            Study tracks for Red Hat EX280, CNCF CKA, and Google Cloud PCA are independent educational resources grounded strictly in official documentation, public exam objectives, and CLI speed techniques—never exam dumps.
+          </p>
+        </div>
+
+        <div class="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1220] rounded-xl p-5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">4. Corrections, Attribution &amp; Privacy</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed m-0">
+            Vendor trademarks belong to their respective owners and official announcements are cited directly. Spot an outdated command or errata? Reach our editorial desk via our <a href="{{ `contact/` | relLangURL }}" class="text-sky-600 dark:text-sky-400 underline">Contact Page</a> or <a href="mailto:contact@gcloudcafe.com" class="text-sky-600 dark:text-sky-400 underline">contact@gcloudcafe.com</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Meet the Creator / Author Section -->
   <section class="py-10 border-t border-slate-200 dark:border-slate-800" aria-labelledby="author-heading">
     <div class="bytedepth-container">
@@ -151,9 +201,9 @@
                  aria-label="Tharun on LinkedIn" title="LinkedIn Profile">
                 <i class="fa-brands fa-linkedin text-sm"></i>
               </a>
-              <a href="mailto:tharunvempati268@gmail.com" 
+              <a href="mailto:contact@gcloudcafe.com" 
                  class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-slate-400 transition-colors no-underline" 
-                 aria-label="Email Tharun" title="Direct Email">
+                 aria-label="Email GCloudCafe Editorial" title="contact@gcloudcafe.com">
                 <i class="fa-regular fa-envelope text-sm"></i>
               </a>
             </div>
@@ -170,8 +220,11 @@
             <h2 id="author-heading" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mb-3">
               Author
             </h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-4">
+              I am <strong>Tharun Vempati</strong>, a Cloud Architect and DevOps Engineer specializing in distributed Java backend systems, enterprise Kubernetes, Red Hat OpenShift, Google Cloud Platform, and production AI agent infrastructure.
+            </p>
             <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-              I am <strong>Tharun Vempati</strong>, a Cloud Architect and DevOps Engineer working with Java backend systems, Kubernetes, OpenShift, Google Cloud, and AI infrastructure. I write GCloudCafe to share lab-tested guides, architecture notes, and certification study tracks.
+              I founded GCloudCafe to document production architectures, repeatable troubleshooting methodologies, and structured certification learning tracks that I wish existed when building and operating enterprise cloud platforms. For technical feedback, partnerships, or editorial inquiries, reach me at <a href="mailto:contact@gcloudcafe.com" class="text-sky-600 dark:text-sky-400 underline">contact@gcloudcafe.com</a>.
             </p>
 
             <!-- Verified Certifications Cards Grid -->

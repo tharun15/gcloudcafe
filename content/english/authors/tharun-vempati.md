@@ -1,6 +1,6 @@
 ---
 title: Tharun Vempati
-email: tharunvempati268@gmail.com
+email: contact@gcloudcafe.com
 image: "/images/authors/profilepic_tharun.png"
 description: "GCP Cloud Architect, Certified Kubernetes Administrator (CKA), and DevOps Specialist."
 role: "GCP Cloud Architect & DevOps Specialist"

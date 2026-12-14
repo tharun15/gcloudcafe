@@ -76,17 +76,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-{{ if .Params.robots }}
-<meta name="robots" content="{{ .Params.robots }}" />
+{{ $isTaxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") }}
+{{ $isBrewSingle := and (eq .Section "brew") .IsPage }}
+{{ $robotsMeta := .Params.robots | default "" }}
+{{ if and (not $robotsMeta) (or $isTaxonomy $isBrewSingle) }}
+  {{ $robotsMeta = "noindex, follow" }}
+{{ end }}
+{{ if $robotsMeta }}
+<meta name="robots" content="{{ $robotsMeta }}" />
 {{ else }}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 {{ end }}
 
-<!-- Google AdSense (Restricted to valid, public indexable content pages) -->
+<!-- Google AdSense (Restricted strictly to high-value editorial content pages per AdSense programme policies) -->
 {{ $is404 := or (eq .Kind "404") (eq .Type "404") }}
 {{ $isAdmin := in (slice "admin-articles" "community-admin" "pulse-admin") .Type }}
-{{ $isNoIndex := findRE "noindex" (or .Params.robots "") }}
-{{ if not (or $is404 $isAdmin $isNoIndex) }}
+{{ $isNoIndex := findRE "noindex" $robotsMeta }}
+{{ $isEditorialContent := or .IsHome (eq .Section "blog") (eq .Section "series") }}
+{{ if and $isEditorialContent (not (or $is404 $isAdmin $isNoIndex $isTaxonomy)) }}
 <script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2923963189049867"
      crossorigin="anonymous"></script>
 {{ end }}

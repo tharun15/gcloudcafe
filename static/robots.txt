@@ -47,7 +47,5 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-# Sitemaps & AI Agent Indexes
+# XML Sitemap (AI agent context indexes llms.txt & llms-full.txt are declared via HTML <link rel="agent"> tags)
 Sitemap: https://gcloudcafe.com/sitemap.xml
-Sitemap: https://gcloudcafe.com/llms.txt
-Sitemap: https://gcloudcafe.com/llms-full.txt
