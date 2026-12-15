@@ -1,5 +1,24 @@
 [
   {
+    "id": "843b3839-47c3-454a-96e0-475edd4e1fd7",
+    "title": "AWS Transit Gateway Now Supports Policy-Based Routing",
+    "content": "🎯 What Changed: AWS has announced the general availability of Policy-Based Routing (PBR) for AWS Transit Gateway, enabling traffic forwarding decisions based on source and destination IPs, ports, and protocols.\n\n💡 Engineering Impact: PBR eliminates the need for complex multi-VPC architectures and extra routing hops by natively supporting inline traffic steering for security inspections and hybrid paths. Network teams can now isolate environments and enforce granular routing rules efficiently without incurring additional Transit Gateway charges.",
+    "tags": [
+      "#AWS",
+      "#CloudArchitecture",
+      "#CloudNews"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-14T22:07:49.650857+00:00",
+    "link_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-15T04:42:03.443Z"
+  },
+  {
     "id": "72653a2a-0a57-4807-b8bc-04dec25a8e73",
     "title": "Azure Storage Innovations: Fueling AI and Cloud-Native Workloads",
     "content": "🎯 What Changed: Microsoft announced advanced Azure Storage innovations at Ignite 2026, including the Blob Storage Turbo tier, Blob over RDMA for GPUs, and durable agent memory.\n💡 Engineering Impact: These features drastically accelerate AI data pipelines and reduce GPU latency. Meanwhile, next-generation Azure Elastic SAN and expanded Azure Files scale provide robust, high-performance infrastructure for demanding cloud-native and mission-critical applications.",
@@ -676,25 +695,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-23T00:37:57.907+00:00",
     "ageDays": 20.96898361111111
-  },
-  {
-    "id": "c050adbb-3b27-4a03-b3b0-a3cecffc57b9",
-    "title": "The Shift to cgroup v2 in Kubernetes: What You Need to Know",
-    "content": "🎯 What Changed: Kubernetes v1.35+ now defaults to failing on cgroup v1 nodes, making cgroup v2 the mandatory standard for resource management.\n💡 Engineering Impact: Migrating to cgroup v2 unlocks advanced features like Memory QoS and improved in-place scaling, enhancing resource isolation and performance. Teams must upgrade Linux nodes to cgroup v2 before K8s v1.35 or plan for temporary overrides, as v1 support is slated for removal by v1.38.",
-    "tags": [
-      "#Kubernetes",
-      "#CNCF",
-      "#CloudNative"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-22T13:09:32.305894+00:00",
-    "link_url": "https://kubernetes.io/blog/2026/10/06/kubernetes-cgroups-v2-shift/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-22T16:02:12.672+00:00",
-    "ageDays": 20.96917141203704
   }
 ]
