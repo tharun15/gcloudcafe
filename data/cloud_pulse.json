@@ -1,5 +1,24 @@
 [
   {
+    "id": "3ea51aa2-5592-4216-b4dc-fec60bbb2395",
+    "title": "Google Cloud Dedicated Enters German Early Access with Thales",
+    "content": "🎯 What Changed: Google Cloud Dedicated entered its early-access operational transition phase in Germany, transferring full administrative custody of isolated Berlin-Brandenburg data centers to Thales ahead of 2027 GA.\n\n💡 Engineering Impact: Highly regulated organizations gain BSI-aligned sovereignty with zero Google access to infrastructure while maintaining complete GCP API parity. Engineering teams can test sovereign deployments across GKE Autopilot, BigQuery, and on-prem Gemma models without proprietary code refactoring.",
+    "tags": [
+      "#GoogleCloud",
+      "#GCP",
+      "#CloudNews"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-16T15:53:46.527913+00:00",
+    "link_url": "https://cloud.google.com/blog/products/identity-security/advancing-sovereign-hyperscaler-innovation-in-germany/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-16T22:57:13.899Z"
+  },
+  {
     "id": "64c21194-234b-462a-b391-abc180d613b7",
     "title": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs",
     "content": "🎯 What Changed: Snap optimized their reinforcement learning pipelines on Google Kubernetes Engine to achieve a 2.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-25T00:27:35.049+00:00",
     "ageDays": 21.98073003472222
-  },
-  {
-    "id": "96fcea86-0802-45c0-a8fb-5ef1bea45a26",
-    "title": "Introducing Azure Catalyst agentic modernization and new AI infrastructure innovations",
-    "content": "🎯 What Changed: Azure Catalyst launches a co-engineered AI stack, optimizing models, silicon, and cloud infrastructure for agentic modernization.\n💡 Engineering Impact: Engineers can expect significant improvements in agent speed, security, and cost-efficiency by leveraging this optimized, full-stack AI infrastructure with enhanced execution and inference.",
-    "tags": [
-      "#Azure",
-      "#CloudArchitecture",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-23T15:46:40.440149+00:00",
-    "link_url": "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-24T02:47:32.318+00:00",
-    "ageDays": 22.974833055555557
   }
 ]
