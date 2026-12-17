@@ -1,5 +1,24 @@
 [
   {
+    "id": "ed3c3863-8dfd-43c2-a816-40487d496d7a",
+    "title": "Open Hybrid Infrastructure Powers the Agentic Era",
+    "content": "🎯 What Changed: OpenShift introduces open hybrid infrastructure strategies to help enterprises scale production-ready AI agents safely and predictably.\n💡 Engineering Impact: This shift bridges the gap between raw GPU hardware and autonomous compound systems, enabling DevOps teams to manage non-deterministic AI workflows without sacrificing security or deployment timelines across hybrid environments.",
+    "tags": [
+      "#OpenShift",
+      "#RedHat",
+      "#DevOps"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-17T11:30:25.697375+00:00",
+    "link_url": "https://www.redhat.com/en/blog/how-open-hybrid-infrastructure-powers-agentic-era",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-17T14:56:45.043Z"
+  },
+  {
     "id": "a96e728b-f3b7-4ecb-a034-017da9397597",
     "title": "Introducing Schedule-Based Autoscaling and Latency Tiers in Dataflow Streaming",
     "content": "🎯 What Changed: Google Cloud introduced schedule-based autoscaling and latency tiers for Dataflow streaming pipelines.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-26T00:03:22.889+00:00",
     "ageDays": 21.573246655092593
-  },
-  {
-    "id": "712a8f94-442a-48b7-8dff-71f671aadc9b",
-    "title": "Amazon OpenSearch Serverless is now available in the Africa (Cape Town) Region",
-    "content": "🎯 What Changed: Amazon OpenSearch Serverless is now available in the AWS Africa (Cape Town) region, providing a fully managed search,.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#AWS",
-      "#CloudArchitecture",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-25T06:47:01.293509+00:00",
-    "link_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-serverless-available-cape-town-region/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-25T13:59:43.01+00:00",
-    "ageDays": 21.931678726851853
   }
 ]
