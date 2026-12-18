@@ -1,5 +1,24 @@
 [
   {
+    "id": "7656c024-15be-43f5-b4a6-fa354de6be05",
+    "title": "Self-Host IBM Bob on Red Hat OpenShift AI",
+    "content": "🎯 What Changed: Organizations can now run self-managed IBM Bob IDE deployments backed by custom models served via Red Hat OpenShift AI and Red Hat AI Inference.\n💡 Engineering Impact: This integration enables secure, air-gapped AI pair programming workflows, empowering teams to leverage proprietary LLMs directly on their own Kubernetes infrastructure with complete data privacy and architectural control.",
+    "tags": [
+      "#OpenShift",
+      "#RedHat",
+      "#DevOps"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-18T11:00:19.002765+00:00",
+    "link_url": "https://www.redhat.com/en/blog/bring-your-own-model-ibm-bob-red-hat-openshift-ai",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-18T14:47:07.565Z"
+  },
+  {
     "id": "e34ad9e9-fc75-46c9-b65c-633769b30996",
     "title": "1M sandboxes in under 28 seconds: Scaling Agent Substrate on GKE for RL",
     "content": "🎯 What Changed: Google Cloud demonstrated scaling Agent Substrate on Google Kubernetes Engine to spin up one million secure code execution sandboxes.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-27T23:56:45.101+00:00",
     "ageDays": 20.57392019675926
-  },
-  {
-    "id": "4276f579-62f9-4d72-b49b-390e16cf53f9",
-    "title": "AWS Lambda now supports orchestrating MicroVMs with Lambda durable functions",
-    "content": "🎯 What Changed: AWS introduced a developer preview extension that enables AWS Lambda durable functions to orchestrate and manage the full lifecycle of Micro.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
-    "tags": [
-      "#AWS",
-      "#CloudArchitecture",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-27T06:56:07.601842+00:00",
-    "link_url": "https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-27T13:35:32.981+00:00",
-    "ageDays": 20.902665046296296
   }
 ]
