@@ -1,5 +1,24 @@
 [
   {
+    "id": "05e754ff-5229-4382-882a-2d3773d9c4bd",
+    "title": "Kubernetes 1.38 Advances Workload-Aware Scheduling to Beta",
+    "content": "🎯 What Changed: Kubernetes v1.38 graduates the entire Workload-Aware Scheduling core, including topology-aware scheduling and CompositePodGroups, to Beta.\n💡 Engineering Impact: DevOps engineers can now natively enforce gang scheduling, rack-level network locality, and holistic preemption across Jobs and Deployments with reduced cluster evaluation overhead.",
+    "tags": [
+      "#Kubernetes",
+      "#CNCF",
+      "#CloudNative"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-18T11:00:15.889342+00:00",
+    "link_url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-18T20:23:36.688Z"
+  },
+  {
     "id": "7656c024-15be-43f5-b4a6-fa354de6be05",
     "title": "Self-Host IBM Bob on Red Hat OpenShift AI",
     "content": "🎯 What Changed: Organizations can now run self-managed IBM Bob IDE deployments backed by custom models served via Red Hat OpenShift AI and Red Hat AI Inference.\n💡 Engineering Impact: This integration enables secure, air-gapped AI pair programming workflows, empowering teams to leverage proprietary LLMs directly on their own Kubernetes infrastructure with complete data privacy and architectural control.",
@@ -16,7 +35,8 @@
     "link_url": "https://www.redhat.com/en/blog/bring-your-own-model-ibm-bob-red-hat-openshift-ai",
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-12-18T14:47:07.565Z"
+    "updated_at": "2026-12-18T14:47:07.565+00:00",
+    "ageDays": 0.3911672916666667
   },
   {
     "id": "e34ad9e9-fc75-46c9-b65c-633769b30996",
@@ -35,7 +55,8 @@
     "link_url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s/",
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-12-18T04:35:58.820Z"
+    "updated_at": "2026-12-18T04:35:58.82+00:00",
+    "ageDays": 0.69331875
   },
   {
     "id": "ed3c3863-8dfd-43c2-a816-40487d496d7a",
@@ -55,7 +76,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-17T14:56:45.043+00:00",
-    "ageDays": 0.712177824074074
+    "ageDays": 1.3702564699074073
   },
   {
     "id": "96f01765-06ac-436d-a966-7dbfd8639127",
@@ -75,7 +96,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-17T20:23:42.629+00:00",
-    "ageDays": 0.7122039930555556
+    "ageDays": 1.370282638888889
   },
   {
     "id": "a96e728b-f3b7-4ecb-a034-017da9397597",
@@ -95,7 +116,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-17T05:08:39.833+00:00",
-    "ageDays": 0.9986937615740741
+    "ageDays": 1.6567724074074075
   },
   {
     "id": "3ea51aa2-5592-4216-b4dc-fec60bbb2395",
@@ -115,7 +136,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-16T22:57:13.899+00:00",
-    "ageDays": 1.5292978472222223
+    "ageDays": 2.1873764930555555
   },
   {
     "id": "64c21194-234b-462a-b391-abc180d613b7",
@@ -135,7 +156,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-16T15:10:26.661+00:00",
-    "ageDays": 1.7263546180555556
+    "ageDays": 2.384433263888889
   },
   {
     "id": "147f9a9a-83f0-4198-bd4e-7c42ec7cf102",
@@ -155,7 +176,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-16T03:33:23.479+00:00",
-    "ageDays": 2.151473912037037
+    "ageDays": 2.8095525578703704
   },
   {
     "id": "843b3839-47c3-454a-96e0-475edd4e1fd7",
@@ -175,7 +196,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-15T04:42:03.443+00:00",
-    "ageDays": 3.2695394791666668
+    "ageDays": 3.927618125
   },
   {
     "id": "72653a2a-0a57-4807-b8bc-04dec25a8e73",
@@ -195,7 +216,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-14T06:11:25.533+00:00",
-    "ageDays": 4.367365277777778
+    "ageDays": 5.025443923611111
   },
   {
     "id": "10915575-fb18-4524-80b3-c6f2754b0a49",
@@ -215,7 +236,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-13T12:25:09.64+00:00",
-    "ageDays": 4.714071331018519
+    "ageDays": 5.372149976851852
   },
   {
     "id": "84fed985-04ca-4eb0-bac8-6411e0616c05",
@@ -235,7 +256,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-12T23:50:05.452+00:00",
-    "ageDays": 5.337082268518518
+    "ageDays": 5.995160914351852
   },
   {
     "id": "6c6688c2-dfba-432c-8231-840a1e8541fb",
@@ -255,7 +276,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-12T05:28:05.425+00:00",
-    "ageDays": 6.283558900462963
+    "ageDays": 6.941637546296296
   },
   {
     "id": "cc55190d-d79b-4c1a-bb53-444fa949c0ad",
@@ -275,7 +296,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-11T10:00:31.045+00:00",
-    "ageDays": 7.3301259375
+    "ageDays": 7.988204583333333
   },
   {
     "id": "c4476c47-5b02-4cdf-85f5-53f66b623e57",
@@ -295,7 +316,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-10T19:21:38.866+00:00",
-    "ageDays": 7.662882407407407
+    "ageDays": 8.32096105324074
   },
   {
     "id": "0436e9d6-3142-41e6-b530-5f97f0644f80",
@@ -315,7 +336,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-10T02:38:24.922+00:00",
-    "ageDays": 8.410470983796296
+    "ageDays": 9.06854962962963
   },
   {
     "id": "bbb4dfac-538a-4c36-ba47-39dee3f15ab6",
@@ -335,7 +356,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-09T10:24:32.257+00:00",
-    "ageDays": 8.79469556712963
+    "ageDays": 9.452774212962963
   },
   {
     "id": "2f230efb-d0f5-44e5-b9a4-6cac9c606e50",
@@ -355,7 +376,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-08T23:17:36.514+00:00",
-    "ageDays": 9.508411134259259
+    "ageDays": 10.166489780092592
   },
   {
     "id": "632dee68-2271-4c9b-8b45-4789907dd6fd",
@@ -375,7 +396,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-08T10:20:35.272+00:00",
-    "ageDays": 9.775489143518518
+    "ageDays": 10.433567789351851
   },
   {
     "id": "19cfee53-13e1-40f4-94c5-3d2148a07520",
@@ -395,7 +416,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-07T21:32:09.168+00:00",
-    "ageDays": 10.493628287037037
+    "ageDays": 11.15170693287037
   },
   {
     "id": "7c9d4a5b-c92f-4961-b0a2-89c3aeb77808",
@@ -415,7 +436,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-06T22:41:12.585+00:00",
-    "ageDays": 11.598041863425927
+    "ageDays": 12.25612050925926
   },
   {
     "id": "7a8c99ec-18b0-48aa-a020-26078054a066",
@@ -435,7 +456,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-05T16:53:33.507+00:00",
-    "ageDays": 12.604484212962962
+    "ageDays": 13.262562858796297
   },
   {
     "id": "f7a5aecf-05fb-4c92-877c-d8e6c6dd4479",
@@ -455,7 +476,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-06T01:32:20.516+00:00",
-    "ageDays": 12.604505474537037
+    "ageDays": 13.26258412037037
   },
   {
     "id": "f4d7cc66-1c86-4073-ad81-25c8130d6615",
@@ -475,7 +496,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-04T20:29:50.4+00:00",
-    "ageDays": 13.659762662037037
+    "ageDays": 14.31784130787037
   },
   {
     "id": "f0292b67-c67f-405f-b7e8-51d9d891c498",
@@ -495,7 +516,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-04T10:09:29.126+00:00",
-    "ageDays": 13.949851747685186
+    "ageDays": 14.607930393518519
   },
   {
     "id": "0f510cf3-1a5e-4a8c-a1c2-bce93408d8a3",
@@ -515,7 +536,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-03T17:56:21.099+00:00",
-    "ageDays": 14.994835613425925
+    "ageDays": 15.652914259259259
   },
   {
     "id": "0797585d-3481-43d6-8a8a-aeb625fb6fc1",
@@ -535,7 +556,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-02T13:40:29.404+00:00",
-    "ageDays": 16.208673726851853
+    "ageDays": 16.866752372685184
   },
   {
     "id": "7c73f026-4cd9-4ba3-83ca-558d48e77dbb",
@@ -555,7 +576,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-12-01T15:02:43.875+00:00",
-    "ageDays": 16.601726944444444
+    "ageDays": 17.25980559027778
   },
   {
     "id": "2297be82-c39b-44eb-8479-f0f8f3593248",
@@ -575,7 +596,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-30T20:57:11.917+00:00",
-    "ageDays": 17.496227476851853
+    "ageDays": 18.154306122685185
   },
   {
     "id": "f1c7f73d-f73a-44ac-aafa-f0a8da37f77a",
@@ -595,7 +616,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-30T07:04:47.54+00:00",
-    "ageDays": 17.925540578703703
+    "ageDays": 18.58361922453704
   },
   {
     "id": "d5bd5497-21f7-4cbc-be17-636ada924cfb",
@@ -615,7 +636,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-29T22:33:54.957+00:00",
-    "ageDays": 18.605416851851853
+    "ageDays": 19.263495497685184
   },
   {
     "id": "079420b0-29cb-49ea-ac5e-016666c51501",
@@ -635,7 +656,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-29T13:03:39.198+00:00",
-    "ageDays": 18.953437546296296
+    "ageDays": 19.61151619212963
   },
   {
     "id": "4dd556de-7948-4dc9-a9fe-3a725c5a692f",
@@ -655,7 +676,7 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-29T01:05:13.77+00:00",
-    "ageDays": 19.60918769675926
+    "ageDays": 20.267266342592592
   },
   {
     "id": "a6062563-b6c1-4778-b721-25d023d9ea8b",
@@ -675,26 +696,6 @@
     "status": "approved",
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-28T16:42:04.202+00:00",
-    "ageDays": 19.609309490740742
-  },
-  {
-    "id": "12b6f8db-afb0-4951-b67b-f211130090b5",
-    "title": "OpenShift AI + Odine MACE: Sovereign Telco Cloud Management",
-    "content": "🎯 What Changed: Red Hat and Odine partnered to run Odine's MACE multiagent platform natively on Red Hat OpenShift, leveraging OpenShift AI for carrier-grade AI capabilities.\n💡 Engineering Impact: This integration offers telco service providers a unified, sovereign-by-design platform for managing cloud, AI, and digital infrastructure. It ensures MACE operates securely within the same trusted OpenShift environment as critical workloads, streamlining orchestration and governance.",
-    "tags": [
-      "#OpenShift",
-      "#RedHat",
-      "#DevOps"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-27T14:49:31.156907+00:00",
-    "link_url": "https://www.redhat.com/en/blog/how-red-hat-and-odine-unify-sovereign-telco-cloud-management",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-27T23:56:45.101+00:00",
-    "ageDays": 20.57392019675926
+    "ageDays": 20.267388136574073
   }
 ]
