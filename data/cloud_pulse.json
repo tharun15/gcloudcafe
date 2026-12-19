@@ -1,5 +1,24 @@
 [
   {
+    "id": "6295b0ad-02f3-49d2-9b06-aef7cbbde2ba",
+    "title": "OpenShift 2026: Unifying Cloud, Security, and AI",
+    "content": "🎯 What Changed: Red Hat OpenShift delivered a unified operational foundation in 2026, earning top TrustRadius awards for customer satisfaction in modernization, security, and AI deployment.\n💡 Engineering Impact: Enterprises eliminated siloed IT initiatives, streamlining",
+    "tags": [
+      "#OpenShift",
+      "#RedHat",
+      "#DevOps"
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "score": 1,
+    "author": "Cloud Newsroom Bot",
+    "created_at": "2026-12-19T10:31:23.086815+00:00",
+    "link_url": "https://www.redhat.com/en/blog/red-hat-openshift-year-review-how-customers-modernized-strengthened-and-scaled-ai",
+    "status": "approved",
+    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
+    "updated_at": "2026-12-19T13:55:34.443Z"
+  },
+  {
     "id": "1fb756c3-7f31-4b5e-94ff-c6e31994049e",
     "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
     "content": "🎯 What Changed: AWS Control Tower Account Factory for Terraform version 1.\n\n💡 Why It Matters: Delivers architectural improvements, enhanced security postures, and operational efficiencies for cloud infrastructure teams.",
@@ -677,25 +696,5 @@
     "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
     "updated_at": "2026-11-29T13:03:39.198+00:00",
     "ageDays": 19.948489675925927
-  },
-  {
-    "id": "4dd556de-7948-4dc9-a9fe-3a725c5a692f",
-    "title": "Microsoft and Oracle bring agentic AI into flow of enterprise work",
-    "content": "🎯 What Changed: New integrations enable AI agents to reason directly across Oracle's business-critical data within Azure environments.\n💡 Engineering Impact: This deepens hybrid cloud capabilities, allowing architects to build more intelligent, data-driven applications without complex data replication. It streamlines AI development by providing direct access to authoritative Oracle data, enhancing decision-making and operational efficiency.",
-    "tags": [
-      "#Azure",
-      "#CloudArchitecture",
-      "#CloudNews"
-    ],
-    "upvotes": 1,
-    "downvotes": 0,
-    "score": 1,
-    "author": "Cloud Newsroom Bot",
-    "created_at": "2026-11-28T13:58:44.044895+00:00",
-    "link_url": "https://azure.microsoft.com/en-us/blog/microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterprise-work/",
-    "status": "approved",
-    "eligibility_reason": "[Auto-Published] Published automatically after 12+h without manual admin curation.",
-    "updated_at": "2026-11-29T01:05:13.77+00:00",
-    "ageDays": 20.604239826388888
   }
 ]
